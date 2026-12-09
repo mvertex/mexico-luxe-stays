@@ -466,7 +466,7 @@ const MLS_VILLAS = [
       },
       {
         q: { en: "Are pets allowed?", es: "¿Se aceptan mascotas?" },
-        a: { en: "Pets may be accepted with prior approval, up to 2 pets with a maximum of 20 kg (44 lb) each. A pet fee applies depending on the type and size of the pet.", es: "Las mascotas pueden aceptarse con aprobación previa, hasta 2 mascotas con un máximo de 20 kg cada una. Aplica una tarifa según el tipo y tamaño de la mascota." }
+        a: { en: "Pets may be accepted with prior approval, up to 2 pets with a maximum of 15 kg (33 lb) each. A pet fee applies depending on the type and size of the pet.", es: "Las mascotas pueden aceptarse con aprobación previa, hasta 2 mascotas con un máximo de 15 kg cada una. Aplica una tarifa según el tipo y tamaño de la mascota." }
       },
       {
         q: { en: "What are the important house rules?", es: "¿Cuáles son las reglas importantes de la casa?" },
