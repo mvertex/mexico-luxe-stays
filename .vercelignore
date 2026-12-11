@@ -7,6 +7,7 @@
 !/*.html
 !/assets
 !/villas
+!/guestbook
 !/es
 !/api
 !/middleware.js

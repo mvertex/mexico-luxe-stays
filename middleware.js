@@ -28,6 +28,46 @@ const BOOKING_ENGINE_PATH = /^\/(?:[a-z]{2}\/)?(?:checkout|listings)(?:\/|$)/;
 
 export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
 
+/* Guest Books: one hidden page per villa, for guests who are staying there.
+   Hidden, not protected: the page lives at /<slug>, and the slug is never in
+   the repo. It comes from a Vercel environment variable (`env` below). With
+   the variable unset, or set to something short or with odd characters, the
+   page doesn't exist (404). Its files live in /guestbook/ and that folder
+   always gives 404 when asked for directly:
+     /<slug>            → guestbook/<file>.html
+     /<slug>/data.json  → guestbook/<file>.json (the page's content)
+   Never link to it from another page, and keep it out of robots.txt and
+   sitemap.xml (scripts/build-es.mjs only builds root and villas/ pages). */
+const GUESTBOOKS = [
+  { env: "GUESTBOOK_AQUA_SLUG", file: "villa-aqua" },
+];
+const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
+const SLUG_FORMAT = /^[A-Za-z0-9_-]{32,128}$/;
+const GUESTBOOK_HEADERS = {
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
+  "Referrer-Policy": "no-referrer",
+  "Cache-Control": "private, no-store",
+};
+
+/* Where the request lands in a Guest Book: "page", "data", or null. */
+function guestbookRoute(path) {
+  for (const g of GUESTBOOKS) {
+    const slug = (typeof process !== "undefined" && process.env && process.env[g.env]) || "";
+    if (!SLUG_FORMAT.test(slug)) continue;
+    if (path === `/${slug}` || path === `/${slug}/`) return { g, kind: "page" };
+    if (path === `/${slug}/data.json`) return { g, kind: "data" };
+  }
+  return null;
+}
+
+/* No such page: a path with no file behind it, so the site's own 404 page
+   answers with status 404. */
+const notFound = (url) => {
+  url.pathname = "/404-not-found";
+  url.search = "";
+  return new Response(null, { headers: { "x-middleware-rewrite": url.toString() } });
+};
+
 const isPage = (path) => path.endsWith("/") || path.endsWith(".html") || !path.split("/").pop().includes(".");
 
 const redirect = (url) => new Response(null, { status: 308, headers: { Location: url } });
@@ -35,6 +75,20 @@ const redirect = (url) => new Response(null, { status: 308, headers: { Location:
 export default function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
+
+  /* Guest Books first: their data file isn't a "page", and the villa-domain
+     rules below would send /<slug> elsewhere. */
+  if (GUESTBOOK_DIR.test(path)) return notFound(url);
+  const gb = guestbookRoute(path);
+  if (gb) {
+    // A villa domain (www.villaaqua.com/<slug>, e.g. from a QR) → the main site.
+    if (VILLAS.some((v) => v.match.test(url.hostname))) {
+      return new Response(null, { status: 307, headers: { Location: `https://${MAIN_HOST}${path}${url.search}`, ...GUESTBOOK_HEADERS } });
+    }
+    url.pathname = `/guestbook/${gb.g.file}.${gb.kind === "page" ? "html" : "json"}`;
+    return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
+  }
+
   if (!isPage(path)) return;
 
   /* Booking Engine links built on a villa domain from before it pointed here
