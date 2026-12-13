@@ -34,13 +34,14 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    the variable unset, or set to something short or with odd characters, the
    page doesn't exist (404). Its files live in /guestbook/ and that folder
    always gives 404 when asked for directly:
-     /<slug>            → guestbook/<file>.html
+     /<slug>            → guestbook/<page>.html (or <file>.html)
      /<slug>/data.json  → guestbook/<file>.json (the page's content)
      /<slug>/pdf/<name>.pdf → guestbook/<file>-pdf/<name>.pdf (menus, lists)
    Never link to it from another page, and keep it out of robots.txt and
    sitemap.xml (scripts/build-es.mjs only builds root and villas/ pages). */
 const GUESTBOOKS = [
-  { env: "GUESTBOOK_AQUA_SLUG", file: "villa-aqua" },
+  // page: the HTML file the slug opens (the v2 layout); file: its data and PDFs.
+  { env: "GUESTBOOK_AQUA_SLUG", file: "villa-aqua", page: "villa-aqua-v2" },
 ];
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
 const SLUG_FORMAT = /^[A-Za-z0-9_-]{32,128}$/;
@@ -91,7 +92,7 @@ export default function middleware(request) {
     }
     url.pathname = gb.kind === "pdf"
       ? `/guestbook/${gb.g.file}-pdf/${gb.name}`
-      : `/guestbook/${gb.g.file}.${gb.kind === "page" ? "html" : "json"}`;
+      : gb.kind === "page" ? `/guestbook/${gb.g.page || gb.g.file}.html` : `/guestbook/${gb.g.file}.json`;
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
   }
 
