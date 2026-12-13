@@ -44,6 +44,9 @@
     return n;
   };
   const safeUrl = (u) => (typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u.trim()) ? u.trim() : "");
+  // A PDF kept with the page ("aqua-spa.pdf" → /<slug>/pdf/aqua-spa.pdf), or any https link.
+  const menuUrl = (u) => (typeof u === "string" && /^[a-z0-9-]{1,64}\.pdf$/.test(u.trim())
+    ? location.pathname.replace(/\/+$/, "") + "/pdf/" + u.trim() : safeUrl(u));
 
   function waHref(message) {
     return `https://wa.me/${encodeURIComponent(data.whatsapp)}?text=${encodeURIComponent(message)}`;
@@ -82,10 +85,21 @@
       case "facts": {
         const rows = (b.rows || []).filter((r) => t(r.label) && t(r.value));
         if (!rows.length) return null;
-        const dl = el("dl", "gb-facts");
+        // A long unbroken value (a web address, an email) would break mid-word in a half-row box:
+        // then every box of the group takes the whole row, one under the other.
+        const wide = rows.some((r) => /\S{17,}/.test(t(r.value)));
+        const dl = el("dl", wide ? "gb-facts gb-facts--stack" : "gb-facts");
         rows.forEach((r) => {
           const row = el("div", "gb-fact");
-          row.append(el("dt", "", t(r.label)), el("dd", "", t(r.value)));
+          // "url" (https) makes the value a link that opens in a new tab.
+          const dd = el("dd");
+          const href = safeUrl(typeof r.url === "string" ? r.url : r.url && r.url[lang]);
+          if (href) {
+            const a = el("a", "gb-fact-link", t(r.value));
+            a.href = href; a.target = "_blank"; a.rel = "noopener";
+            dd.append(a);
+          } else dd.textContent = t(r.value);
+          row.append(el("dt", "", t(r.label)), dd);
           dl.append(row);
         });
         return dl;
@@ -133,7 +147,7 @@
       }
       case "menus": {
         const links = (data.menus || []).map((m) => {
-          const url = typeof m.url === "string" ? safeUrl(m.url) : safeUrl(m.url && m.url[lang]);
+          const url = menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
           return url && t(m.title) ? { title: t(m.title), url } : null;
         }).filter(Boolean);
         if (!links.length) return null;
@@ -141,7 +155,7 @@
         links.forEach((m) => {
           const li = el("li");
           const a = el("a", "gb-pdf");
-          a.href = m.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.href = m.url; a.target = "_blank"; a.rel = "noopener";
           a.append(el("span", "gb-pdf-title", m.title), el("span", "gb-pdf-cta", t(data.ui.openPdf)));
           li.append(a);
           ul.append(li);

@@ -1,0 +1,694 @@
+/* Guest Book v2 renderer (MOCKUP) for guestbook/<villa>-v2.html.
+   Same data as guestbook.js (<page URL>/data.json), different layout:
+   - Home: short photo, "Lo esencial" card, big tile per section.
+   - Each section opens as its own screen (#<section id>) with a big
+     "Volver" button; the browser's back button works too.
+   - Call + WhatsApp always visible at the bottom.
+   Same text rules as v1: a text missing in the current language hides. */
+(function () {
+  "use strict";
+
+  const LANGS = ["es", "en"];
+  let data = null;
+  let lang = pickLang();
+
+  function pickLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.includes(q)) return q;
+    try {
+      const saved = localStorage.getItem("mlsLang");
+      if (LANGS.includes(saved)) return saved;
+    } catch (e) { /* storage blocked */ }
+    return /^es\b/i.test(navigator.language || "") ? "es" : "en";
+  }
+
+  /* Labels only this layout needs. */
+  const UI = {
+    guide: { es: "Guía para huéspedes", en: "Guest guide" },
+    essentials: { es: "Lo esencial", en: "The essentials" },
+    wifi: { es: "WiFi", en: "WiFi" },
+    wifiPending: { es: "Por confirmar", en: "To be confirmed" },
+    copy: { es: "Copiar", en: "Copy" },
+    copied: { es: "Copiado", en: "Copied" },
+    topics: { es: "¿Qué necesitas?", en: "What do you need?" },
+    back: { es: "Volver al inicio", en: "Back to start" },
+    call: { es: "Llamar", en: "Call" },
+    help: { es: "¿Dudas? Llámanos o escríbenos, a cualquier hora.", en: "Questions? Call or message us, any time." },
+    search: { es: "Buscar", en: "Search" },
+    searchPlaceholder: { es: "¿Qué buscas?", en: "What are you looking for?" },
+    searchHint: { es: "Escribe una palabra, por ejemplo: alberca, chef, salida, toallas.", en: "Type a word, for example: pool, chef, check-out, towels." },
+    searchNone: { es: "No encontramos nada con esa palabra. Pregúntanos por WhatsApp:", en: "Nothing found for that word. Ask us on WhatsApp:" },
+    close: { es: "Cerrar", en: "Close" },
+  };
+  /* Short names for the tiles; the section screen uses the full title. */
+  const SHORT = {
+    welcome: { es: "Bienvenida", en: "Welcome" },
+    arrival: { es: "Llegada", en: "Arrival" },
+    house: { es: "La casa", en: "The house" },
+    included: { es: "Chef e incluidos", en: "Chef & included" },
+    extras: { es: "Extras", en: "Extras" },
+    menus: { es: "Menús", en: "Menus" },
+    around: { es: "Alrededores", en: "Around" },
+    "day-by-day": { es: "Día a día", en: "Day by day" },
+    departure: { es: "Salida", en: "Departure" },
+    contact: { es: "Contacto", en: "Contact" },
+  };
+  const ICONS = {
+    welcome: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    arrival: '<path d="M5 11l2-5h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
+    house: '<path d="M3 20h18"/><path d="M5 20V9h14v11"/><path d="M3 9l9-5 9 5"/><path d="M9 20v-5h6v5"/>',
+    included: '<path d="M7 3v7a2 2 0 0 0 2 2v9"/><path d="M11 3v7a2 2 0 0 1-2 2"/><path d="M17 21V3c-2 1-3 3.5-3 7h3"/>',
+    extras: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+    menus: '<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+    around: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    "day-by-day": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    departure: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/><path d="M3 13h18"/>',
+    contact: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    wifi: '<path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
+    clockIn: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    arrow: '<path d="M9 5l7 7-7 7"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  };
+  const WA_PATH = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/>';
+
+  /* ---------- helpers ---------- */
+  const t = (obj) => (obj && typeof obj === "object" ? (obj[lang] || "").trim() : "");
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const icon = (name, cls) => {
+    const s = el("span", cls || "g2-icon");
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[name] || ICONS.welcome}</svg>`;
+    return s;
+  };
+  const rich = (tag, cls, text) => {
+    const n = el(tag, cls);
+    const esc = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    n.innerHTML = esc.replace(/&lt;b&gt;/g, "<b>").replace(/&lt;\/b&gt;/g, "</b>");
+    return n;
+  };
+  const safeUrl = (u) => (typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u.trim()) ? u.trim() : "");
+  // A PDF kept with the page ("aqua-spa.pdf" → /<slug>/pdf/aqua-spa.pdf), or any https link.
+  const menuUrl = (u) => (typeof u === "string" && /^[a-z0-9-]{1,64}\.pdf$/.test(u.trim())
+    ? location.pathname.replace(/\/+$/, "") + "/pdf/" + u.trim() : safeUrl(u));
+  const waHref = (message) => `https://wa.me/${encodeURIComponent(data.whatsapp)}?text=${encodeURIComponent(message)}`;
+  const waTopicHref = (topic) => waHref(`${t(data.whatsappGreeting)} ${topic}.`);
+
+  function waButton(label, href, small) {
+    const a = el("a", small ? "g2-btn g2-btn--wa g2-btn--small" : "g2-btn g2-btn--wa");
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.innerHTML = `<svg viewBox="0 0 24 24" class="fill" aria-hidden="true">${WA_PATH}</svg>`;
+    a.append(el("span", "", label));
+    return a;
+  }
+
+  /* ---------- blocks (same types as v1) ---------- */
+  function renderBlock(b) {
+    switch (b.type) {
+      case "p": { const s = t(b.text); return s ? rich("p", "g2-p", s) : null; }
+      case "h": { const s = t(b.text); return s ? el("h2", "g2-h", s) : null; }
+      case "list": {
+        const items = (b.items || []).map(t).filter(Boolean);
+        if (!items.length) return null;
+        const ul = el("ul", "g2-list");
+        items.forEach((s) => ul.append(rich("li", "", s)));
+        return ul;
+      }
+      case "facts": {
+        const rows = (b.rows || []).filter((r) => t(r.label) && t(r.value));
+        if (!rows.length) return null;
+        // A long unbroken value (a web address, an email) would break mid-word in a half-row box:
+        // then every box of the group takes the whole row, one under the other.
+        const wide = rows.some((r) => /\S{17,}/.test(t(r.value)));
+        const dl = el("dl", wide ? "g2-facts g2-facts--stack" : "g2-facts");
+        rows.forEach((r) => {
+          const row = el("div", "g2-fact");
+          // "url" (https) makes the value a link that opens in a new tab.
+          const dd = el("dd");
+          const href = safeUrl(typeof r.url === "string" ? r.url : r.url && r.url[lang]);
+          if (href) {
+            const a = el("a", "g2-fact-link", t(r.value));
+            a.href = href; a.target = "_blank"; a.rel = "noopener";
+            dd.append(a);
+          } else dd.textContent = t(r.value);
+          row.append(el("dt", "", t(r.label)), dd);
+          dl.append(row);
+        });
+        return dl;
+      }
+      case "timeline": {
+        const rows = (b.rows || []).filter((r) => t(r.when) && t(r.text));
+        if (!rows.length) return null;
+        const ol = el("ol", "g2-timeline");
+        rows.forEach((r) => {
+          const li = el("li", "g2-step");
+          li.append(el("p", "g2-step-when", t(r.when)), rich("p", "g2-step-text", t(r.text)));
+          ol.append(li);
+        });
+        return ol;
+      }
+      case "services": {
+        const items = (b.items || []).filter((s) => t(s.title));
+        if (!items.length) return null;
+        const ul = el("ul", "g2-services");
+        items.forEach((s) => {
+          const li = el("li", "g2-service");
+          li.append(el("h3", "g2-service-title", t(s.title)));
+          if (t(s.text)) li.append(rich("p", "g2-service-text", t(s.text)));
+          li.append(waButton(t(data.ui.askWhatsapp), waTopicHref(t(s.topic) || t(s.title).toLowerCase()), true));
+          ul.append(li);
+        });
+        return ul;
+      }
+      case "wa": {
+        const label = t(b.label);
+        if (!label) return null;
+        const wrap = el("p", "g2-cta");
+        wrap.append(waButton(label, b.general ? waHref(t(data.whatsappGeneral)) : waTopicHref(t(b.topic))));
+        return wrap;
+      }
+      case "map": {
+        const url = safeUrl(b.url);
+        if (!url) return null;
+        const p = el("p", "g2-cta");
+        const a = el("a", "g2-btn g2-btn--ghost");
+        a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.append(icon("around", "g2-btn-icon"), el("span", "", t(data.ui.openMap)));
+        p.append(a);
+        return p;
+      }
+      case "menus": {
+        const links = (data.menus || []).map((m) => {
+          const url = menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
+          return url && t(m.title) ? { title: t(m.title), url } : null;
+        }).filter(Boolean);
+        if (!links.length) return null;
+        const ul = el("ul", "g2-rows");
+        links.forEach((m) => {
+          const li = el("li");
+          const a = el("a", "g2-row");
+          a.href = m.url; a.target = "_blank"; a.rel = "noopener";
+          a.append(icon("menus"), el("span", "g2-row-title", m.title), el("span", "g2-row-cta", t(data.ui.openPdf)));
+          li.append(a);
+          ul.append(li);
+        });
+        return ul;
+      }
+      default: return null;
+    }
+  }
+
+  function renderBlocks(blocks, sectionId) {
+    const out = [];
+    let heading = null, under = [], hIndex = -1;
+    const flush = () => {
+      if (heading && under.length) out.push(heading);
+      out.push(...under);
+      heading = null; under = [];
+    };
+    for (const b of blocks || []) {
+      if (b.type === "h") {
+        flush(); hIndex++;
+        heading = renderBlock(b);
+        if (heading && sectionId) heading.id = `${sectionId}~${hIndex}`;
+        continue;
+      }
+      const n = renderBlock(b);
+      if (n) under.push(n);
+    }
+    flush();
+    return out;
+  }
+
+  /* Sections with something to show, in data order. */
+  const visibleSections = () => (data.sections || [])
+    .map((s) => ({ s, title: t(s.title), body: renderBlocks(s.blocks, s.id) }))
+    .filter((x) => x.title && x.body.length);
+
+  function factValue(sectionId, label) {
+    const s = (data.sections || []).find((x) => x.id === sectionId);
+    for (const b of (s && s.blocks) || []) {
+      if (b.type !== "facts") continue;
+      const r = (b.rows || []).find((row) => (row.label && row.label.en) === label);
+      if (r) return t(r.value);
+    }
+    return "";
+  }
+
+  /* ---------- views ---------- */
+  function homeView() {
+    const frag = document.createDocumentFragment();
+
+    const hero = el("div", "g2-hero");
+    if (data.hero && data.hero.image) {
+      const img = el("img", "g2-hero-img");
+      img.src = data.hero.image;
+      if (data.hero.srcset) { img.srcset = data.hero.srcset; img.sizes = "100vw"; }
+      img.alt = t(data.hero.alt); img.fetchPriority = "high";
+      hero.append(img);
+    }
+    const copy = el("div", "g2-hero-copy");
+    const names = el("div", "g2-hero-names");
+    names.append(el("p", "g2-hero-kicker", t(UI.guide)), el("h1", "g2-hero-title", data.villa));
+    copy.append(names, searchButton("g2-search-btn"));
+    hero.append(copy);
+    frag.append(hero);
+
+    const wrap = el("div", "g2-wrap");
+
+    /* Lo esencial */
+    const ess = el("section", "g2-essentials");
+    ess.id = "essentials";
+    ess.setAttribute("aria-labelledby", "g2-ess-title");
+    const h = el("h2", "g2-section-label", t(UI.essentials)); h.id = "g2-ess-title";
+    ess.append(h);
+
+    const times = el("div", "g2-times");
+    [["Check-in", factValue("welcome", "Check-in")], ["Check-out", factValue("welcome", "Check-out")]]
+      .filter(([, v]) => v)
+      .forEach(([k, v]) => {
+        const d = el("div", "g2-time");
+        d.append(el("span", "g2-time-label", k), el("span", "g2-time-value", v));
+        times.append(d);
+      });
+    ess.append(times);
+
+    const wifi = el("div", "g2-wifi");
+    const w = data.wifi || {};
+    wifi.append(icon("wifi"));
+    const wtext = el("div", "g2-wifi-text");
+    wtext.append(el("span", "g2-wifi-label", t(UI.wifi)));
+    if (w.network && w.password) {
+      wtext.append(el("span", "g2-wifi-net", w.network), el("span", "g2-wifi-pass", w.password));
+      wifi.append(wtext);
+      const btn = el("button", "g2-copy", t(UI.copy));
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        navigator.clipboard && navigator.clipboard.writeText(w.password).then(() => {
+          btn.textContent = t(UI.copied);
+          setTimeout(() => { btn.textContent = t(UI.copy); }, 2000);
+        });
+      });
+      wifi.append(btn);
+    } else {
+      wtext.append(el("span", "g2-wifi-pending", t(UI.wifiPending)));
+      wifi.append(wtext);
+      wifi.classList.add("is-pending");
+    }
+    ess.append(wifi);
+    wrap.append(ess);
+
+    /* Tiles */
+    const nav = el("nav", "g2-topics");
+    nav.setAttribute("aria-labelledby", "g2-topics-title");
+    const th = el("h2", "g2-section-label", t(UI.topics)); th.id = "g2-topics-title";
+    const grid = el("ul", "g2-tiles");
+    visibleSections().forEach(({ s, title }) => {
+      const li = el("li");
+      const a = el("a", "g2-tile");
+      a.href = `#${s.id}`;
+      a.append(icon(s.id), el("span", "g2-tile-title", t(SHORT[s.id]) || title));
+      li.append(a);
+      grid.append(li);
+    });
+    nav.append(th, grid);
+    wrap.append(nav);
+
+    wrap.append(el("p", "g2-help", t(UI.help)));
+    frag.append(wrap);
+    return frag;
+  }
+
+  function sectionView(entry) {
+    const { s, title, body } = entry;
+    const frag = document.createDocumentFragment();
+    const wrap = el("article", "g2-wrap g2-page");
+
+    const back = el("a", "g2-back");
+    back.href = "#";
+    back.append(icon("back", "g2-back-icon"), el("span", "", t(UI.back)));
+    wrap.append(back);
+
+    const head = el("header", "g2-page-head");
+    head.append(icon(s.id, "g2-page-icon"), el("h1", "g2-page-title", title));
+    wrap.append(head);
+
+    const content = el("div", "g2-body");
+    content.append(...body);
+    wrap.append(content);
+
+    const back2 = back.cloneNode(true);
+    back2.classList.add("g2-back--bottom");
+    wrap.append(back2);
+
+    frag.append(wrap);
+    return frag;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = t(data.ui.title) || document.title;
+    document.querySelectorAll("[data-lang]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    document.querySelectorAll("[data-g2-ui]").forEach((n) => {
+      const s = t(UI[n.getAttribute("data-g2-ui")]);
+      if (s) n.textContent = s;
+    });
+    let barSearch = document.querySelector(".g2-bar-search");
+    if (!barSearch) {
+      barSearch = searchButton("g2-bar-search");
+      document.querySelector(".g2-bar").insertBefore(barSearch, document.querySelector(".g2-lang"));
+    }
+    barSearch.setAttribute("aria-label", t(UI.search));
+    const wa = document.querySelector("[data-g2-wa]");
+    if (wa) wa.href = waHref(t(data.whatsappGeneral));
+    const call = document.querySelector("[data-g2-call]");
+    if (call) call.href = `tel:+${data.whatsapp}`;
+
+    const main = document.querySelector("[data-g2-main]");
+    const [id, sub] = decodeURIComponent(location.hash.slice(1)).split("~");
+    const entry = id && visibleSections().find((x) => x.s.id === id);
+    main.textContent = "";
+    main.append(entry ? sectionView(entry) : homeView());
+    document.body.classList.toggle("is-page", !!entry);
+    if (id === "essentials") return document.getElementById("essentials");
+    return entry && sub != null ? document.getElementById(`${id}~${sub}`) : null;
+  }
+
+  /* ---------- search ----------
+     Index: one entry per section (its names) and one per heading inside it
+     (heading + the text under it), in BOTH languages, so "key info" finds
+     "Bienvenida" while reading in Spanish. Accents and case are ignored.
+     Every word typed must appear; matches in names rank above matches in text. */
+  const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/<\/?b>/g, "").replace(/-/g, "").toLowerCase();
+  const both = (o) => (o && typeof o === "object" ? [o.es, o.en].filter(Boolean).join(" ") : "");
+  const SYNONYMS = {
+    piscina: "alberca", pool: "alberca", internet: "wifi", contrasena: "wifi", password: "wifi",
+    taxi: "traslado", chofer: "traslado", aeropuerto: "traslado", desayuno: "chef", comida: "chef", cena: "chef",
+    perro: "mascotas", perros: "mascotas", dog: "mascotas", emergencia: "contacto", telefono: "contacto",
+    masaje: "spa", massage: "spa",
+  };
+  let searchIndex = null;
+
+  function blockText(b) {
+    switch (b.type) {
+      case "p": case "h": return both(b.text);
+      case "list": return (b.items || []).map(both).join(" ");
+      case "facts": return (b.rows || []).map((r) => `${both(r.label)} ${both(r.value)}`).join(" ");
+      case "timeline": return (b.rows || []).map((r) => `${both(r.when)} ${both(r.text)}`).join(" ");
+      case "services": return (b.items || []).map((x) => `${both(x.title)} ${both(x.text)}`).join(" ");
+      case "menus": return (data.menus || []).map((m) => both(m.title)).join(" ");
+      default: return "";
+    }
+  }
+  function blockLocalText(b) {
+    switch (b.type) {
+      case "p": return t(b.text);
+      case "list": return (b.items || []).map(t).filter(Boolean).join(" · ");
+      case "facts": return (b.rows || []).map((r) => `${t(r.label)}: ${t(r.value)}`).join(" · ");
+      case "timeline": return (b.rows || []).map((r) => `${t(r.when)}: ${t(r.text)}`).join(" · ");
+      case "services": return (b.items || []).map((x) => `${t(x.title)}: ${t(x.text)}`).join(" · ");
+      case "menus": return (data.menus || []).map((m) => t(m.title)).filter(Boolean).join(" · ");
+      default: return "";
+    }
+  }
+
+  function buildIndex() {
+    const out = [{
+      essentials: true, section: { id: "welcome", title: UI.essentials }, sub: null, heading: null, blocks: [],
+      names: norm(`${both(UI.essentials)} wifi internet check-in check-out llegada salida entrada horario hora key info datos clave`),
+      body: "",
+    }];
+    visibleSections().forEach(({ s }) => {
+      const names = `${both(s.title)} ${both(SHORT[s.id])}`;
+      const groups = [{ h: null, i: -1, blocks: [] }];
+      let i = -1;
+      (s.blocks || []).forEach((b) => {
+        if (b.type === "h") { i++; groups.push({ h: b, i, blocks: [] }); }
+        else groups[groups.length - 1].blocks.push(b);
+      });
+      groups.forEach((g) => {
+        if (g.h && !g.blocks.some((b) => renderBlock(b))) return; // hidden heading
+        out.push({
+          section: s, sub: g.h ? g.i : null, heading: g.h,
+          names: norm(names + " " + (g.h ? both(g.h.text) : "")),
+          body: norm(g.blocks.map(blockText).join(" ")),
+          blocks: g.blocks,
+        });
+      });
+    });
+    return out;
+  }
+
+  function search(q) {
+    const words = norm(q).split(/\s+/).filter((w) => w.length > 1 || /\d/.test(w));
+    if (!words.length) return [];
+    if (!searchIndex) searchIndex = buildIndex();
+    const results = [];
+    const terms = [...words];
+    searchIndex.forEach((e) => {
+      let score = 0;
+      for (const w of words) {
+        // Synonyms also match while typing: "pisc" already finds "alberca".
+        const alts = w.length >= 3 ? Object.keys(SYNONYMS).filter((k) => k.startsWith(w)).map((k) => SYNONYMS[k]) : [];
+        const inName = e.names.includes(w) || alts.some((x) => e.names.includes(x));
+        const inBody = e.body.includes(w) || alts.some((x) => e.body.includes(x));
+        alts.forEach((x) => { if (!terms.includes(x)) terms.push(x); });
+        if (!inName && !inBody) return;
+        score += inName ? 10 : 1;
+      }
+      if (e.sub === null) score += 0.5; // the topic itself first on ties
+      results.push({ e, score, words: terms });
+    });
+    results.sort((a, b) => b.score - a.score);
+    // One topic-level hit is enough when its section also matched by name.
+    const seen = new Set();
+    return results.filter((r) => {
+      const key = r.e.essentials ? "essentials" : `${r.e.section.id}~${r.e.sub}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, 12);
+  }
+
+  function snippet(text, words) {
+    const plain = text.replace(/<\/?b>/g, "");
+    const n = norm(plain); // same length as plain for precomposed (NFC) text, so indexes carry over
+    let at = -1;
+    for (const w of words) { at = n.indexOf(w); if (at >= 0) break; }
+    if (at < 0) return plain.length > 110 ? plain.slice(0, 110).trim() + "…" : plain;
+    const start = Math.max(0, at - 40);
+    const end = Math.min(plain.length, at + 80);
+    return (start > 0 ? "…" : "") + plain.slice(start, end).trim() + (end < plain.length ? "…" : "");
+  }
+  function highlight(node, text, words) {
+    const n = norm(text);
+    const ranges = [];
+    words.forEach((w) => {
+      let i = n.indexOf(w);
+      while (i >= 0) { ranges.push([i, i + w.length]); i = n.indexOf(w, i + w.length); }
+    });
+    ranges.sort((a, b) => a[0] - b[0]);
+    let pos = 0;
+    ranges.forEach(([a, b]) => {
+      if (a < pos) return;
+      node.append(document.createTextNode(text.slice(pos, a)), el("mark", "", text.slice(a, b)));
+      pos = b;
+    });
+    node.append(document.createTextNode(text.slice(pos)));
+    return node;
+  }
+
+  function searchButton(cls) {
+    const b = el("button", cls);
+    b.type = "button";
+    b.setAttribute("aria-label", t(UI.search));
+    b.append(icon("search", "g2-search-icon"));
+    b.addEventListener("click", openSearch);
+    return b;
+  }
+
+  /* Search screen: a modal <dialog>, full height on phones.
+     - Its height follows window.visualViewport, so the on-screen keyboard
+       (iPhone, iPad, Android) never covers the last results: they scroll.
+     - The page behind doesn't scroll while it's open.
+     - The keyboard's "Search"/Enter key, or starting to scroll the results,
+       hides the keyboard so the whole list shows; it doesn't jump away.
+     - It takes one history step: Android's back button (or a swipe back)
+       closes the search instead of leaving the guide. */
+  let dialog = null;
+  let closingTo = null; // a result's hash, when a result closed the search
+
+  function fitToViewport() {
+    if (!dialog || !dialog.open) return;
+    const vv = window.visualViewport;
+    if (!vv) return;
+    dialog.style.height = `${Math.round(vv.height)}px`;
+    dialog.style.top = `${Math.round(vv.offsetTop)}px`;
+  }
+
+  function openSearch() {
+    if (!dialog) {
+      dialog = el("dialog", "g2-search");
+      dialog.innerHTML = '<form class="g2-search-head" role="search"></form><div class="g2-search-results" aria-live="polite"></div>';
+      const form = dialog.querySelector("form");
+      const results = dialog.querySelector(".g2-search-results");
+      const field = el("label", "g2-search-field");
+      field.append(icon("search", "g2-search-icon"));
+      const input = el("input");
+      input.type = "search"; input.autocomplete = "off"; input.enterKeyHint = "search";
+      input.setAttribute("autocapitalize", "off"); input.setAttribute("autocorrect", "off"); input.spellcheck = false;
+      field.append(input);
+      const close = el("button", "g2-search-close");
+      close.type = "button";
+      close.append(icon("close", "g2-search-icon"));
+      close.addEventListener("click", () => dialog.close());
+      form.append(field, close);
+      form.addEventListener("submit", (e) => { e.preventDefault(); input.blur(); });
+      input.addEventListener("input", () => showResults(input.value));
+      results.addEventListener("touchmove", () => { if (document.activeElement === input) input.blur(); }, { passive: true });
+      dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener("close", () => {
+        document.documentElement.classList.remove("g2-lock");
+        if (window.visualViewport) {
+          window.visualViewport.removeEventListener("resize", fitToViewport);
+          window.visualViewport.removeEventListener("scroll", fitToViewport);
+        }
+        dialog.style.height = ""; dialog.style.top = "";
+        const to = closingTo;
+        closingTo = null;
+        if (to !== null) {
+          // Replace the search's history step with the result's place.
+          history.replaceState(null, "", to || location.pathname + location.search);
+          onRoute(true);
+        } else if (history.state && history.state.g2search) {
+          history.back();
+        }
+      });
+      document.body.append(dialog);
+    }
+    const input = dialog.querySelector("input");
+    input.placeholder = t(UI.searchPlaceholder);
+    input.setAttribute("aria-label", t(UI.search));
+    dialog.querySelector(".g2-search-close").setAttribute("aria-label", t(UI.close));
+    input.value = "";
+    showResults("");
+    document.documentElement.classList.add("g2-lock");
+    history.pushState({ g2search: true }, "", location.href);
+    dialog.showModal();
+    input.focus(); // same tap as the button: iOS opens the keyboard
+    dialog.querySelector(".g2-search-results").scrollTop = 0;
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", fitToViewport);
+      window.visualViewport.addEventListener("scroll", fitToViewport);
+      fitToViewport();
+    }
+  }
+
+  function showResults(q) {
+    const box = dialog.querySelector(".g2-search-results");
+    box.textContent = "";
+    if (!q.trim()) { box.append(el("p", "g2-search-hint", t(UI.searchHint))); return; }
+    const res = search(q);
+    if (!res.length) {
+      const p = el("p", "g2-search-hint", t(UI.searchNone));
+      const wrap = el("p", "g2-cta");
+      wrap.append(waButton("WhatsApp", waHref(`${t(data.whatsappGreeting)} ${q.trim()}.`)));
+      box.append(p, wrap);
+      return;
+    }
+    const ul = el("ul", "g2-results");
+    res.forEach(({ e, words }) => {
+      const li = el("li");
+      const a = el("a", "g2-result");
+      a.href = e.essentials ? "#essentials" : `#${e.section.id}${e.sub !== null ? "~" + e.sub : ""}`;
+      a.append(icon(e.section.id));
+      const txt = el("span", "g2-result-text");
+      const where = el("span", "g2-result-title");
+      highlight(where, e.heading ? `${t(e.section.title)} › ${t(e.heading.text)}` : t(e.section.title), words);
+      txt.append(where);
+      const local = e.blocks.map(blockLocalText).filter(Boolean).join(" · ");
+      if (e.essentials) {
+        const w = data.wifi || {};
+        const parts = [`Check-in ${factValue("welcome", "Check-in")}`, `Check-out ${factValue("welcome", "Check-out")}`, `WiFi: ${w.network && w.password ? w.network : t(UI.wifiPending)}`];
+        txt.append(highlight(el("span", "g2-result-snippet"), parts.join(" · "), words));
+      }
+      if (local) txt.append(highlight(el("span", "g2-result-snippet"), snippet(local, words), words));
+      a.append(txt);
+      a.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        closingTo = a.hash;
+        dialog.close();
+      });
+      li.append(a);
+      ul.append(li);
+    });
+    box.append(ul);
+  }
+
+  function setLang(next) {
+    if (!LANGS.includes(next) || next === lang) return;
+    lang = next;
+    searchIndex = null;
+    lastRoute = null;
+    try { localStorage.setItem("mlsLang", lang); } catch (e) { /* storage blocked */ }
+    render();
+  }
+
+  function init() {
+    document.querySelectorAll("[data-lang]").forEach((b) => {
+      b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
+    });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="#"]');
+      if (!a) return;
+      e.preventDefault();
+      if (location.hash) history.pushState(null, "", location.pathname + location.search);
+      onRoute();
+    });
+    window.addEventListener("hashchange", onRoute);
+    window.addEventListener("popstate", () => {
+      // Back while searching (Android button, iOS swipe) closes the search only.
+      if (dialog && dialog.open) { dialog.close(); return; }
+      onRoute();
+    });
+
+    const dataUrl = location.pathname.replace(/\/+$/, "") + "/data.json";
+    fetch(dataUrl, { credentials: "same-origin", cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((json) => { data = json; onRoute(); })
+      .catch(() => {
+        const main = document.querySelector("[data-g2-main]");
+        const p = el("p", "g2-p g2-error");
+        p.innerHTML = 'Esta guía no se pudo cargar / This guide could not be loaded. WhatsApp: <a href="https://wa.me/529848079475" rel="noopener noreferrer">+52 984 807 9475</a>';
+        main.append(p);
+      });
+  }
+
+  /* popstate and hashchange can both fire for one move: render once. */
+  let lastRoute = null;
+  function onRoute(force) {
+    if (!data) return;
+    const route = location.hash;
+    if (route === lastRoute && force !== true) return;
+    lastRoute = route;
+    const target = render();
+    // "instant": styles.css sets smooth scrolling site-wide.
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - document.querySelector(".g2-bar").offsetHeight - 16;
+      window.scrollTo({ top: y, behavior: "instant" });
+      target.classList.add("is-target");
+      setTimeout(() => target.classList.remove("is-target"), 2200);
+    } else window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

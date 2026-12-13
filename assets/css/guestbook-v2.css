@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Guest Book v2 (MOCKUP) — mobile first, for older guests.
+   Montserrat only (no Cormorant), 18px base text, big tap targets,
+   sentence-case labels (no spaced-out caps), Call + WhatsApp always visible.
+   Loaded after styles.css for its colour tokens and @font-face.
+   ========================================================================== */
+
+/* styles.css stops at 600; the file is variable, so 700 is real bold, not faux. */
+@font-face {
+  font-family: 'Montserrat'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/montserrat-latin.woff2") format("woff2");
+}
+
+.g2 {
+  --dock-h: 76px;
+  background: var(--cream); color: var(--ink);
+  font-family: var(--font-sans); font-size: 18px; line-height: 1.6;
+  padding: 0 0 calc(var(--dock-h) + env(safe-area-inset-bottom));
+}
+.g2 h1, .g2 h2, .g2 h3 { font-family: var(--font-sans); letter-spacing: 0; }
+.g2 svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.g2 svg.fill { fill: currentColor; stroke: none; }
+#g2-main:focus { outline: none; }
+
+/* ---------- Top bar ---------- */
+.g2-bar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding: .55rem var(--pad-x); padding-top: max(.55rem, env(safe-area-inset-top));
+  background: rgba(246, 244, 239, .96);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-header);
+}
+.g2-bar-logo img { display: block; width: 40px; height: auto; }
+.g2-lang { display: inline-flex; border: 1.5px solid var(--green); border-radius: 999px; padding: 3px; }
+.g2-lang button {
+  min-height: 44px; padding: 0 1rem; border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 .95rem/1 var(--font-sans); color: var(--green); background: transparent;
+}
+.g2-lang button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.g2-lang button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Hero (short: the useful part starts on the first screen) ---------- */
+.g2-hero { position: relative; height: clamp(190px, 30svh, 320px); overflow: hidden; background: var(--green); }
+.g2-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g2-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 26, 19, 0) 30%, rgba(20, 26, 19, .78) 100%); }
+.g2-hero-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 var(--pad-x) 1.1rem; color: #fff; max-width: 760px; margin: 0 auto; }
+.g2-hero-kicker { margin: 0; font-size: 1rem; font-weight: 500; }
+.g2-hero-title { margin: .1rem 0 0; font-size: clamp(2.1rem, 9vw, 3.2rem); font-weight: 700; line-height: 1.05; }
+
+.g2-wrap { max-width: 760px; margin: 0 auto; padding: 1.25rem var(--pad-x) 2rem; }
+.g2-section-label { margin: 0 0 .75rem; font-size: 1.3rem; font-weight: 700; line-height: 1.25; color: var(--green); }
+
+/* ---------- Lo esencial ---------- */
+.g2-essentials { background: #fff; border-radius: 18px; box-shadow: var(--shadow-card); padding: 1.15rem; }
+.g2-times { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.g2-time { background: var(--cream); border-radius: 12px; padding: .75rem .9rem; display: flex; flex-direction: column; }
+.g2-time-label { font-size: .95rem; font-weight: 500; color: var(--stone-text); }
+.g2-time-value { font-size: 1.45rem; font-weight: 700; color: var(--green); line-height: 1.2; }
+.g2-wifi { margin-top: .6rem; display: flex; align-items: center; gap: .85rem; background: var(--sage-tint); border-radius: 12px; padding: .8rem .9rem; }
+.g2-wifi > .g2-icon { width: 34px; height: 34px; flex: none; color: var(--green); }
+.g2-wifi-text { flex: 1; display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.g2-wifi-label { font-size: .95rem; font-weight: 500; color: var(--stone-text); }
+.g2-wifi-net { font-weight: 600; }
+.g2-wifi-pass { font-size: 1.3rem; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
+.g2-wifi-pending { font-size: 1.1rem; font-weight: 600; color: var(--stone-text); font-style: italic; }
+.g2-wifi.is-pending { border: 2px dashed rgba(78, 93, 75, .35); background: transparent; }
+.g2-copy { min-height: 48px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: 600 1rem/1 var(--font-sans); cursor: pointer; }
+
+/* ---------- Tiles ---------- */
+.g2-topics { margin-top: 1.8rem; }
+.g2-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.g2-tile {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: .9rem;
+  min-height: 124px; height: 100%; padding: 1rem; border-radius: 16px;
+  background: #fff; box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none;
+  border: 2px solid transparent; transition: border-color .2s, transform .2s;
+}
+.g2-tile:hover { border-color: var(--sage); }
+.g2-tile:active { transform: scale(.98); }
+.g2-tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.g2-tile .g2-icon { width: 44px; height: 44px; padding: 9px; border-radius: 12px; background: var(--sage-tint); color: var(--green); }
+.g2-tile-title { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+.g2-help { margin: 1.6rem 0 0; text-align: center; color: var(--stone-text); font-size: 1rem; }
+
+/* ---------- Section screen ---------- */
+.g2-back {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 52px; padding: 0 1.2rem 0 .8rem; border-radius: 999px;
+  background: #fff; border: 1.5px solid var(--green); color: var(--green);
+  font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.g2-back-icon { width: 22px; height: 22px; }
+.g2-back svg { stroke-width: 2.4; }
+.g2-back--bottom { margin-top: 2.2rem; width: 100%; justify-content: center; }
+.g2-page-head { display: flex; align-items: center; gap: .9rem; margin: 1.4rem 0 .4rem; }
+.g2-page-icon { width: 52px; height: 52px; flex: none; padding: 11px; border-radius: 14px; background: var(--green); color: #fff; }
+.g2-page-title { margin: 0; font-size: clamp(1.7rem, 7vw, 2.2rem); font-weight: 700; line-height: 1.15; color: var(--ink); }
+
+.g2-body { background: #fff; border-radius: 18px; box-shadow: var(--shadow-card); padding: .4rem 1.15rem 1.4rem; margin-top: 1rem; }
+.g2-p { margin: 1rem 0 0; }
+.g2-p b, .g2-list b { font-weight: 700; color: var(--green); }
+.g2-h { margin: 1.9rem 0 .3rem; padding-top: 1.3rem; border-top: 1px solid rgba(20, 20, 20, .08); font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: var(--green); }
+.g2-body > .g2-h:first-child { border-top: 0; padding-top: 0; margin-top: 1rem; }
+.g2-list { margin: .6rem 0 0; padding: 0; list-style: none; }
+.g2-list li { position: relative; padding: .6rem 0 .6rem 1.6rem; border-bottom: 1px solid rgba(20, 20, 20, .07); }
+.g2-list li:last-child { border-bottom: 0; }
+.g2-list li::before { content: ""; position: absolute; left: .15rem; top: 1.25em; width: 9px; height: 9px; border-radius: 50%; background: var(--sage); }
+
+.g2-facts { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: .55rem; }
+.g2-fact { background: var(--cream); border-radius: 12px; padding: .75rem .9rem; }
+.g2-fact dt { font-size: .95rem; font-weight: 500; color: var(--stone-text); }
+.g2-fact dd { margin: .1rem 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--green); overflow-wrap: anywhere; }
+.g2-facts--stack { grid-template-columns: 1fr; }
+.g2-fact-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.g2-fact-link:hover { text-decoration-thickness: 2px; }
+
+.g2-cta { margin: 1.3rem 0 0; }
+.g2-btn {
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  width: 100%; min-height: 58px; padding: .8rem 1.3rem; border-radius: 999px;
+  font: 700 1.05rem/1.2 var(--font-sans); text-decoration: none; text-align: center;
+}
+.g2-btn svg { width: 24px; height: 24px; flex: none; }
+.g2-btn-icon { width: 24px; height: 24px; flex: none; }
+.g2-btn--wa { background: var(--green); color: #fff; }
+.g2-btn--wa:hover { background: var(--sage); }
+.g2-btn--ghost { background: #fff; color: var(--green); border: 1.5px solid var(--green); }
+.g2-btn--small { min-height: 52px; margin-top: .8rem; font-size: 1rem; }
+
+.g2-services { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.g2-service { padding: 1.1rem; border-radius: 14px; background: var(--cream); }
+.g2-service-title { margin: 0; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.g2-service-text { margin: .4rem 0 0; }
+
+.g2-timeline { list-style: none; margin: 1rem 0 0; padding: 0; }
+.g2-step { position: relative; padding: 0 0 1.3rem 1.7rem; border-left: 2px solid var(--sage-tint); margin-left: .45rem; }
+.g2-step:last-child { padding-bottom: 0; border-left-color: transparent; }
+.g2-step::before { content: ""; position: absolute; left: -8px; top: .35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
+.g2-step-when { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--green); }
+.g2-step-text { margin: .2rem 0 0; }
+
+.g2-rows { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.g2-row {
+  display: flex; align-items: center; gap: .85rem; min-height: 68px; padding: .8rem 1rem;
+  border-radius: 14px; background: var(--cream); color: var(--ink); text-decoration: none; border: 2px solid transparent;
+}
+.g2-row:hover { border-color: var(--sage); }
+.g2-row .g2-icon { width: 30px; height: 30px; flex: none; color: var(--green); }
+.g2-row-title { flex: 1; font-weight: 700; line-height: 1.3; }
+.g2-row-cta { flex: none; font-size: .95rem; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
+.g2-error, .g2-noscript { max-width: 760px; margin: 0 auto; padding: 2rem var(--pad-x); }
+
+/* ---------- Bottom dock: Call + WhatsApp, always visible ---------- */
+.g2-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
+  padding: .65rem var(--pad-x) calc(.65rem + env(safe-area-inset-bottom));
+  background: rgba(246, 244, 239, .97); box-shadow: 0 -1px 0 rgba(20, 20, 20, .06), 0 -8px 24px rgba(30, 38, 28, .1);
+}
+.g2-dock-btn {
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 56px; border-radius: 999px; font: 700 1.1rem/1 var(--font-sans); text-decoration: none;
+}
+.g2-dock-btn svg { width: 24px; height: 24px; }
+.g2-dock-btn--call { background: #fff; color: var(--green); border: 2px solid var(--green); }
+.g2-dock-btn--wa { background: var(--green); color: #fff; }
+
+@media (min-width: 760px) {
+  .g2-tiles { grid-template-columns: repeat(3, 1fr); }
+  .g2-services { grid-template-columns: 1fr 1fr; }
+  .g2-body { padding: .6rem 1.8rem 1.8rem; }
+  .g2-dock { max-width: 760px; margin: 0 auto; border-radius: 22px 22px 0 0; }
+  .g2-btn:not(.g2-btn--small) { width: auto; display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) { .g2-tile { transition: none; } }
+
+/* ---------- Search ---------- */
+.g2-hero-copy { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.g2-search-btn {
+  flex: none; width: 58px; height: 58px; margin-bottom: .2rem; padding: 15px; border: 0; border-radius: 50%;
+  background: #fff; color: var(--green); cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+.g2-search-btn:focus-visible, .g2-bar-search:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.g2-search-icon { display: block; width: 100%; height: 100%; }
+.g2-search-icon svg { stroke-width: 2.2; }
+/* In the bar only inside a topic: on the home the hero has the big one. */
+.g2-bar-search { display: none; margin-left: auto; width: 48px; height: 48px; padding: 12px; border: 1.5px solid var(--green); border-radius: 50%; background: #fff; color: var(--green); cursor: pointer; }
+.is-page .g2-bar-search { display: block; }
+
+/* Full height on phones; JS sets height/top from visualViewport so the
+   on-screen keyboard shortens it instead of covering it. Only the results
+   scroll; the search field stays at the top. */
+.g2-search {
+  position: fixed; inset: 0 0 auto 0; width: 100%; max-width: 760px; height: 100%; max-height: none;
+  margin: 0 auto; padding: 0; border: 0; overflow: hidden;
+  background: var(--cream); color: var(--ink); font-size: 18px;
+}
+.g2-search[open] { display: flex; flex-direction: column; }
+html.g2-lock, html.g2-lock body { overflow: hidden; }
+.g2-search::backdrop { background: rgba(20, 26, 19, .55); }
+.g2-search-head {
+  flex: none; position: relative; z-index: 1; display: flex; align-items: center; gap: .6rem;
+  padding: .8rem var(--pad-x); padding-top: max(.8rem, env(safe-area-inset-top));
+  background: var(--cream); box-shadow: var(--shadow-header);
+}
+.g2-search-field {
+  flex: 1; display: flex; align-items: center; gap: .6rem; min-height: 56px; padding: 0 1rem;
+  background: #fff; border: 2px solid var(--green); border-radius: 999px; color: var(--green);
+}
+.g2-search-field .g2-search-icon { width: 24px; height: 24px; flex: none; }
+.g2-search-field input {
+  flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent;
+  font: 500 18px/1.2 var(--font-sans); color: var(--ink); /* ≥16px: iOS doesn't zoom in on focus */
+  -webkit-appearance: none; appearance: none; border-radius: 0; padding: 0;
+}
+.g2-search-field:focus-within { box-shadow: 0 0 0 3px rgba(194, 168, 120, .6); }
+.g2-search-close { flex: none; width: 52px; height: 52px; padding: 14px; border: 0; border-radius: 50%; background: var(--sage-tint); color: var(--green); cursor: pointer; }
+.g2-search-results {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 1rem var(--pad-x) calc(2rem + env(safe-area-inset-bottom));
+}
+.g2-search-hint { margin: .5rem 0 0; color: var(--stone-text); }
+.g2-results { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.g2-result {
+  display: flex; align-items: flex-start; gap: .85rem; padding: .95rem 1rem; border-radius: 14px;
+  background: #fff; box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; border: 2px solid transparent;
+}
+.g2-result:hover, .g2-result:focus-visible { border-color: var(--sage); outline: 0; }
+.g2-result > .g2-icon { width: 40px; height: 40px; flex: none; padding: 8px; border-radius: 10px; background: var(--sage-tint); color: var(--green); }
+.g2-result-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.g2-result-title { font-weight: 700; line-height: 1.3; color: var(--green); }
+.g2-result-snippet { font-size: .95rem; line-height: 1.5; color: var(--stone-text); }
+.g2-search mark { background: rgba(194, 168, 120, .45); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* The heading a search result led to: brief highlight. */
+.g2-h { scroll-margin-top: 90px; transition: background-color .6s; border-radius: 8px; }
+.g2-h.is-target { background: rgba(194, 168, 120, .35); }
+.g2-essentials { transition: box-shadow .6s; }
+.g2-essentials.is-target { box-shadow: 0 0 0 4px rgba(194, 168, 120, .7), var(--shadow-card); }
+.g2-search-field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }

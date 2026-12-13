@@ -40,13 +40,13 @@
   },
 
   "menus": [
-    { "id": "shopping-list", "title": { "es": "Lista de compras", "en": "Shopping list" }, "url": "" },
-    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "url": "" },
-    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "" },
-    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food and beverage" }, "url": "" },
-    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "" }
+    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "lista-de-compras.pdf" },
+    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "url": "menu-de-muestra.pdf" },
+    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "menu-spa.pdf" },
+    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "url": "comida-y-bebida.pdf" },
+    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "epic-experiences.pdf" }
   ],
-  "_menus_help": "Paste each PDF link (https://…) in \"url\". A link that exists in one language only: \"url\": { \"es\": \"https://…\" } or { \"en\": \"https://…\" }, and it shows only in that language. Empty links are hidden; with all five empty, the Menus section is hidden.",
+  "_menus_help": "Put each PDF in guestbook/villa-aqua-pdf/ and write its file name in \"url\" (lowercase, numbers and dashes, e.g. \"menu-spa.pdf\"): it opens in the browser, behind the Guest Book's secret link. An https:// link also works. A link that exists in one language only: \"url\": { \"es\": \"https://…\" } or { \"en\": \"https://…\" }, and it shows only in that language. Empty links are hidden; with all five empty, the Menus section is hidden.",
 
   "sections": [
     {
@@ -62,7 +62,7 @@
           { "label": { "es": "Check-in", "en": "Check-in" }, "value": { "es": "3:00 PM", "en": "3:00 PM" } },
           { "label": { "es": "Check-out", "en": "Check-out" }, "value": { "es": "11:00 AM", "en": "11:00 AM" } },
           { "label": { "es": "Concierge", "en": "Concierge" }, "value": { "es": "Teléfono y WhatsApp 24/7", "en": "Phone and WhatsApp 24/7" } },
-          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" } }
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" }
         ] },
         { "type": "h", "text": { "es": "Ubicación", "en": "Location" } },
         { "type": "p",
@@ -87,8 +87,8 @@
                     "en": "Your concierge meets you at the villa, shows you around, explains the house guidelines and helps you settle in, with a welcome snack and refreshing drinks waiting for you." } },
         { "type": "h", "text": { "es": "Traslado de aeropuerto", "en": "Airport transfer" } },
         { "type": "p",
-          "text": { "es": "Incluido en estancias de 4 noches o más, para el número de huéspedes confirmado, si todos viajan juntos en el mismo vehículo y llegan o salen a la misma hora. Puedes elegir un traslado redondo desde y hacia Cancún (CUN) o un traslado sencillo desde o hacia Tulum (TQO).",
-                    "en": "Included for stays of 4 nights or more, for the confirmed number of guests, provided everyone travels together in the same vehicle and arrives/departs at the same time. Choose one round-trip transfer to/from Cancun (CUN) or one one-way transfer to/from Tulum (TQO)." } },
+          "text": { "es": "Incluido en estancias de 4 noches o más, para el número de huéspedes confirmado, si todos viajan juntos en el mismo vehículo y llegan o salen a la misma hora. Puedes elegir un traslado redondo desde y hacia Cancún (CUN) o un traslado sencillo desde o hacia Tulum (TQO). Si el grupo llega por terminales distintas o necesita hacer paradas, puede haber un cargo adicional.",
+                    "en": "Included for stays of 4 nights or more, for the confirmed number of guests, provided everyone travels together in the same vehicle and arrives/departs at the same time. Choose one round-trip transfer to/from Cancun (CUN) or one one-way transfer to/from Tulum (TQO). Pick-ups at different terminals or extra stops may carry an additional charge.", "_review": "Transfer minimum: Hostaway intro has no minimum, web FAQ says 4 nights; using 4 until Barbara confirms" } },
         { "type": "p",
           "text": { "es": "Traslados adicionales, horarios distintos o huéspedes que viajan por separado se coordinan por WhatsApp, con costo extra.",
                     "en": "Additional transfers, different times or guests traveling separately can be arranged on WhatsApp, at an extra cost." } },
@@ -170,10 +170,12 @@
       "title": { "es": "Servicios incluidos", "en": "Included services" },
       "blocks": [
         { "type": "list", "items": [
-          { "es": "Concierge por teléfono y WhatsApp 24/7.", "en": "Concierge by phone and WhatsApp 24/7." },
-          { "es": "Housekeeping diario, de 9:00 AM a 3:00 PM.", "en": "Daily housekeeping, 9:00 AM to 3:00 PM." },
-          { "es": "Chef privado de 8:00 AM a 4:00 PM (preparación de desayuno y comida) y servicio de bartender/mayordomo.", "en": "Private chef from 8:00 AM to 4:00 PM (breakfast and lunch preparation) and bartender/butler service.", "_review": "Confirm with Barbara which part of chef and butler is included" },
+          { "es": "Villa Host dedicado: visitas diarias y atención por teléfono y WhatsApp 24/7.", "en": "A dedicated Villa Host: daily visits and assistance by phone and WhatsApp 24/7." },
+          { "es": "Housekeeping diario, de 9:00 AM a 4:00 PM.", "en": "Daily housekeeping, 9:00 AM to 4:00 PM." },
+          { "es": "Chef privado diario de 8:00 AM a 4:00 PM (desayuno y comida). La cena tiene costo extra.", "en": "Private chef daily from 8:00 AM to 4:00 PM (breakfast and lunch). Dinner is at an extra cost.", "_source": "Hostaway intro message, current (11 Dec)" },
+          { "es": "Mayordomo de 11:00 AM a 6:00 PM.", "en": "Butler from 11:00 AM to 6:00 PM.", "_source": "Hostaway intro message, current (11 Dec)" },
           { "es": "Mantenimiento de lunes a sábado, de 9:00 AM a 3:00 PM.", "en": "Maintenance Monday to Saturday, 9:00 AM to 3:00 PM." },
+          { "es": "Artículos de baño y secadora de cabello en cada baño.", "en": "Toiletries and a hair dryer in every bathroom." },
           { "es": "Amenidades y snack de bienvenida.", "en": "Welcome amenities and snack." }
         ] },
         { "type": "h", "text": { "es": "Cómo funciona el chef", "en": "How the chef service works" } },
@@ -186,7 +188,7 @@
           { "es": "Avisa de alergias o restricciones alimenticias con al menos 48 horas de anticipación.", "en": "Let us know about allergies or dietary restrictions at least 48 hours in advance." },
           { "es": "Te recomendamos elegir los platillos de los primeros 2 días; el resto lo puedes planear con el chef ya en la villa.", "en": "We recommend choosing the dishes for the first 2 days; you can plan the rest with the chef once you're at the villa." },
           { "es": "Si prefieres ingredientes orgánicos o locales, avísanos con anticipación; la disponibilidad puede variar.", "en": "If you prefer organic or local ingredients, let us know in advance; availability may vary." },
-          { "es": "Los ingredientes y la despensa no están incluidos.", "en": "Ingredients and groceries are not included." }
+          { "es": "El servicio de chef y mayordomo no incluye la comida, las bebidas, el cargo de entrega de la despensa ni las propinas.", "en": "Chef and butler service does not include food, drinks, the grocery delivery fee or gratuities." }
         ] }
       ]
     },
@@ -312,8 +314,8 @@
         { "type": "p",
           "text": { "es": "Tu concierge está disponible por teléfono y WhatsApp las 24 horas.", "en": "Your concierge is available by phone and WhatsApp around the clock." } },
         { "type": "facts", "rows": [
-          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" } },
-          { "label": { "es": "Web", "en": "Website" }, "value": { "es": "www.mexicoluxestays.com", "en": "www.mexicoluxestays.com" } }
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" },
+          { "label": { "es": "Web", "en": "Website" }, "value": { "es": "www.mexicoluxestays.com", "en": "www.mexicoluxestays.com" }, "url": "https://www.mexicoluxestays.com" }
         ] },
         { "type": "wa", "general": true, "label": { "es": "Escribir por WhatsApp", "en": "Message us on WhatsApp" } },
         { "type": "h", "text": { "es": "Emergencias", "en": "Emergencies" }, "_missing": "Emergency contact" },

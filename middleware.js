@@ -36,6 +36,7 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    always gives 404 when asked for directly:
      /<slug>            → guestbook/<file>.html
      /<slug>/data.json  → guestbook/<file>.json (the page's content)
+     /<slug>/pdf/<name>.pdf → guestbook/<file>-pdf/<name>.pdf (menus, lists)
    Never link to it from another page, and keep it out of robots.txt and
    sitemap.xml (scripts/build-es.mjs only builds root and villas/ pages). */
 const GUESTBOOKS = [
@@ -43,6 +44,7 @@ const GUESTBOOKS = [
 ];
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
 const SLUG_FORMAT = /^[A-Za-z0-9_-]{32,128}$/;
+const PDF_PATH = /^\/pdf\/([a-z0-9-]{1,64}\.pdf)$/;
 const GUESTBOOK_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
   "Referrer-Policy": "no-referrer",
@@ -56,6 +58,8 @@ function guestbookRoute(path) {
     if (!SLUG_FORMAT.test(slug)) continue;
     if (path === `/${slug}` || path === `/${slug}/`) return { g, kind: "page" };
     if (path === `/${slug}/data.json`) return { g, kind: "data" };
+    const pdf = path.slice(slug.length + 1).match(PDF_PATH);
+    if (path.startsWith(`/${slug}/`) && pdf) return { g, kind: "pdf", name: pdf[1] };
   }
   return null;
 }
@@ -85,7 +89,9 @@ export default function middleware(request) {
     if (VILLAS.some((v) => v.match.test(url.hostname))) {
       return new Response(null, { status: 307, headers: { Location: `https://${MAIN_HOST}${path}${url.search}`, ...GUESTBOOK_HEADERS } });
     }
-    url.pathname = `/guestbook/${gb.g.file}.${gb.kind === "page" ? "html" : "json"}`;
+    url.pathname = gb.kind === "pdf"
+      ? `/guestbook/${gb.g.file}-pdf/${gb.name}`
+      : `/guestbook/${gb.g.file}.${gb.kind === "page" ? "html" : "json"}`;
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
   }
 
