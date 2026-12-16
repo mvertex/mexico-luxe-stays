@@ -131,7 +131,8 @@
       case "wa": {
         const label = t(b.label);
         if (!label) return null;
-        const href = b.general ? waHref(t(data.whatsappGeneral)) : waTopicHref(t(b.topic));
+        const message = t(b.message);
+        const href = message || b.general ? waHref(message || t(data.whatsappGeneral)) : waTopicHref(t(b.topic));
         const wrap = el("p", "gb-cta");
         wrap.append(waButton(label, href));
         return wrap;

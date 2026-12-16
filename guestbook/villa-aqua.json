@@ -1,5 +1,5 @@
 {
-  "_readme": "Guest Book content for Villa Aqua (ES/EN). Rendered by assets/js/guestbook.js. Any block, item or section with no text is hidden, so a missing fact never shows. No prices, Wi-Fi, access codes, contacts other than the public WhatsApp, or guest/booking data here: this repo is public. Items with \"_review\" are interface copy or lines to confirm with Barbara before guests see them.",
+  "_readme": "Guest Book content for Villa Aqua (ES/EN). Rendered by assets/js/guestbook-v2.js. Any block, item or section with no text is hidden, so a missing fact never shows. No prices, Wi-Fi, access codes, contacts other than the public WhatsApp, or guest/booking data here: this repo is public. Items with \"_review\" are interface copy or lines to confirm with Barbara before guests see them.",
 
   "villa": "Villa Aqua",
   "whatsapp": "529848079475",
@@ -40,13 +40,13 @@
   },
 
   "menus": [
-    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "lista-de-compras.pdf" },
-    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "url": "menu-de-muestra.pdf" },
-    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "menu-spa.pdf" },
-    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "url": "comida-y-bebida.pdf" },
-    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "epic-experiences.pdf" }
+    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "" },
+    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "url": "" },
+    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "" },
+    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "url": "" },
+    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "" }
   ],
-  "_menus_help": "Put each PDF in guestbook/villa-aqua-pdf/ and write its file name in \"url\" (lowercase, numbers and dashes, e.g. \"menu-spa.pdf\"): it opens in the browser, behind the Guest Book's secret link. An https:// link also works. A link that exists in one language only: \"url\": { \"es\": \"https://…\" } or { \"en\": \"https://…\" }, and it shows only in that language. Empty links are hidden; with all five empty, the Menus section is hidden.",
+  "_menus_help": "Set GUESTBOOK_AQUA_PDF_URLS to a JSON object keyed by menu ID, with external HTTPS URLs. Use an object with es and/or en for language-specific URLs. Empty links are hidden.",
 
   "sections": [
     {
@@ -62,7 +62,7 @@
           { "label": { "es": "Check-in", "en": "Check-in" }, "value": { "es": "3:00 PM", "en": "3:00 PM" } },
           { "label": { "es": "Check-out", "en": "Check-out" }, "value": { "es": "11:00 AM", "en": "11:00 AM" } },
           { "label": { "es": "Concierge", "en": "Concierge" }, "value": { "es": "Teléfono y WhatsApp 24/7", "en": "Phone and WhatsApp 24/7" } },
-          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" }
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" } }
         ] },
         { "type": "h", "text": { "es": "Ubicación", "en": "Location" } },
         { "type": "p",
@@ -95,8 +95,13 @@
         { "type": "wa", "topic": { "es": "un traslado", "en": "a transfer" }, "label": { "es": "Coordinar traslado", "en": "Arrange a transfer" } },
         { "type": "h", "text": { "es": "Cómo encontrar a tu chofer", "en": "How to meet your driver" }, "_missing": "Driver meeting point: pending decision (see report)" },
         { "type": "list", "items": [], "_missing": "Driver meeting point and how to recognise the driver" },
-        { "type": "h", "text": { "es": "Entrada a Playacar", "en": "Entering Playacar" }, "_missing": "Gate (caseta) instructions" },
-        { "type": "list", "items": [], "_missing": "Playacar gate instructions" }
+        { "type": "h", "text": { "es": "Entrada a Playacar", "en": "Entering Playacar" } },
+        { "type": "p",
+          "text": { "es": "Para gestionar los brazaletes de Playacar necesitamos los nombres completos de todos los huéspedes. Con ellos podrán entrar libremente al residencial a pie o en taxi. Si llegan en un vehículo rentado o propio, necesitamos todos los datos del vehículo para generar un Acceso QR.",
+                    "en": "To arrange the Playacar wristbands we need the full names of all guests. With them you can enter the residential area freely on foot or by taxi. If you arrive in a rental or private vehicle, we need all the vehicle details to generate a QR access pass." } },
+        { "type": "wa", "label": { "es": "Enviar datos por WhatsApp", "en": "Send details on WhatsApp" },
+          "message": { "es": "Hola, les envío los datos para el acceso a Playacar.\nNombres completos de todos los huéspedes: \nDatos del vehículo (si aplica): ",
+                       "en": "Hi, here are our details for access to Playacar.\nFull names of all guests: \nVehicle details (if applicable): " } }
       ]
     },
 
@@ -154,7 +159,7 @@
           { "es": "Aire acondicionado: apágalo al salir de la habitación, mantén puertas y ventanas cerradas mientras está encendido y no bajes la temperatura por debajo del límite de la villa.", "en": "Air conditioning: turn it off when you leave the room, keep doors and windows closed while it is on, and don't set it below the villa's preset limit." },
           { "es": "Estaciona solo en las áreas designadas; no bloquees la calle, las casas vecinas ni el jardín.", "en": "Park only in the designated areas; don't block the street, neighbouring properties or the lawn." },
           { "es": "Mantén las puertas cerradas con llave y guarda los objetos de valor en la caja fuerte; no los dejes en los vehículos.", "en": "Keep doors locked and store valuables in the safe; don't leave them in vehicles." },
-          { "es": "Depósito de garantía reembolsable de $2,000 USD (retención en tarjeta; si no hay daños se libera en unos 15 días, según el banco puede tardar un poco más).", "en": "Refundable $2,000 USD security deposit (a hold on your card; if there are no damages it is released in about 15 days, and depending on your bank it may take a little longer)." }
+          { "es": "Depósito de garantía reembolsable (retención en tarjeta; si no hay daños se libera en unos 15 días, según el banco puede tardar un poco más).", "en": "Refundable security deposit (a hold on your card; if there are no damages it is released in about 15 days, and depending on your bank it may take a little longer)." }
         ] },
         { "type": "h", "text": { "es": "Mascotas", "en": "Pets" } },
         { "type": "p",
@@ -172,8 +177,7 @@
         { "type": "list", "items": [
           { "es": "Villa Host dedicado: visitas diarias y atención por teléfono y WhatsApp 24/7.", "en": "A dedicated Villa Host: daily visits and assistance by phone and WhatsApp 24/7." },
           { "es": "Housekeeping diario, de 9:00 AM a 4:00 PM.", "en": "Daily housekeeping, 9:00 AM to 4:00 PM." },
-          { "es": "Chef privado diario de 8:00 AM a 4:00 PM (desayuno y comida). La cena tiene costo extra.", "en": "Private chef daily from 8:00 AM to 4:00 PM (breakfast and lunch). Dinner is at an extra cost.", "_source": "Hostaway intro message, current (11 Dec)" },
-          { "es": "Mayordomo de 11:00 AM a 6:00 PM.", "en": "Butler from 11:00 AM to 6:00 PM.", "_source": "Hostaway intro message, current (11 Dec)" },
+          { "es": "El chef y el bartender/mesero están incluidos de 8:00 a 16:00. Solo se cobra el servicio de cena.", "en": "The chef and bartender/server are included from 8:00 AM to 4:00 PM. Only dinner service costs extra." },
           { "es": "Mantenimiento de lunes a sábado, de 9:00 AM a 3:00 PM.", "en": "Maintenance Monday to Saturday, 9:00 AM to 3:00 PM." },
           { "es": "Artículos de baño y secadora de cabello en cada baño.", "en": "Toiletries and a hair dryer in every bathroom." },
           { "es": "Amenidades y snack de bienvenida.", "en": "Welcome amenities and snack." }
@@ -188,7 +192,7 @@
           { "es": "Avisa de alergias o restricciones alimenticias con al menos 48 horas de anticipación.", "en": "Let us know about allergies or dietary restrictions at least 48 hours in advance." },
           { "es": "Te recomendamos elegir los platillos de los primeros 2 días; el resto lo puedes planear con el chef ya en la villa.", "en": "We recommend choosing the dishes for the first 2 days; you can plan the rest with the chef once you're at the villa." },
           { "es": "Si prefieres ingredientes orgánicos o locales, avísanos con anticipación; la disponibilidad puede variar.", "en": "If you prefer organic or local ingredients, let us know in advance; availability may vary." },
-          { "es": "El servicio de chef y mayordomo no incluye la comida, las bebidas, el cargo de entrega de la despensa ni las propinas.", "en": "Chef and butler service does not include food, drinks, the grocery delivery fee or gratuities." }
+          { "es": "El servicio de chef y bartender/mesero no incluye la comida, las bebidas, el cargo del 20 % por entrega de la despensa ni las propinas.", "en": "Chef and bartender/server service does not include food, drinks, the 20% grocery delivery fee or gratuities." }
         ] }
       ]
     },
@@ -202,12 +206,9 @@
           "text": { "es": "Servicios con costo adicional. Pídelos por WhatsApp: te confirmamos disponibilidad y precio.",
                     "en": "Services at an extra cost. Ask on WhatsApp and we'll confirm availability and price." } },
         { "type": "services", "items": [
-          { "title": { "es": "Cenas y horas extra de chef", "en": "Dinners and extra chef hours" },
-            "text": { "es": "Cena preparada por el chef en la villa (de 6:00 a 9:00 PM) y horas adicionales de chef, según disponibilidad.", "en": "Dinner prepared by the chef at the villa (6:00 to 9:00 PM) and additional chef hours, subject to availability." },
-            "topic": { "es": "una cena u horas extra de chef", "en": "a dinner or extra chef hours" } },
-          { "title": { "es": "Horas extra de bartender", "en": "Extra bartender hours" },
-            "text": { "es": "Servicio de bartender/mayordomo fuera del horario incluido, según disponibilidad.", "en": "Bartender/butler service beyond the included hours, subject to availability." },
-            "topic": { "es": "horas extra de bartender", "en": "extra bartender hours" } },
+          { "title": { "es": "Servicio de cena", "en": "Dinner service" },
+            "text": { "es": "Cena preparada por el chef en la villa.", "en": "Dinner prepared by the chef at the villa." },
+            "topic": { "es": "el servicio de cena", "en": "dinner service" } },
           { "title": { "es": "Compras y despensa", "en": "Groceries" },
             "text": { "es": "Compra y entrega de despensa coordinadas por el equipo. Para tenerla lista a tu llegada, envía tu lista con al menos 7 días de anticipación.", "en": "Grocery shopping and delivery coordinated by our team. To have it ready when you arrive, send your list at least 7 days before arrival." },
             "topic": { "es": "compras y despensa", "en": "groceries" } },
@@ -248,22 +249,10 @@
       "title": { "es": "Alrededores", "en": "Around Villa Aqua" },
       "blocks": [
         { "type": "p",
-          "text": { "es": "Ruinas mayas, cenotes, yates y aventuras en el mar: tu concierge te recomienda y reserva experiencias a la medida de tu grupo.",
-                    "en": "Mayan ruins, cenotes, yacht charters and ocean adventures: your concierge can recommend and book experiences tailored to your group." } },
-        { "type": "list", "items": [
-          { "es": "<b>Playa y beach clubs:</b> The Reef Beach Club, dentro de Playacar Fase II (pases de día); el concierge puede coordinar otros beach clubs.", "en": "<b>Beach and beach clubs:</b> The Reef Beach Club, inside Playacar Phase II (day passes); the concierge can arrange other beach clubs." },
-          { "es": "<b>Golf:</b> la villa tiene vista a un green del campo Hard Rock Playacar.", "en": "<b>Golf:</b> the villa overlooks a green of the Hard Rock Playacar course." },
-          { "es": "<b>Compras y comida:</b> Quinta Avenida, Paseo del Carmen y Quinta Alegría en Playa del Carmen; Premium Outlets y Luxury Avenue en Cancún.", "en": "<b>Shopping and dining:</b> Quinta Avenida, Paseo del Carmen and Quinta Alegría in Playa del Carmen; Premium Outlets and Luxury Avenue in Cancun." },
-          { "es": "<b>Sitios arqueológicos:</b> Tulum, Cobá, Chichén Itzá.", "en": "<b>Archaeological sites:</b> Tulum, Cobá, Chichén Itzá." },
-          { "es": "<b>Parques:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há, Xoximilco.", "en": "<b>Parks:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há, Xoximilco." },
-          { "es": "<b>Naturaleza y mar:</b> cenotes y ríos subterráneos, esnórquel, buceo, excursiones en yate, pesca.", "en": "<b>Nature and sea:</b> cenotes and underground rivers, snorkeling, diving, yacht excursions, fishing." }
-        ] },
-        { "type": "p",
-          "text": { "es": "<b>Sargazo:</b> fenómeno natural y estacional del Caribe. Villa Aqua no está frente a la playa, así que no afecta tu estancia en la villa; tu concierge puede recomendarte alternativas según las condiciones del día.",
-                    "en": "<b>Sargassum:</b> a natural seasonal phenomenon in the Caribbean. Villa Aqua is not directly on the beach, so it does not affect your stay at the villa; your concierge can suggest alternatives depending on the day's conditions." } },
-        { "type": "wa", "topic": { "es": "restaurantes y excursiones", "en": "restaurants and excursions" }, "label": { "es": "Pedir recomendaciones", "en": "Ask for recommendations" } },
-        { "type": "h", "text": { "es": "Restaurantes recomendados", "en": "Recommended restaurants" }, "_missing": "Playa del Carmen restaurant list" },
-        { "type": "list", "items": [], "_missing": "Playa del Carmen restaurant list with name, type and map link" }
+          "text": { "es": "En la zona puedes disfrutar de la playa, visitar sitios arqueológicos y cenotes, recorrer parques o hacer actividades en el mar. Pide recomendaciones y detalles por WhatsApp.",
+                    "en": "In the area you can enjoy the beach, visit archaeological sites and cenotes, explore parks or try activities on the water. Ask for recommendations and details on WhatsApp." } },
+        { "type": "wa", "label": { "es": "Quiero más información…", "en": "I’d like more information…" },
+          "message": { "es": "Hola, quisiera más información sobre…", "en": "Hi, I’d like more information about…" } }
       ]
     },
 
@@ -277,7 +266,7 @@
           { "when": { "es": "Llegada", "en": "Arrival" },
             "text": { "es": "Check-in desde las 3:00 PM. Tu concierge te recibe, te muestra la villa y te explica las reglas. Snack y bebidas de bienvenida.", "en": "Check-in from 3:00 PM. Your concierge welcomes you, shows you the villa and explains the house guidelines. Welcome snack and drinks." } },
           { "when": { "es": "Cada día", "en": "Every day" },
-            "text": { "es": "Housekeeping diario. Chef privado de 8:00 AM a 4:00 PM (desayuno y comida). Concierge por WhatsApp para restaurantes, excursiones, spa y traslados.", "en": "Daily housekeeping. Private chef 8:00 AM to 4:00 PM (breakfast and lunch). Concierge on WhatsApp for restaurants, excursions, spa and transfers." } },
+            "text": { "es": "Housekeeping diario. Chef y bartender/mesero incluidos de 8:00 a 16:00. Concierge por WhatsApp para restaurantes, excursiones, spa y traslados.", "en": "Daily housekeeping. Chef and bartender/server included from 8:00 AM to 4:00 PM. Concierge on WhatsApp for restaurants, excursions, spa and transfers." } },
           { "when": { "es": "Noche", "en": "Evening" },
             "text": { "es": "Horario de silencio desde las 11:00 PM.", "en": "Quiet hours from 11:00 PM." } },
           { "when": { "es": "Un día antes de irte", "en": "The day before you leave" },
@@ -297,11 +286,13 @@
           "text": { "es": "Check-out a las 11:00 AM. Puede haber check-out tardío según ocupación y disponibilidad: pídelo por WhatsApp.",
                     "en": "Check-out at 11:00 AM. A late check-out may be available depending on occupancy and availability: ask on WhatsApp." } },
         { "type": "p",
-          "text": { "es": "El depósito de $2,000 USD es una retención en tarjeta y se libera en unos 15 días si no hay daños; según tu banco puede tardar un poco más.",
-                    "en": "The $2,000 USD deposit is a hold on your card and is released in about 15 days if there are no damages; depending on your bank it may take a little longer." } },
+          "text": { "es": "El depósito de garantía es una retención en tarjeta y se libera en unos 15 días si no hay daños; según tu banco puede tardar un poco más.",
+                    "en": "The security deposit is a hold on your card and is released in about 15 days if there are no damages; depending on your bank it may take a little longer." } },
         { "type": "wa", "topic": { "es": "el check-out tardío o mi traslado de salida", "en": "a late check-out or my departure transfer" }, "label": { "es": "Pedir late check-out o traslado", "en": "Ask for late check-out or transfer" } },
-        { "type": "h", "text": { "es": "Antes de salir", "en": "Before you go" }, "_missing": "Departure instructions" },
-        { "type": "list", "items": [], "_missing": "Departure instructions: keys, what to leave, who to tell" }
+        { "type": "h", "text": { "es": "Antes de salir", "en": "Before you go" } },
+        { "type": "p",
+          "text": { "es": "La puerta principal tiene cerradura electrónica, por lo que ya no se entregan llaves de ella. Solo hay llaves de las habitaciones y del bar; por favor, no se las lleven. El check-out es presencial: nuestro equipo de concierge los despedirá.",
+                    "en": "The main door has an electronic lock, so no keys are handed out for it. There are only keys for the bedrooms and the bar; please do not take them with you. Check-out is in person: our concierge team will see you off." } }
       ]
     },
 
@@ -314,12 +305,14 @@
         { "type": "p",
           "text": { "es": "Tu concierge está disponible por teléfono y WhatsApp las 24 horas.", "en": "Your concierge is available by phone and WhatsApp around the clock." } },
         { "type": "facts", "rows": [
-          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" },
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" } },
           { "label": { "es": "Web", "en": "Website" }, "value": { "es": "www.mexicoluxestays.com", "en": "www.mexicoluxestays.com" }, "url": "https://www.mexicoluxestays.com" }
         ] },
         { "type": "wa", "general": true, "label": { "es": "Escribir por WhatsApp", "en": "Message us on WhatsApp" } },
-        { "type": "h", "text": { "es": "Emergencias", "en": "Emergencies" }, "_missing": "Emergency contact" },
-        { "type": "list", "items": [], "_missing": "Emergency contact and on-site concierge name, if Barbara wants them shown" }
+        { "type": "facts", "source": "staffContacts", "rows": [
+          { "contact": "concierge", "label": { "es": "Concierge en sitio", "en": "On-site concierge" } },
+          { "contact": "emergency", "label": { "es": "Contacto de emergencia", "en": "Emergency contact" } }
+        ] }
       ]
     }
   ]

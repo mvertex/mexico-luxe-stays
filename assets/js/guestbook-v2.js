@@ -169,8 +169,9 @@
       case "wa": {
         const label = t(b.label);
         if (!label) return null;
+        const message = t(b.message);
         const wrap = el("p", "g2-cta");
-        wrap.append(waButton(label, b.general ? waHref(t(data.whatsappGeneral)) : waTopicHref(t(b.topic))));
+        wrap.append(waButton(label, message || b.general ? waHref(message || t(data.whatsappGeneral)) : waTopicHref(t(b.topic))));
         return wrap;
       }
       case "map": {

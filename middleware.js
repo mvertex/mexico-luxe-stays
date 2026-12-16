@@ -1,3 +1,5 @@
+import aquaGuestbook from "./guestbook/villa-aqua.json" with { type: "json" };
+
 /* Villa domains (casacorazonpdc.com, kasakefi.mx, villaaqua.com) are the home
    of their villa page:
    - on the villa domain, "/" (and "/es/") serve the villa page while the
@@ -34,35 +36,79 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    the variable unset, or set to something short or with odd characters, the
    page doesn't exist (404). Its files live in /guestbook/ and that folder
    always gives 404 when asked for directly:
-     /<slug>            → guestbook/<page>.html (or <file>.html)
-     /<slug>/data.json  → guestbook/<file>.json (the page's content)
-     /<slug>/pdf/<name>.pdf → guestbook/<file>-pdf/<name>.pdf (menus, lists)
-   Never link to it from another page, and keep it out of robots.txt and
-   sitemap.xml (scripts/build-es.mjs only builds root and villas/ pages). */
-const GUESTBOOKS = [
-  // page: the HTML file the slug opens (the v2 layout); file: its data and PDFs.
-  { env: "GUESTBOOK_AQUA_SLUG", file: "villa-aqua", page: "villa-aqua-v2" },
-];
+     /<slug>            → the Villa Aqua Guest Book
+     /<slug>/data.json  → bilingual content with optional Vercel configuration
+   Keep it unlinked and out of robots.txt and sitemap.xml. */
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
 const SLUG_FORMAT = /^[A-Za-z0-9_-]{32,128}$/;
-const PDF_PATH = /^\/pdf\/([a-z0-9-]{1,64}\.pdf)$/;
 const GUESTBOOK_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
   "Referrer-Policy": "no-referrer",
   "Cache-Control": "private, no-store",
 };
 
-/* Where the request lands in a Guest Book: "page", "data", or null. */
 function guestbookRoute(path) {
-  for (const g of GUESTBOOKS) {
-    const slug = (typeof process !== "undefined" && process.env && process.env[g.env]) || "";
-    if (!SLUG_FORMAT.test(slug)) continue;
-    if (path === `/${slug}` || path === `/${slug}/`) return { g, kind: "page" };
-    if (path === `/${slug}/data.json`) return { g, kind: "data" };
-    const pdf = path.slice(slug.length + 1).match(PDF_PATH);
-    if (path.startsWith(`/${slug}/`) && pdf) return { g, kind: "pdf", name: pdf[1] };
-  }
+  const slug = process.env.GUESTBOOK_AQUA_SLUG || "";
+  if (!SLUG_FORMAT.test(slug)) return null;
+  if (path === `/${slug}` || path === `/${slug}/`) return "page";
+  if (path === `/${slug}/data.json`) return "data";
   return null;
+}
+
+function readGuestbookConfig(raw) {
+  try {
+    return JSON.parse(raw || "{}") ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function externalPdfUrl(value) {
+  if (typeof value !== "string") return "";
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function guestbookData() {
+  const staff = readGuestbookConfig(process.env.GUESTBOOK_AQUA_STAFF_CONTACTS);
+  const pdfs = readGuestbookConfig(process.env.GUESTBOOK_AQUA_PDF_URLS);
+  const menus = aquaGuestbook.menus.map((menu) => {
+    const url = pdfs[menu.id] ?? menu.url;
+    return {
+      ...menu,
+      url: typeof url === "string" ? externalPdfUrl(url) : {
+        es: externalPdfUrl(url?.es),
+        en: externalPdfUrl(url?.en),
+      },
+    };
+  });
+
+  const sections = aquaGuestbook.sections.map((section) => {
+    if (section.id !== "contact") return section;
+
+    const blocks = section.blocks.map((block) => {
+      if (block.source !== "staffContacts") return block;
+
+      const rows = block.rows.flatMap(({ contact, label }) => {
+        const { name, phone } = staff[contact] || {};
+        if (typeof name !== "string" || !name.trim() ||
+            typeof phone !== "string" || !/^\+?[0-9 ().-]+$/.test(phone.trim()) ||
+            !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))) return [];
+
+        const value = `${name.trim()} · ${phone.trim()}`;
+        return [{ label, value: { es: value, en: value } }];
+      });
+      return { type: "facts", rows };
+    });
+
+    return { ...section, blocks };
+  });
+
+  return { ...aquaGuestbook, menus, sections };
 }
 
 /* No such page: a path with no file behind it, so the site's own 404 page
@@ -90,9 +136,10 @@ export default function middleware(request) {
     if (VILLAS.some((v) => v.match.test(url.hostname))) {
       return new Response(null, { status: 307, headers: { Location: `https://${MAIN_HOST}${path}${url.search}`, ...GUESTBOOK_HEADERS } });
     }
-    url.pathname = gb.kind === "pdf"
-      ? `/guestbook/${gb.g.file}-pdf/${gb.name}`
-      : gb.kind === "page" ? `/guestbook/${gb.g.page || gb.g.file}.html` : `/guestbook/${gb.g.file}.json`;
+    if (gb === "data") {
+      return Response.json(guestbookData(), { headers: GUESTBOOK_HEADERS });
+    }
+    url.pathname = "/guestbook/villa-aqua-v2.html";
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
   }
 
