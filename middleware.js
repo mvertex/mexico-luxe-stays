@@ -1,3 +1,4 @@
+import aquaSampleMenu from "./guestbook/villa-aqua-sample-menu.json" with { type: "json" };
 import aquaGuestbook from "./guestbook/villa-aqua.json" with { type: "json" };
 
 /* Villa domains (casacorazonpdc.com, kasakefi.mx, villaaqua.com) are the home
@@ -77,6 +78,7 @@ function guestbookData() {
   const staff = readGuestbookConfig(process.env.GUESTBOOK_AQUA_STAFF_CONTACTS);
   const pdfs = readGuestbookConfig(process.env.GUESTBOOK_AQUA_PDF_URLS);
   const menus = aquaGuestbook.menus.map((menu) => {
+    if (menu.section) return menu;
     const url = pdfs[menu.id] ?? menu.url;
     return {
       ...menu,
@@ -108,7 +110,7 @@ function guestbookData() {
     return { ...section, blocks };
   });
 
-  return { ...aquaGuestbook, menus, sections };
+  return { ...aquaGuestbook, menus, sections: [...sections, aquaSampleMenu] };
 }
 
 /* No such page: a path with no file behind it, so the site's own 404 page

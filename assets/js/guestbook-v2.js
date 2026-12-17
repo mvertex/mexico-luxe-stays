@@ -32,6 +32,7 @@
     copied: { es: "Copiado", en: "Copied" },
     topics: { es: "¿Qué necesitas?", en: "What do you need?" },
     back: { es: "Volver al inicio", en: "Back to start" },
+    backToMenus: { es: "Volver a menús", en: "Back to menus" },
     call: { es: "Llamar", en: "Call" },
     help: { es: "¿Dudas? Llámanos o escríbenos, a cualquier hora.", en: "Questions? Call or message us, any time." },
     search: { es: "Buscar", en: "Search" },
@@ -186,20 +187,52 @@
       }
       case "menus": {
         const links = (data.menus || []).map((m) => {
-          const url = menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
-          return url && t(m.title) ? { title: t(m.title), url } : null;
+          const href = m.section ? `#${m.section}` : menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
+          return href && t(m.title) ? { title: t(m.title), href, internal: !!m.section } : null;
         }).filter(Boolean);
         if (!links.length) return null;
         const ul = el("ul", "g2-rows");
-        links.forEach((m) => {
+        links.forEach(({ title, href, internal }) => {
           const li = el("li");
           const a = el("a", "g2-row");
-          a.href = m.url; a.target = "_blank"; a.rel = "noopener";
-          a.append(icon("menus"), el("span", "g2-row-title", m.title), el("span", "g2-row-cta", t(data.ui.openPdf)));
+          a.href = href;
+          if (!internal) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          a.append(icon("menus"), el("span", "g2-row-title", title),
+            el("span", "g2-row-cta", t(internal ? data.ui.openMenu : data.ui.openPdf)));
           li.append(a);
           ul.append(li);
         });
         return ul;
+      }
+      case "menu": {
+        const details = el("details", "g2-menu-group");
+        const summary = el("summary", "g2-menu-summary");
+        summary.append(el("h2", "", t(b.title)), icon("arrow", "g2-menu-arrow"));
+        details.append(summary);
+        const body = el("div", "g2-menu-dishes");
+        if (b.text) body.append(el("p", "g2-menu-intro", t(b.text)));
+        for (const group of b.groups) {
+          if (group.title) body.append(el("h3", "g2-menu-subtitle", t(group.title)));
+
+          const list = el("ul", "g2-menu-items");
+          for (const item of group.items) {
+            const row = el("li", "g2-menu-item");
+            row.append(el("p", "g2-menu-name", t(item.title)));
+            if (item.text) row.append(el("p", "g2-menu-description", t(item.text)));
+            if (item.options) {
+              const options = el("ul", "g2-menu-options");
+              item.options.forEach((option) => options.append(el("li", "", t(option))));
+              row.append(options);
+            }
+            list.append(row);
+          }
+          body.append(list);
+        }
+        details.append(body);
+        return details;
       }
       default: return null;
     }
@@ -310,7 +343,7 @@
     nav.setAttribute("aria-labelledby", "g2-topics-title");
     const th = el("h2", "g2-section-label", t(UI.topics)); th.id = "g2-topics-title";
     const grid = el("ul", "g2-tiles");
-    visibleSections().forEach(({ s, title }) => {
+    visibleSections().filter(({ s }) => !s.parent).forEach(({ s, title }) => {
       const li = el("li");
       const a = el("a", "g2-tile");
       a.href = `#${s.id}`;
@@ -332,12 +365,25 @@
     const wrap = el("article", "g2-wrap g2-page");
 
     const back = el("a", "g2-back");
-    back.href = "#";
-    back.append(icon("back", "g2-back-icon"), el("span", "", t(UI.back)));
+    back.href = s.parent ? `#${s.parent}` : "#";
+    back.append(icon("back", "g2-back-icon"), el("span", "", t(s.parent === "menus" ? UI.backToMenus : UI.back)));
     wrap.append(back);
 
     const head = el("header", "g2-page-head");
-    head.append(icon(s.id, "g2-page-icon"), el("h1", "g2-page-title", title));
+    if (s.logo) {
+      head.classList.add("g2-menu-head");
+      const brand = el("div", "g2-menu-brand");
+      const logo = el("img", "g2-menu-logo");
+      logo.src = s.logo;
+      logo.alt = "";
+      logo.width = 118;
+      logo.height = 70;
+      brand.append(logo, el("span", "", data.villa));
+      head.append(brand);
+    } else {
+      head.append(icon(s.id, "g2-page-icon"));
+    }
+    head.append(el("h1", "g2-page-title", title));
     wrap.append(head);
 
     const content = el("div", "g2-body");
@@ -398,6 +444,15 @@
   };
   let searchIndex = null;
 
+  const menuText = (b, localize) => [
+    localize(b.title),
+    localize(b.text),
+    ...b.groups.flatMap((group) => [
+      localize(group.title),
+      ...group.items.flatMap((item) => [localize(item.title), localize(item.text), ...(item.options || []).map(localize)]),
+    ]),
+  ].filter(Boolean).join(" · ");
+
   function blockText(b) {
     switch (b.type) {
       case "p": case "h": return both(b.text);
@@ -406,6 +461,7 @@
       case "timeline": return (b.rows || []).map((r) => `${both(r.when)} ${both(r.text)}`).join(" ");
       case "services": return (b.items || []).map((x) => `${both(x.title)} ${both(x.text)}`).join(" ");
       case "menus": return (data.menus || []).map((m) => both(m.title)).join(" ");
+      case "menu": return menuText(b, both);
       default: return "";
     }
   }
@@ -417,6 +473,7 @@
       case "timeline": return (b.rows || []).map((r) => `${t(r.when)}: ${t(r.text)}`).join(" · ");
       case "services": return (b.items || []).map((x) => `${t(x.title)}: ${t(x.text)}`).join(" · ");
       case "menus": return (data.menus || []).map((m) => t(m.title)).filter(Boolean).join(" · ");
+      case "menu": return menuText(b, t);
       default: return "";
     }
   }

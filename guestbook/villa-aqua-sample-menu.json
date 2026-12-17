@@ -1,0 +1,495 @@
+{
+  "id": "sample-menu",
+  "parent": "menus",
+  "title": {"es": "Menú de muestra", "en": "Sample menu"},
+  "logo": "/assets/img/brand/villa-aqua-icon.png",
+  "blocks": [
+    { "type": "menu", "title": {"es": "Antes de elegir", "en": "Good to know"},
+      "text": {"es": "En Villa Aqua puedes disfrutar pescados y mariscos frescos, res y pollo preparados con hierbas aromáticas, especias regionales, frutas y verduras del Caribe mexicano. El chef y el bartender/mesero están incluidos de 8:00 a 16:00 para el desayuno y la comida. Muchos huéspedes salen a cenar en Playa del Carmen. Si prefieres cenar en la villa, el chef puede preparar sus especialidades con cargo por el servicio de cena. También puedes pedir una parrillada al aire libre o consultar opciones de cena con música en vivo y entretenimiento.", "en": "At Villa Aqua you can enjoy fresh fish, seafood, beef and chicken prepared with aromatic herbs, regional spices, fruit and vegetables from the Mexican Caribbean. Chef and bartender/server service is included from 8:00 AM to 4:00 PM for breakfast and lunch. Many guests choose to dine out in Playa del Carmen. If you prefer to dine at the villa, the chef can prepare specialties for an additional dinner service charge. You can also ask about a barbecue under the stars or dining options with live music and entertainment."},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Compras y despensa", "en": "Grocery shopping"},
+              "text": {"es": "Usa la lista de compras para pedir que surtamos la despensa antes de tu llegada o durante tu estancia. Se añade un cargo del 20 % al total de las compras y puedes pagar al final de tu estancia. No se aceptan tarjetas de crédito.", "en": "Use the Grocery Shopping List to have your kitchen stocked before arrival or during your stay. A 20% surcharge is added to the grocery total, and you can pay at the end of your stay. Credit cards are not accepted."} },
+            { "title": {"es": "Productos orgánicos y locales", "en": "Organic and local produce"},
+              "text": {"es": "Si prefieres productos orgánicos o locales, avisa al chef. Están sujetos a disponibilidad.", "en": "Let the chef know if you prefer organic or local produce. These items are subject to availability."} },
+            { "title": {"es": "Alergias y restricciones alimentarias", "en": "Allergies and dietary restrictions"},
+              "text": {"es": "Comparte con el concierge o el chef, antes de llegar, cualquier alergia, restricción alimentaria o preferencia para adaptar la preparación de tus comidas.", "en": "Tell your concierge or chef about allergies, dietary restrictions or food preferences before arrival so they can adapt your meals."} },
+            { "title": {"es": "Servicio estilo familiar", "en": "Family-style service"},
+              "text": {"es": "Elige el mismo menú para todo el grupo. El equipo puede hacer excepciones para niños y personas con alergias o restricciones alimentarias. El equipo coordina las compras, prepara y sirve la comida, y limpia después. Si necesitas un servicio formal de mesa, consulta las opciones y los cargos con tu concierge.", "en": "Choose the same menu for the whole party. The team can make exceptions for children and guests with allergies or dietary restrictions. The team handles grocery shopping, food preparation, serving and cleanup. Ask your concierge about options and fees if you would like formal table service."} },
+            { "title": {"es": "Bebidas", "en": "Beverages"},
+              "text": {"es": "La villa cuenta con vinos y destilados. Puedes pagar las botellas que abras o reponerlas antes de salir. Si quieres coordinar servicio de bar, consulta con el concierge.", "en": "The villa stocks a selection of wines and spirits. You can pay for opened bottles or replace them before departure. Ask your concierge to arrange bar service."} },
+            { "title": {"es": "Planifica tus comidas", "en": "Plan your meals"},
+              "text": {"es": "Te sugerimos elegir las comidas de al menos los primeros dos días. Al llegar, puedes planear el resto con el chef. ¡Buen provecho!", "en": "We suggest planning meals for at least your first two days. You can plan the rest with the chef when you arrive. ¡Buen provecho!"} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Desayunos", "en": "Breakfast"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Continental", "en": "Continental breakfast"},
+              "text": {"es": "Dos tipos de fruta, carnes frías y quesos, pan tostado, mantequilla y mermelada. Café o té, leche y jugo de naranja.", "en": "Two kinds of fruit, cold meats and cheeses, toast, butter and jam. Coffee or tea, milk and orange juice."} },
+            { "title": {"es": "Americano", "en": "American breakfast"},
+              "text": {"es": "Fruta fresca de temporada, huevos revueltos o fritos con salchicha, pan tostado o crepas dulces, café o té y jugo de naranja.", "en": "Fresh seasonal fruit, scrambled or fried eggs with sausage, toast or sweet crêpes, coffee or tea and orange juice."} },
+            { "title": {"es": "Del chef", "en": "Chef’s breakfast"},
+              "text": {"es": "Huevos al gusto con tocino, papas hash brown, carnes frías y quesos, waffles o hot cakes y fruta fresca de temporada. Jugo de fruta natural, café, leche y pan tostado.", "en": "Eggs cooked to order with bacon, hash browns, cold meats and cheeses, waffles or pancakes and fresh seasonal fruit. Fresh fruit juice, coffee, milk and toast."} },
+            { "title": {"es": "Mexicano", "en": "Mexican breakfast"},
+              "text": {"es": "Huevos a la mexicana con jitomate, cebolla y chile serrano, o huevos divorciados sobre tortilla frita, uno con salsa verde y otro con salsa ranchera roja. Con frijoles negros refritos, totopos, fruta fresca variada, tortillas, pan dulce mexicano, café, leche y jugo de naranja recién exprimido.", "en": "Huevos a la mexicana, scrambled with tomatoes, onions and serrano chiles, or huevos divorciados on a fried tortilla, one with green salsa and the other with red ranchera sauce. Served with refried black beans, tortilla chips, assorted fresh fruit, tortillas, Mexican sweet bread, coffee, milk and freshly squeezed orange juice."} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "A la carta", "en": "À la carte"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Fruta de temporada", "en": "Seasonal fruit"},
+              "text": {"es": "Papaya, mango, guayaba, kiwi, manzana, pera y toronja.", "en": "Papaya, mango, guava, kiwi, apple, pear and grapefruit."} },
+            { "title": {"es": "Frutos rojos", "en": "Berries"},
+              "text": {"es": "Fresas, arándanos azules y moras.", "en": "Strawberries, blueberries and blackberries."} },
+            { "title": {"es": "Yogur", "en": "Yogurt"} },
+            { "title": {"es": "Granola casera", "en": "Homemade granola"} },
+            { "title": {"es": "Queso cottage", "en": "Cottage cheese"} },
+            { "title": {"es": "Avena", "en": "Oatmeal"} },
+            { "title": {"es": "Huevos al gusto", "en": "Eggs cooked to order"},
+              "text": {"es": "Revueltos, fritos o claras revueltas. Opciones: jamón, queso, chorizo mexicano, jitomate, cebolla, pimientos, champiñones, brócoli y chile serrano.", "en": "Scrambled, fried or scrambled egg whites. Choose from ham, cheese, Mexican chorizo, tomato, onion, peppers, mushrooms, broccoli and serrano chile."} },
+            { "title": {"es": "Huevos a la mexicana", "en": "Huevos a la mexicana"},
+              "text": {"es": "Huevos revueltos con pico de gallo.", "en": "Scrambled eggs with pico de gallo."} },
+            { "title": {"es": "Huevos rancheros", "en": "Huevos rancheros"},
+              "text": {"es": "Tortillas de maíz ligeramente fritas, untadas con frijoles refritos, con huevos fritos y salsa picante de jitomate.", "en": "Lightly fried corn tortillas spread with refried beans, topped with fried eggs and spicy tomato sauce."} },
+            { "title": {"es": "Huevos motuleños", "en": "Huevos motuleños"},
+              "text": {"es": "Huevos fritos sobre tortilla de maíz con frijoles refritos, queso, jamón, chícharos y salsa picante. Con plátano macho.", "en": "Fried eggs on a corn tortilla with refried beans, cheese, ham, green peas and spicy sauce, served with plantains."} },
+            { "title": {"es": "Omelettes", "en": "Omelets"},
+              "text": {"es": "De huevo entero o claras. Rellenos: queso, jamón y queso, champiñones, hierbas, pimientos, cebolla y jitomate, cebolla con chile y cilantro, camarones, o salmón ahumado y queso crema.", "en": "Whole eggs or egg whites. Fillings: cheese, ham and cheese, mushrooms, herbs, bell peppers, onions and tomatoes, onions with chile and cilantro, shrimp, or smoked salmon and cream cheese."} },
+            { "title": {"es": "Chilaquiles verdes o rojos", "en": "Green or red chilaquiles"},
+              "text": {"es": "Totopos con salsa verde o roja, queso, crema, cebolla y cilantro.", "en": "Corn tortilla chips with green or red salsa, cheese, sour cream, onions and cilantro."} },
+            { "title": {"es": "Enfrijoladas", "en": "Enfrijoladas"},
+              "text": {"es": "Tortillas de maíz bañadas en puré de frijol, rellenas de pollo o queso, con queso fresco rallado, cebolla morada encurtida y crema.", "en": "Corn tortillas dipped in bean purée, filled with chicken or cheese and topped with grated fresh cheese, pickled red onion and sour cream."} },
+            { "title": {"es": "Enchiladas", "en": "Enchiladas"},
+              "text": {"es": "Tortillas de maíz rellenas de pollo deshebrado con salsa verde, roja o mole. Con queso rallado, cebolla morada, crema y cilantro.", "en": "Corn tortillas filled with shredded chicken and topped with green salsa, red salsa or mole. Finished with grated cheese, red onions, sour cream and cilantro."} },
+            { "title": {"es": "Quesadillas", "en": "Quesadillas"},
+              "text": {"es": "Tortilla de harina con queso fundido. Ingredientes adicionales: pollo, res, jamón o camarones.", "en": "Flour tortilla with melted cheese. Add chicken, beef, ham or shrimp."} },
+            { "title": {"es": "Sopes", "en": "Sopes"},
+              "text": {"es": "Tortilla gruesa de maíz con frijoles refritos, queso, crema y salsa picante verde o roja, con lechuga, cebolla y cilantro. Puedes añadir pollo o res.", "en": "Thick corn tortilla with refried beans, cheese, sour cream and spicy green or red salsa, topped with shredded lettuce, onion and cilantro. Add chicken or beef."} }
+          ]
+        },
+        {
+          "title": {"es": "Guarniciones", "en": "Side dishes"},
+          "items": [
+            { "title": {"es": "Tocino", "en": "Bacon"} },
+            { "title": {"es": "Salchichas", "en": "Sausages"} },
+            { "title": {"es": "Chorizo", "en": "Chorizo"} },
+            { "title": {"es": "Frijoles refritos", "en": "Refried beans"} },
+            { "title": {"es": "Papas", "en": "Potatoes"} },
+            { "title": {"es": "Papas hash brown", "en": "Hash browns"} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Bebidas", "en": "Drinks"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Jugos de fruta natural", "en": "Fresh fruit juice"},
+              "text": {"es": "Naranja, toronja, sandía, piña o zanahoria. Jugo verde de apio, pepino, perejil y naranja.", "en": "Orange, grapefruit, watermelon, pineapple or carrot. Green juice with celery, cucumber, parsley and orange."} },
+            { "title": {"es": "Café recién preparado", "en": "Freshly brewed coffee"} },
+            { "title": {"es": "Café Nespresso", "en": "Nespresso coffee"} },
+            { "title": {"es": "Té", "en": "Tea"},
+              "text": {"es": "Variedad de tés.", "en": "Assorted teas."} },
+            { "title": {"es": "Leche", "en": "Milk"},
+              "text": {"es": "Entera, ligera, deslactosada o de soya.", "en": "Whole, light, lactose-free or soy."} },
+            { "title": {"es": "Leche con chocolate", "en": "Chocolate milk"},
+              "text": {"es": "Caliente o fría.", "en": "Hot or cold."} },
+            { "title": {"es": "Licuados", "en": "Smoothies"},
+              "text": {"es": "Con leche o yogur, fruta de temporada y granola, avena y miel a tu gusto.", "en": "With milk or yogurt, seasonal fruit and your choice of granola, oats and honey."} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Botanas", "en": "Snacks"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Quesadillas", "en": "Quesadillas"},
+              "text": {"es": "Tortilla de harina con queso fundido, crema y pico de gallo. Con pollo, res, jamón o camarones.", "en": "Flour tortilla with melted cheese, sour cream and pico de gallo. With chicken, beef, ham or shrimp."} },
+            { "title": {"es": "Sopes", "en": "Sopes"},
+              "text": {"es": "Tortilla gruesa de maíz con frijoles refritos, queso, crema y salsa picante verde o roja, con lechuga, cebolla y cilantro. Con pollo o res.", "en": "Thick corn tortilla with refried beans, cheese, sour cream and spicy green or red salsa, topped with shredded lettuce, onion and cilantro. With chicken or beef."} },
+            { "title": {"es": "Taquitos dorados", "en": "Taquitos dorados"},
+              "text": {"es": "Tortillas de maíz enrolladas, rellenas de pollo o res deshebrados y fritas. Con crema, queso y salsa mexicana.", "en": "Rolled, deep-fried corn tortillas filled with shredded chicken or beef, served with sour cream, cheese and Mexican salsa."} },
+            { "title": {"es": "Empanadas", "en": "Empanadas"},
+              "text": {"es": "Rellenas de pollo y queso, jamón y queso, espinaca y queso crema, o carne molida de res.", "en": "Pastry filled with chicken and cheese, ham and cheese, spinach and cream cheese, or ground beef."} },
+            { "title": {"es": "Chimichangas", "en": "Chimichangas"},
+              "text": {"es": "Burrito frito.", "en": "Deep-fried burrito."} },
+            { "title": {"es": "Guacamole con totopos", "en": "Guacamole and chips"} },
+            { "title": {"es": "Burritos", "en": "Burritos"},
+              "text": {"es": "Tortilla de harina doblada. Rellenos disponibles.", "en": "Folded flour tortilla. Choice of filling."},
+              "options": [
+                {"es": "Frijoles refritos, crema y queso, pollo, cebolla, pimiento rojo y queso.", "en": "Refried beans, sour cream and cheese, chicken, onion, red bell pepper and cheese."},
+                {"es": "Pollo, cebolla, lechuga, aguacate, crema y pico de gallo.", "en": "Chicken, onion, lettuce, avocado, sour cream and pico de gallo."},
+                {"es": "Frijoles refritos, pollo con salsa chipotle, crema y queso.", "en": "Refried beans, chicken with chipotle sauce, sour cream and cheese."},
+                {"es": "Frijoles refritos, res, crema y queso.", "en": "Refried beans, beef, sour cream and cheese."},
+                {"es": "Jamón, espinaca, pico de gallo, crema y queso.", "en": "Ham, spinach, pico de gallo, sour cream and cheese."},
+                {"es": "Camarones, lechuga, aguacate, crema y pico de gallo.", "en": "Shrimp, lettuce, avocado, sour cream and pico de gallo."},
+                {"es": "Pescado capeado, lechuga, pico de gallo y crema.", "en": "Battered fish, lettuce, pico de gallo and sour cream."},
+                {"es": "Cangrejo, queso crema, cebollín, espinaca, jitomate, cilantro y queso.", "en": "Crab, cream cheese, green onion, spinach, tomatoes, cilantro and cheese."}
+              ] },
+            { "title": {"es": "Crudités a la mexicana", "en": "Mexican crudités"},
+              "text": {"es": "Jícama, pepino y mango con chile en polvo y limón.", "en": "Jicama, cucumber and mango sprinkled with chile powder and lime."} },
+            { "title": {"es": "Crudités", "en": "Crudités"},
+              "text": {"es": "Zanahoria, pepino, apio, pimientos, coliflor y brócoli con aderezo ranch.", "en": "Carrots, cucumber, celery, bell peppers, cauliflower and broccoli florets served with ranch dip."} },
+            { "title": {"es": "Wraps", "en": "Wraps"},
+              "text": {"es": "Tortilla de harina enrollada con espinaca, pechuga de pollo a la parrilla, mango y aguacate. Con dip de chipotle o albahaca.", "en": "Flour tortilla rolled with spinach leaves, grilled chicken breast, sliced mango and avocado, served with chipotle or basil dip."} },
+            { "title": {"es": "Dip de alcachofa y espinaca con pan de ajo", "en": "Artichoke and spinach dip with garlic bread"} },
+            { "title": {"es": "Hummus con pan pita", "en": "Hummus and pita bread"} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Comida y cena", "en": "Lunch & dinner"},
+      "groups": [
+        {
+          "title": {"es": "Sopas calientes", "en": "Hot soups"},
+          "items": [
+            { "title": {"es": "Jitomate y albahaca", "en": "Tomato and basil"},
+              "text": {"es": "Sopa de sabor intenso con el aroma de la albahaca.", "en": "A full-flavored soup with the aroma of basil."} },
+            { "title": {"es": "Sopa de mariscos", "en": "Seafood soup"},
+              "text": {"es": "Con camarones, vieiras y un toque fresco y picante de jengibre.", "en": "A hearty soup with shrimp and scallops and a fresh, spicy touch of ginger."} },
+            { "title": {"es": "Minestrone", "en": "Minestrone soup"},
+              "text": {"es": "Sopa tradicional con frijoles blancos y crutones de pesto.", "en": "A hearty, traditional soup with white beans and pesto croutons."} },
+            { "title": {"es": "Sopa de lima", "en": "Sopa de lima"},
+              "text": {"es": "Sopa de pollo con el toque cítrico de la lima yucateca.", "en": "Chicken soup with a tangy twist of Yucatán lime."} },
+            { "title": {"es": "Sopa de tortilla", "en": "Tortilla soup"},
+              "text": {"es": "Tiras crujientes de tortilla de maíz en caldo de pollo con jitomate y chile chipotle. Con queso, chile seco, cilantro, aguacate y crema.", "en": "Crisp corn tortilla strips in chicken broth with tomato and chipotle. Topped with cheese, dried chile, cilantro, avocado and sour cream."} },
+            { "title": {"es": "Fideo seco", "en": "Fideo seco"},
+              "text": {"es": "Fideo corto con salsa de jitomate y un toque de chipotle. Con aguacate, queso fresco, chile guajillo y crema.", "en": "Short noodles with tomato sauce and a touch of chipotle, topped with avocado, fresh cheese, guajillo chile and sour cream."} },
+            { "title": {"es": "Crema de espárragos", "en": "Cream of asparagus"} },
+            { "title": {"es": "Sopa de frijol", "en": "Bean soup"},
+              "text": {"es": "Puré de frijoles negros sazonado con especias mexicanas, con totopos, queso y crema.", "en": "Purée of black beans seasoned with Mexican spices, topped with tortilla chips, cheese and cream."} },
+            { "title": {"es": "Crema de chile poblano", "en": "Poblano pepper cream"},
+              "text": {"es": "Crema de chile poblano asado y especiado, con queso a la parrilla.", "en": "A flavorful, spiced soup of grilled poblano peppers, garnished with grilled cheese."} },
+            { "title": {"es": "Bisque de camarón", "en": "Shrimp bisque"},
+              "text": {"es": "Sopa espesa y cremosa, flameada con brandy.", "en": "A thick, creamy soup flambéed with brandy."} }
+          ]
+        },
+        {
+          "title": {"es": "Sopas frías", "en": "Cold soups"},
+          "items": [
+            { "title": {"es": "Gazpacho", "en": "Gazpacho"},
+              "text": {"es": "Sopa fría de verduras crudas con base de jitomate.", "en": "A cold, tomato-based raw vegetable soup."} },
+            { "title": {"es": "Zanahoria y cilantro", "en": "Carrot and coriander"},
+              "text": {"es": "Sopa ligera de zanahoria con cilantro.", "en": "A simple carrot soup with coriander."} }
+          ]
+        },
+        {
+          "title": {"es": "Carpaccio", "en": "Carpaccio"},
+          "items": [
+            { "title": {"es": "Carpaccio de res", "en": "Beef carpaccio"},
+              "text": {"es": "Con rodajas de naranja y aderezo de chipotle.", "en": "Served with orange slices and chipotle dressing."} },
+            { "title": {"es": "Carpaccio de salmón o atún", "en": "Salmon or tuna carpaccio"},
+              "text": {"es": "Con alcaparras crujientes, cebolla y mayonesa casera.", "en": "Garnished with crunchy capers, onion and homemade mayonnaise."} }
+          ]
+        },
+        {
+          "title": {"es": "Ensaladas", "en": "Salads"},
+          "items": [
+            { "title": {"es": "Vieiras", "en": "Scallops"},
+              "text": {"es": "Vieiras caramelizadas con hojas verdes, espárragos crujientes, jitomates secos, láminas de parmesano y aderezo cítrico.", "en": "Caramelized scallops with mixed greens, crisp asparagus, sun-dried tomatoes, Parmesan shavings and citrus dressing."} },
+            { "title": {"es": "Langosta con aderezo agridulce", "en": "Lobster salad with sweet-and-sour dressing"},
+              "text": {"es": "Rebanadas de aguacate y mango, espárragos y cola de langosta sobre una cama de lechuga.", "en": "Sliced avocado and mango, asparagus and lobster tail on a bed of lettuce."} },
+            { "title": {"es": "Arúgula y peras caramelizadas", "en": "Arugula and caramelized pears"},
+              "text": {"es": "Con queso azul, piñones y aderezo agridulce.", "en": "With blue cheese, pine nuts and sweet-and-sour dressing."} },
+            { "title": {"es": "Caprese mexicana", "en": "Mexican caprese"},
+              "text": {"es": "Rebanadas de jitomate fresco, queso a la parrilla, albahaca y reducción de vinagre balsámico.", "en": "Fresh tomatoes, grilled cheese, basil and a balsamic vinegar reduction."} },
+            { "title": {"es": "Caprese tradicional", "en": "Traditional caprese"},
+              "text": {"es": "Rebanadas de jitomate fresco, mozzarella, albahaca y aderezo balsámico.", "en": "Fresh tomatoes, mozzarella, basil and balsamic dressing."} },
+            { "title": {"es": "Camarón y mango", "en": "Shrimp and mango"},
+              "text": {"es": "Hojas verdes, manzana verde, apio, rebanadas de mango y camarones sellados con aderezo de mango. Opción de toronja fuera de temporada de mango.", "en": "Mixed greens, green apple, celery, mango slices and seared shrimp with mango dressing. Grapefruit is an option when mangoes are out of season."} }
+          ]
+        },
+        {
+          "title": {"es": "Pastas", "en": "Pasta"},
+          "items": [
+            { "title": {"es": "Ravioles", "en": "Ravioli"},
+              "text": {"es": "Ravioles caseros rellenos de queso de cabra y hierbas, con salsa cremosa de perejil o mantequilla y salvia.", "en": "Homemade ravioli filled with goat cheese and herbs, with a creamy parsley sauce or butter and sage."} },
+            { "title": {"es": "Fettuccine con salmón a la parrilla", "en": "Fettuccine with grilled salmon"},
+              "text": {"es": "Con salsa de jitomates secos y jitomates cherry frescos.", "en": "With sun-dried tomato sauce and fresh cherry tomatoes."} },
+            { "title": {"es": "Penne al pesto con pollo", "en": "Penne al pesto with chicken"},
+              "text": {"es": "Con pesto casero y trozos de pollo.", "en": "With homemade pesto and chunks of chicken."} },
+            { "title": {"es": "Pasta Alfredo", "en": "Alfredo pasta"},
+              "text": {"es": "Con pollo o camarones.", "en": "With chicken or shrimp."} },
+            { "title": {"es": "Lasaña", "en": "Lasagna"},
+              "text": {"es": "Capas de carne de res molida de cocción lenta, espinaca, champiñones, salsa de jitomate y mozzarella.", "en": "Layers of slow-cooked ground beef, spinach, mushrooms, tomato sauce and mozzarella."} }
+          ]
+        },
+        {
+          "title": {"es": "Arroces", "en": "Rice"},
+          "items": [
+            { "title": {"es": "Risotto de mariscos", "en": "Seafood risotto"},
+              "text": {"es": "Arroz Arborio cremoso con camarones, vieiras y un toque de azafrán.", "en": "Creamy Arborio rice with shrimp, scallops and a touch of saffron."} },
+            { "title": {"es": "Arroz estilo tailandés", "en": "Thai-style rice"},
+              "text": {"es": "Arroz basmati cocido en leche de coco, con camarones aromatizados con especias asiáticas.", "en": "Basmati rice cooked in coconut milk, with shrimp infused with Asian spices."} },
+            { "title": {"es": "Paella española", "en": "Spanish paella"},
+              "text": {"es": "Tradicional con pollo, cerdo y res, o de mariscos con camarones, almejas, mejillones y calamar.", "en": "Traditional with chicken, pork and beef, or seafood paella with shrimp, clams, mussels and calamari."} }
+          ]
+        },
+        {
+          "title": {"es": "Pescados y mariscos", "en": "Seafood"},
+          "items": [
+            { "title": {"es": "Ceviche", "en": "Ceviche"},
+              "text": {"es": "Pescado local crudo marinado en jugo de limón, con jitomate en cubos, cebolla, aguacate, chile serrano y cilantro. Con totopos.", "en": "Raw local fish marinated in lime juice, with diced tomatoes, onion, avocado, serrano chile and cilantro. Served with tortilla chips."} },
+            { "title": {"es": "Ceviche tropical", "en": "Tropical ceviche"},
+              "text": {"es": "Pescado local crudo marinado en jugo de limón, con mango, pepino, cebolla morada, chile serrano, cilantro y aguacate. Con totopos.", "en": "Raw local fish marinated in lime juice, with mango, cucumber, red onion, serrano chile, cilantro and avocado. Served with tortilla chips."} },
+            { "title": {"es": "Aguachile de camarón", "en": "Shrimp aguachile"},
+              "text": {"es": "Camarones crudos marinados en jugo de limón sobre rodajas de pepino y cebolla, con mousse de aguacate y salsa de chiles verdes.", "en": "Raw shrimp marinated in lime juice on cucumber and onion slices, served with avocado mousse and green chile sauce."} },
+            { "title": {"es": "Tacos de camarón o pescado estilo Baja", "en": "Baja-style shrimp or fish tacos"},
+              "text": {"es": "Con pico de gallo y mayonesa de chipotle.", "en": "Served with pico de gallo and chipotle mayonnaise."} },
+            { "title": {"es": "Pescado entero en costra de sal de mar", "en": "Whole fish in a sea salt crust"},
+              "text": {"es": "Horneado en costra de sal, con verduras o papas gratinadas y aceite de habanero.", "en": "Baked in a salt crust, served with vegetables or potatoes au gratin and drizzled with habanero oil."} },
+            { "title": {"es": "Atún", "en": "Tuna"},
+              "text": {"es": "Lomo de atún sellado en costra de ajonjolí, con verduras en salsa asiática de soya y jengibre.", "en": "Seared sesame-crusted tuna loin with vegetables in an Asian soy-ginger sauce."} },
+            { "title": {"es": "Filete de salmón a la parrilla", "en": "Grilled salmon fillet"},
+              "text": {"es": "Con salsa BBQ, piña y aguacate.", "en": "With barbecue sauce, pineapple and avocado."} },
+            { "title": {"es": "Filete de pescado con costra de perejil y parmesano", "en": "Fish fillet with parsley and Parmesan crust"},
+              "text": {"es": "Con puré de chícharos, zanahorias caramelizadas y salsa de menta.", "en": "With mashed peas, caramelized carrots and mint sauce."} },
+            { "title": {"es": "Filete de pesca del día al estilo yucateco", "en": "Yucatán-style catch of the day"},
+              "text": {"es": "Pescado fresco marinado con achiote, limón y hierbas, con arroz y plátano macho.", "en": "Fresh fish marinated with annatto, lime and herbs, served with rice and plantains."} },
+            { "title": {"es": "Filete de pescado a la parrilla", "en": "Grilled fish fillet"},
+              "text": {"es": "Al ajillo, al mojo de ajo o pibil.", "en": "Al ajillo, mojo de ajo or pibil."} },
+            { "title": {"es": "Camarones", "en": "Shrimp"},
+              "text": {"es": "En cóctel, tempura o fritos con hojuelas de coco.", "en": "Cocktail, tempura-battered or deep-fried with coconut flakes."} },
+            { "title": {"es": "Langosta", "en": "Lobster"},
+              "text": {"es": "Thermidor o a la parrilla con mantequilla de chile.", "en": "Thermidor or grilled with chile butter."} },
+            { "title": {"es": "Vieiras", "en": "Scallops"},
+              "text": {"es": "Caramelizadas, con puré de coliflor y comino, verduras mixtas y salsa de hinojo.", "en": "Caramelized, with cumin cauliflower purée, mixed vegetables and fennel sauce."} }
+          ]
+        },
+        {
+          "title": {"es": "Pollo y pavo", "en": "Chicken & turkey"},
+          "items": [
+            { "title": {"es": "Enchiladas", "en": "Enchiladas"},
+              "text": {"es": "Tortillas de maíz rellenas de pollo deshebrado, cubiertas con salsa verde, roja o mole. Con queso rallado, cebolla morada, crema y cilantro.", "en": "Corn tortillas filled with shredded chicken and covered with green salsa, red salsa or mole. With grated cheese, red onion, sour cream and cilantro."} },
+            { "title": {"es": "Fajitas de pollo", "en": "Chicken fajitas"},
+              "text": {"es": "Con frijoles negros refritos, arroz mexicano, pico de gallo, guacamole, crema, quesadillas y tortillas de harina o de maíz.", "en": "With refried black beans, Mexican rice, pico de gallo, guacamole, sour cream, quesadillas and flour or corn tortillas."} },
+            { "title": {"es": "Pollo en salsa de estragón", "en": "Chicken in tarragon sauce"},
+              "text": {"es": "Pechuga de pollo con champiñones, alcachofas y salsa de Chardonnay y estragón.", "en": "Chicken breast with mushrooms, artichokes and Chardonnay-tarragon sauce."} },
+            { "title": {"es": "Pollo al limón", "en": "Lemon chicken"},
+              "text": {"es": "Con zanahorias a la menta y ejotes.", "en": "Served with minted carrots and green beans."} },
+            { "title": {"es": "Pollo Marsala", "en": "Chicken Marsala"},
+              "text": {"es": "Con verduras mixtas y pasta al pesto.", "en": "Served with mixed vegetables and pasta with pesto sauce."} },
+            { "title": {"es": "Pechuga de pavo", "en": "Turkey breast"},
+              "text": {"es": "Con puré de papa, ejotes con almendras tostadas y salsa de naranja.", "en": "With mashed potatoes, green beans with toasted almonds and orange sauce."} },
+            { "title": {"es": "Pollo con mole", "en": "Pollo con mole"},
+              "text": {"es": "Pechuga de pollo con mole negro de Oaxaca, arroz mexicano y tortillas de maíz.", "en": "Chicken breast with Oaxacan black mole, Mexican rice and corn tortillas."} }
+          ]
+        },
+        {
+          "title": {"es": "Res y cerdo", "en": "Beef & pork"},
+          "items": [
+            { "title": {"es": "Fajitas de res", "en": "Beef fajitas"},
+              "text": {"es": "Con frijoles negros refritos, arroz mexicano, pico de gallo, guacamole, crema, quesadillas y tortillas de harina o de maíz.", "en": "With refried black beans, Mexican rice, pico de gallo, guacamole, sour cream, quesadillas and flour or corn tortillas."} },
+            { "title": {"es": "Cochinita pibil", "en": "Cochinita pibil"},
+              "text": {"es": "Cerdo marinado en achiote y cocido en hojas de plátano. Con arroz, puré de frijoles negros, cebolla morada encurtida y salsa habanera.", "en": "Pork marinated in annatto paste and cooked in banana leaves. Served with rice, black bean purée, pickled red onion and habanero sauce."} },
+            { "title": {"es": "Lomo de cerdo en salsa de ciruela", "en": "Pork loin in plum sauce"},
+              "text": {"es": "Con puré de papa y ejotes.", "en": "Served with mashed potatoes and green beans."} },
+            { "title": {"es": "Filete de res", "en": "Beef fillet"},
+              "text": {"es": "Con puré de papa y verduras mixtas. Elige salsa de champiñones, oporto, vino tinto, bearnesa o pimienta.", "en": "With mashed potatoes, mixed vegetables and a choice of mushroom, port, red wine, béarnaise or pepper sauce."} },
+            { "title": {"es": "Corte New York", "en": "New York steak"},
+              "text": {"es": "Con papas confitadas, salsa bearnesa, berros y jitomates cherry.", "en": "Served with confit potatoes, béarnaise sauce, watercress and cherry tomatoes."} },
+            { "title": {"es": "Mar y tierra", "en": "Surf & turf"},
+              "text": {"es": "Filete de res y cola de langosta, puré de papa trufado y espárragos salteados. Elige salsa de champiñones, oporto, vino tinto o pimienta.", "en": "Beef fillet and lobster tail with truffled mashed potatoes, sautéed asparagus and a choice of mushroom, port, red wine or pepper sauce."} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Parrilla BBQ", "en": "BBQ grill"},
+      "groups": [
+        {
+          "title": {"es": "Cortes de carne · U.S. Choice / Angus", "en": "Meat cuts · U.S. Choice / Angus"},
+          "items": [
+            { "title": {"es": "New York", "en": "New York"} },
+            { "title": {"es": "Ribeye", "en": "Ribeye"} },
+            { "title": {"es": "Filete mignon", "en": "Filet mignon"} },
+            { "title": {"es": "T-bone", "en": "T-bone"} },
+            { "title": {"es": "Cowboy", "en": "Cowboy"} }
+          ]
+        },
+        {
+          "title": {"es": "Cortes de carne · Nacionales", "en": "Meat cuts · Domestic"},
+          "items": [
+            { "title": {"es": "Arrachera", "en": "Flank steak"} },
+            { "title": {"es": "Chuletas de cerdo", "en": "Pork chops"} },
+            { "title": {"es": "Chuletas de res", "en": "Beef chops"} }
+          ]
+        },
+        {
+          "title": {"es": "Otras carnes", "en": "Other meats"},
+          "items": [
+            { "title": {"es": "Pechuga de pollo", "en": "Chicken breast"} },
+            { "title": {"es": "Alitas de pollo", "en": "Chicken wings"} },
+            { "title": {"es": "Hamburguesas de res", "en": "Beef burgers"} },
+            { "title": {"es": "Hamburguesas de pollo", "en": "Chicken burgers"} },
+            { "title": {"es": "Hamburguesas de pavo", "en": "Turkey burgers"} },
+            { "title": {"es": "Chorizo mexicano", "en": "Mexican chorizo"} },
+            { "title": {"es": "Chorizo argentino", "en": "Argentinian chorizo"} },
+            { "title": {"es": "Chistorra", "en": "Chistorra (Spanish sausage)"} },
+            { "title": {"es": "Salchichas para hot dog", "en": "Hot dog sausages"} }
+          ]
+        },
+        {
+          "title": {"es": "Pescados y mariscos", "en": "Fish & seafood"},
+          "items": [
+            { "title": {"es": "Filete de salmón", "en": "Salmon fillet"} },
+            { "title": {"es": "Camarones jumbo", "en": "Jumbo shrimp"} },
+            { "title": {"es": "Pescado entero a la talla", "en": "Whole fish a la talla"} },
+            { "title": {"es": "Pulpo", "en": "Octopus"} }
+          ]
+        },
+        {
+          "title": {"es": "Brochetas", "en": "Kebabs"},
+          "items": [
+            { "title": {"es": "Camarón", "en": "Shrimp"} },
+            { "title": {"es": "Res", "en": "Beef"} },
+            { "title": {"es": "Mixtas", "en": "Mixed"} },
+            { "title": {"es": "Pollo", "en": "Chicken"} },
+            { "title": {"es": "Verduras", "en": "Vegetables"} }
+          ]
+        },
+        {
+          "title": {"es": "Verduras", "en": "Vegetables"},
+          "items": [
+            { "title": {"es": "Cebollas", "en": "Onions"} },
+            { "title": {"es": "Cebollines", "en": "Scallions"} },
+            { "title": {"es": "Papas al horno", "en": "Baked potatoes"} },
+            { "title": {"es": "Calabacitas", "en": "Zucchini"} },
+            { "title": {"es": "Elote", "en": "Corn on the cob"} },
+            { "title": {"es": "Chiles poblanos", "en": "Poblano peppers"} },
+            { "title": {"es": "Frijoles charros", "en": "Charro beans"} },
+            { "title": {"es": "Espárragos", "en": "Asparagus"} },
+            { "title": {"es": "Pimientos rojos y verdes", "en": "Red and green bell peppers"} },
+            { "title": {"es": "Ejotes", "en": "Green beans"} },
+            { "title": {"es": "Hongos portobello", "en": "Portobello mushrooms"} }
+          ]
+        },
+        {
+          "title": {"es": "Guarniciones y ensaladas", "en": "Sides & salads"},
+          "items": [
+            { "title": {"es": "Ensalada verde", "en": "Green salad"} },
+            { "title": {"es": "Ensalada Cobb", "en": "Cobb salad"} },
+            { "title": {"es": "Ensalada de col", "en": "Coleslaw"} },
+            { "title": {"es": "Ensalada César", "en": "Caesar salad"} },
+            { "title": {"es": "Ensalada caprese", "en": "Caprese salad"} },
+            { "title": {"es": "Ensalada de papa", "en": "Potato salad"} },
+            { "title": {"es": "Queso fundido", "en": "Queso fundido (melted cheese)"} },
+            { "title": {"es": "Papas al romero", "en": "Rosemary potatoes"} },
+            { "title": {"es": "Puré de papa", "en": "Mashed potatoes"} }
+          ]
+        },
+        {
+          "title": {"es": "Salsas", "en": "Sauces"},
+          "items": [
+            { "title": {"es": "Chimichurri clásico", "en": "Classic chimichurri"} },
+            { "title": {"es": "Pico de gallo", "en": "Pico de gallo"} },
+            { "title": {"es": "Salsa macha", "en": "Macha sauce"} },
+            { "title": {"es": "Salsa habanera", "en": "Habanero sauce"} },
+            { "title": {"es": "Salsa verde picante", "en": "Green hot sauce"} },
+            { "title": {"es": "Salsa roja ranchera", "en": "Red ranchera sauce"} },
+            { "title": {"es": "Salsa BBQ", "en": "BBQ sauce"} },
+            { "title": {"es": "Chiles jalapeños", "en": "Jalapeño peppers"} },
+            { "title": {"es": "Chimichurri con jitomates secos", "en": "Chimichurri with sun-dried tomatoes"} }
+          ]
+        },
+        {
+          "title": {"es": "Aderezos", "en": "Dressings"},
+          "items": [
+            { "title": {"es": "Mayonesa casera", "en": "Homemade mayonnaise"} },
+            { "title": {"es": "César", "en": "Caesar"} },
+            { "title": {"es": "Aurora", "en": "Aurora"} },
+            { "title": {"es": "Mil islas", "en": "Thousand Island"} },
+            { "title": {"es": "Chipotle", "en": "Chipotle"} },
+            { "title": {"es": "Cilantro", "en": "Coriander"} },
+            { "title": {"es": "Ajo asado", "en": "Roasted garlic"} },
+            { "title": {"es": "Queso azul", "en": "Blue cheese"} },
+            { "title": {"es": "Mostaza", "en": "Mustard"} },
+            { "title": {"es": "Cátsup", "en": "Ketchup"} },
+            { "title": {"es": "Pepinillos", "en": "Pickles"} }
+          ]
+        },
+        {
+          "title": {"es": "Vinagretas", "en": "Vinaigrettes"},
+          "items": [
+            { "title": {"es": "Balsámico y miel", "en": "Balsamic and honey"} },
+            { "title": {"es": "Miel y mostaza", "en": "Honey mustard"} },
+            { "title": {"es": "Orégano y vinagre de Jerez", "en": "Oregano and sherry vinegar"} },
+            { "title": {"es": "Naranja", "en": "Orange"} },
+            { "title": {"es": "Mango y chile rojo", "en": "Mango and red chile"} },
+            { "title": {"es": "Tamarindo y aceite de cacahuate", "en": "Tamarind and peanut oil"} },
+            { "title": {"es": "Cilantro y jengibre", "en": "Coriander and ginger"} },
+            { "title": {"es": "Jengibre y limón", "en": "Ginger and lemon"} },
+            { "title": {"es": "Limón y soya", "en": "Lemon and soy"} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Postres", "en": "Desserts"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Tarta de frutas", "en": "Fruit tart"} },
+            { "title": {"es": "Tarta de chocolate", "en": "Chocolate tart"} },
+            { "title": {"es": "Tarte Tatin con helado de vainilla", "en": "Tarte Tatin with vanilla ice cream"} },
+            { "title": {"es": "Pay de limón", "en": "Lemon pie"} },
+            { "title": {"es": "Peras pochadas en vino tinto", "en": "Poached pears in red wine"} },
+            { "title": {"es": "Frutos rojos en canasta de tul con sabayón de champaña", "en": "Berries in a tulle basket with Champagne sabayon"} },
+            { "title": {"es": "Arroz con leche", "en": "Arroz con leche"},
+              "text": {"es": "Con buñuelo inflado, azúcar, canela y salsa de caramelo.", "en": "Rice pudding with a crisp, puffed buñuelo, sugar, cinnamon and caramel sauce."} },
+            { "title": {"es": "Flan", "en": "Flan"},
+              "text": {"es": "Flan cremoso horneado con jarabe de vainilla.", "en": "Creamy baked custard served with vanilla syrup."} },
+            { "title": {"es": "Tiramisú", "en": "Tiramisu"},
+              "text": {"es": "Postre tradicional italiano de café y mascarpone.", "en": "Traditional Italian dessert with coffee and mascarpone."} },
+            { "title": {"es": "Panna cotta", "en": "Panna cotta"},
+              "text": {"es": "Gelatina cremosa con coulis de frutas.", "en": "Creamy set dessert served with fruit coulis."} },
+            { "title": {"es": "Mousse de chocolate", "en": "Chocolate mousse"} }
+          ]
+        }
+      ]
+    },
+    { "type": "menu", "title": {"es": "Menú infantil", "en": "Kids’ menu"},
+      "groups": [
+        {
+          "items": [
+            { "title": {"es": "Waffles, hot cakes o pan francés", "en": "Waffles, pancakes or French toast"},
+              "text": {"es": "Con mantequilla y jarabe de maple.", "en": "Served with butter and maple syrup."} },
+            { "title": {"es": "Fruta fresca", "en": "Fresh fruit"} },
+            { "title": {"es": "Huevos al gusto", "en": "Eggs cooked to order"} },
+            { "title": {"es": "Hot dog", "en": "Hot dog"},
+              "text": {"es": "Salchicha de pavo o res, con pico de gallo, cátsup, mayonesa y mostaza.", "en": "Turkey or beef sausage with pico de gallo, ketchup, mayonnaise and mustard."} },
+            { "title": {"es": "Minihamburguesa", "en": "Mini burger"},
+              "text": {"es": "De res, pollo o pavo, con jitomate, lechuga, cebolla, pepinillos, cátsup, mayonesa y mostaza.", "en": "Beef, chicken or turkey, with tomato, lettuce, onion, pickles, ketchup, mayonnaise and mustard."} },
+            { "title": {"es": "Deditos de pollo, pescado o queso", "en": "Chicken, fish or cheese fingers"},
+              "text": {"es": "Con salsa BBQ, tártara o de frutos rojos.", "en": "With barbecue, tartar or red berry sauce."} },
+            { "title": {"es": "Quesadillas", "en": "Quesadillas"},
+              "text": {"es": "Tortilla con queso fundido. Puedes añadir pollo, res o jamón.", "en": "Tortilla with melted cheese. Add chicken, beef or ham."} },
+            { "title": {"es": "Pizza", "en": "Pizza"},
+              "text": {"es": "Casera, con pan pita, salsa de jitomate y mozzarella. Puedes añadir pepperoni, salchicha o jamón.", "en": "Homemade on pita bread with tomato sauce and mozzarella. Add pepperoni, sausage or ham."} },
+            { "title": {"es": "Sopa de pollo", "en": "Chicken soup"},
+              "text": {"es": "Caldo de pollo tradicional con pollo, zanahoria, brócoli y maíz.", "en": "Traditional chicken broth with chicken, carrots, broccoli and corn."} },
+            { "title": {"es": "Sopa de jitomate", "en": "Tomato soup"},
+              "text": {"es": "Sopa italiana clásica, con crutones.", "en": "Classic Italian tomato soup served with croutons."} },
+            { "title": {"es": "Sopa de zanahoria", "en": "Carrot soup"} },
+            { "title": {"es": "Pasta", "en": "Pasta"},
+              "text": {"es": "Espagueti, fettuccine, penne o fusilli. Con salsa Alfredo, pomodoro, boloñesa o mantequilla.", "en": "Spaghetti, fettuccine, penne or fusilli. With Alfredo, pomodoro, Bolognese or butter sauce."} },
+            { "title": {"es": "Lasaña boloñesa", "en": "Lasagna Bolognese"} },
+            { "title": {"es": "Pechuga de pollo", "en": "Chicken breast"},
+              "text": {"es": "A la parrilla o empanizada, con verduras al vapor.", "en": "Grilled or breaded, served with steamed vegetables."} },
+            { "title": {"es": "Filete de pescado", "en": "Fish fillet"},
+              "text": {"es": "A la parrilla o empanizado, con puré de papa o arroz.", "en": "Grilled or breaded, served with mashed potatoes or rice."} },
+            { "title": {"es": "Albóndigas", "en": "Meatballs"},
+              "text": {"es": "Albóndigas tradicionales de res en salsa de jitomate.", "en": "Traditional beef meatballs in tomato sauce."} }
+          ]
+        }
+      ]
+    }
+  ]
+}

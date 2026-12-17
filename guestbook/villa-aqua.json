@@ -12,6 +12,7 @@
     "contents": { "es": "Contenido", "en": "Contents" },
     "whatsapp": { "es": "WhatsApp", "en": "WhatsApp" },
     "askWhatsapp": { "es": "Pedir por WhatsApp", "en": "Ask on WhatsApp" },
+    "openMenu": { "es": "Ver menú", "en": "View menu" },
     "openPdf": { "es": "Abrir PDF", "en": "Open PDF" },
     "openMap": { "es": "Abrir en Google Maps", "en": "Open in Google Maps" },
     "expandAll": { "es": "Abrir todo", "en": "Expand all" },
@@ -41,7 +42,7 @@
 
   "menus": [
     { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "" },
-    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "url": "" },
+    { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "section": "sample-menu" },
     { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "" },
     { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "url": "" },
     { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "" }
@@ -237,7 +238,7 @@
     {
       "id": "menus",
       "image": "/assets/img/services/chef-800w.webp",
-      "title": { "es": "Menús y PDF", "en": "Menus and PDFs" },
+      "title": { "es": "Menús", "en": "Menus" },
       "blocks": [
         { "type": "menus" }
       ]
