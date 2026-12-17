@@ -242,7 +242,17 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
 .g2-search-field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 
 /* Villa Aqua sample menu */
+@font-face {
+  font-family: Raleway;
+  src: url('../fonts/raleway-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+}
+
 .g2-menu-page {
+  --menu-font: 'Raleway', Arial, sans-serif;
+  font-family: var(--menu-font);
   --menu-paper: #faf7ee;
   --menu-ink: #263d33;
   --menu-text: #363b32;
@@ -281,7 +291,7 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
   gap: .48rem;
   color: var(--menu-ink);
   font-size: .72rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: .24em;
   text-indent: .24em;
   text-transform: uppercase;
@@ -293,8 +303,8 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
 }
 .g2-menu-head .g2-page-title {
   color: var(--menu-ink);
-  font: 500 clamp(2.45rem, 7.7vw, 4.7rem)/.98 var(--font-display);
-  letter-spacing: -.025em;
+  font: 400 clamp(2rem, 6vw, 3.8rem)/1.08 var(--menu-font);
+  letter-spacing: .025em;
   text-wrap: balance;
 }
 .g2-menu-head::after {
@@ -323,7 +333,7 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
   padding: 0 0 1.1rem;
   color: var(--menu-muted);
   font-size: .76rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 .g2-menu-filter select {
   min-height: 44px;
@@ -333,7 +343,7 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
   border-radius: 2px;
   background: transparent;
   color: var(--menu-ink);
-  font: 600 .96rem/1.3 var(--font-sans);
+  font: 500 1rem/1.3 var(--menu-font);
 }
 .g2-menu-filter select:focus-visible { outline: 2px solid var(--menu-ink); outline-offset: 3px; }
 
@@ -344,21 +354,21 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
 .g2 .g2-menu-category {
   margin: 0 0 .65rem;
   color: var(--menu-ink);
-  font: 600 clamp(2rem, 5.2vw, 3rem)/1.04 var(--font-display);
-  letter-spacing: -.012em;
+  font: 400 clamp(1.65rem, 4.8vw, 2.5rem)/1.14 var(--menu-font);
+  letter-spacing: .04em;
+  text-align: center;
 }
 .g2-menu-intro {
   max-width: 58ch;
   margin: .65rem 0 .95rem;
-  font: 500 clamp(1.22rem, 2.5vw, 1.42rem)/1.36 var(--font-display);
+  font: 400 clamp(1rem, 2vw, 1.13rem)/1.6 var(--menu-font);
 }
 .g2 .g2-menu-subtitle {
   margin: 1.6rem 0 .35rem;
   color: var(--menu-muted);
-  font-size: .77rem;
-  font-weight: 700;
+  font: 500 .77rem/1.45 var(--menu-font);
   letter-spacing: .12em;
-  line-height: 1.45;
+  text-align: center;
   text-transform: uppercase;
 }
 .g2-menu-subtitle:first-child { margin-top: .95rem; }
@@ -377,13 +387,13 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
   margin: 0;
   color: var(--menu-ink);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.36;
 }
 .g2-menu-description, .g2-menu-options {
   margin: .14rem 0 0;
   color: var(--menu-muted);
-  font: 500 1.19rem/1.38 var(--font-display);
+  font: 400 .98rem/1.55 var(--menu-font);
 }
 .g2-menu-options { padding-left: 1.15rem; }
 .g2-menu-options li + li { margin-top: .15rem; }
