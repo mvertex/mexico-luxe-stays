@@ -1,0 +1,301 @@
+{
+  "_readme": "Guest Book content for Kasa Kefi (ES/EN). Same format as villa-aqua.json, rendered by assets/js/guestbook-v2.js. Any block, item or section with no text is hidden, so a missing fact never shows: blocks marked \"_missing\" are left empty on purpose until the owner sends the information. No Wi-Fi, access codes, contacts other than the public WhatsApp, or guest/booking data here: this repo is public. Items with \"_review\" are lines to confirm with the owner before guests see them. Sources: villas-data.js (Kasa Kefi page and FAQ) and the Dog-Friendly Rules PDF.",
+
+  "villa": "Kasa Kefi",
+  "whatsapp": "529848079475",
+  "whatsappLabel": "+52 984 807 9475",
+  "website": "https://www.mexicoluxestays.com",
+
+  "ui": {
+    "title": { "es": "Guest Book · Kasa Kefi", "en": "Guest Book · Kasa Kefi" },
+    "eyebrow": { "es": "Guest Book", "en": "Guest Book" },
+    "contents": { "es": "Contenido", "en": "Contents" },
+    "whatsapp": { "es": "WhatsApp", "en": "WhatsApp" },
+    "askWhatsapp": { "es": "Pedir por WhatsApp", "en": "Ask on WhatsApp" },
+    "openPdf": { "es": "Abrir PDF", "en": "Open PDF" },
+    "openMap": { "es": "Abrir en Google Maps", "en": "Open in Google Maps" },
+    "expandAll": { "es": "Abrir todo", "en": "Expand all" },
+    "collapseAll": { "es": "Cerrar todo", "en": "Collapse all" },
+    "langLabel": { "es": "Idioma", "en": "Language" },
+    "backToTop": { "es": "Volver arriba", "en": "Back to top" },
+    "footer": { "es": "Mexico Luxe Stays · Guía para huéspedes de Kasa Kefi", "en": "Mexico Luxe Stays · Kasa Kefi guest guide" }
+  },
+
+  "whatsappGreeting": {
+    "es": "Hola, estoy en Kasa Kefi y quisiera información sobre",
+    "en": "Hi, I'm staying at Kasa Kefi and would like information about"
+  },
+  "whatsappGeneral": {
+    "es": "Hola, estoy en Kasa Kefi y quisiera información.",
+    "en": "Hi, I'm staying at Kasa Kefi and would like some information."
+  },
+
+  "wifi": { "network": "", "password": "", "_missing": "Wi-Fi (Starlink): network and password. While empty the home card shows 'Por confirmar'." },
+
+  "hero": {
+    "image": "/assets/img/hero-kasa-kefi.webp",
+    "srcset": "/assets/img/hero-kasa-kefi-800w.webp 800w, /assets/img/hero-kasa-kefi-1200w.webp 1200w, /assets/img/hero-kasa-kefi.webp 1752w",
+    "alt": { "es": "Kasa Kefi entre los viñedos del Valle de Guadalupe", "en": "Kasa Kefi among the vineyards of Valle de Guadalupe" }
+  },
+
+  "menus": [
+    { "id": "pet-rules", "title": { "es": "Reglas para perros (Dog-Friendly Rules)", "en": "Dog-Friendly Rules" }, "url": "" },
+    { "id": "breakfast-menu", "title": { "es": "Menú de desayuno", "en": "Breakfast menu" }, "url": "", "_missing": "Breakfast menu PDF" },
+    { "id": "chef-menu", "title": { "es": "Menú del chef privado", "en": "Private chef menu" }, "url": "", "_missing": "Private chef / dinner menu PDF" },
+    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "", "_missing": "Spa menu PDF" },
+    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "", "_missing": "Grocery list PDF" },
+    { "id": "experiences", "title": { "es": "Experiencias en el Valle", "en": "Valle experiences" }, "url": "", "_missing": "Experiences / wine tours PDF" }
+  ],
+  "_menus_help": "Set GUESTBOOK_KEFI_PDF_URLS to a JSON object keyed by menu ID, with external HTTPS URLs. Use an object with es and/or en for language-specific URLs. Empty links are hidden.",
+
+  "sections": [
+    {
+      "id": "welcome",
+      "image": "/assets/img/villas/kasa-kefi-outdoor-02-800w.webp",
+      "title": { "es": "Bienvenida y datos clave", "en": "Welcome and key info" },
+      "open": true,
+      "blocks": [
+        { "type": "p", "_review": true,
+          "text": { "es": "Bienvenido a Kasa Kefi. Aquí tienes en un solo lugar la información de la casa, los servicios, las experiencias del Valle y cómo contactarnos. Tu concierge está disponible por WhatsApp.",
+                    "en": "Welcome to Kasa Kefi. Here you will find the house information, services, Valle experiences and how to reach us, all in one place. Your concierge is available on WhatsApp." } },
+        { "type": "facts", "rows": [
+          { "label": { "es": "Check-in", "en": "Check-in" }, "value": { "es": "3:00 PM", "en": "3:00 PM" } },
+          { "label": { "es": "Check-out", "en": "Check-out" }, "value": { "es": "11:00 AM", "en": "11:00 AM" } },
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" }
+        ] },
+        { "type": "h", "text": { "es": "Ubicación", "en": "Location" } },
+        { "type": "p",
+          "text": { "es": "Dentro de Kasa Kava, un fraccionamiento privado en el Valle de Guadalupe, Baja California, rodeado de viñedos y cerca de algunas de las mejores bodegas y restaurantes del Valle.",
+                    "en": "Inside Kasa Kava, a private gated estate in Valle de Guadalupe, Baja California, surrounded by vineyards and close to some of the Valle's finest wineries and restaurants." } },
+        { "type": "list", "items": [], "_missing": "Driving times: Ensenada, Tijuana airport (TIJ), San Diego border, nearest wineries" },
+        { "type": "map", "url": "https://www.google.com/maps/place/Kasa+Kefi,+Luxurious+Vineyard+Oasis+in+Kasa+Kava+Valle+d+Guadalupe/@32.1081276,-116.5731073,18z/data=!4m14!1m2!2m1!1sKasa+Kava+Valle+de+Guadalupe!3m10!1s0x80d8fa8e45ca2775:0xe24a0aa5abaee451!5m2!4m1!1i2!8m2!3d32.1081276!4d-116.5708542!15sChxLYXNhIEthdmEgVmFsbGUgZGUgR3VhZGFsdXBlkgEPdmFjYXRpb25fcmVudGFs4AEA!16s%2Fg%2F11z524ws2q!17BQ0FF" }
+      ]
+    },
+
+    {
+      "id": "arrival",
+      "image": "/assets/img/services/concierge-welcome-800w.webp",
+      "title": { "es": "Llegada y traslados", "en": "Arrival and transfers" },
+      "blocks": [
+        { "type": "p", "_missing": "How guests are received at the villa (who meets them, welcome amenities)",
+          "text": { "es": "", "en": "" } },
+        { "type": "h", "text": { "es": "Transporte privado", "en": "Private transportation" } },
+        { "type": "p",
+          "text": { "es": "Podemos organizar transporte privado desde San Diego o Tijuana, o un chofer dedicado durante tu estancia para recorrer bodegas y restaurantes sin preocuparte por manejar. Tiene costo adicional.",
+                    "en": "We can arrange private transportation from San Diego or Tijuana, or a dedicated driver for your stay so you can visit wineries and restaurants without worrying about who's driving. At an extra cost." } },
+        { "type": "wa", "topic": { "es": "transporte privado", "en": "private transportation" }, "label": { "es": "Coordinar transporte", "en": "Arrange transportation" } },
+        { "type": "h", "text": { "es": "Cómo llegar", "en": "Getting there" }, "_missing": "Driving directions" },
+        { "type": "list", "items": [], "_missing": "Driving directions to the villa (from Tijuana / Ensenada), road conditions" },
+        { "type": "h", "text": { "es": "Entrada a Kasa Kava", "en": "Entering Kasa Kava" }, "_missing": "Gate instructions" },
+        { "type": "list", "items": [], "_missing": "Kasa Kava gate instructions, parking on arrival" }
+      ]
+    },
+
+    {
+      "id": "house",
+      "image": "/assets/img/villas/kasa-kefi-living-01-800w.webp",
+      "title": { "es": "La casa", "en": "The house" },
+      "blocks": [
+        { "type": "facts", "rows": [
+          { "label": { "es": "Huéspedes", "en": "Guests" }, "value": { "es": "Hasta 12", "en": "Up to 12" } },
+          { "label": { "es": "Recámaras", "en": "Bedrooms" }, "value": { "es": "4", "en": "4" } },
+          { "label": { "es": "Camas", "en": "Beds" }, "value": { "es": "7", "en": "7" } },
+          { "label": { "es": "Baños", "en": "Bathrooms" }, "value": { "es": "4.5", "en": "4.5" } },
+          { "label": { "es": "Superficie", "en": "Size" }, "value": { "es": "400 m²", "en": "400 m²" } }
+        ] },
+        { "type": "h", "text": { "es": "Recámaras", "en": "Bedrooms" } },
+        { "type": "list", "items": [
+          { "es": "Suite Principal: cama king, baño privado y terraza con área de estar y fogata (máx. 2).", "en": "Master Suite: king bed, private bathroom and terrace with lounge seating and fire pit (max. 2)." },
+          { "es": "Suite 1: cama king más cama individual XL en un rincón privado, baño propio y terraza con fogata (máx. 3).", "en": "Suite 1: king bed plus an XL twin in a private nook, ensuite bathroom and fire-pit terrace (max. 3)." },
+          { "es": "Suite 2: dos camas matrimoniales más cama individual XL en un rincón privado, baño propio y terraza con fogata (máx. 5).", "en": "Suite 2: two double beds plus an XL twin in a private nook, ensuite bathroom and fire-pit terrace (max. 5)." },
+          { "es": "Estudio: sofá cama queen, baño completo y espacio exterior privado (máx. 2).", "en": "Studio: queen sofa bed, full bathroom and private outdoor space (max. 2)." }
+        ] },
+        { "type": "p",
+          "text": { "es": "Cada recámara tiene blancos de lujo, Smart TV, Amazon Echo con Alexa, cafetera Nespresso, caja fuerte, secadora de pelo, vaporizador de ropa y batas.",
+                    "en": "Every bedroom has luxury linens, a Smart TV, Amazon Echo with Alexa, a Nespresso machine, a safe, a hair dryer, a garment steamer and bathrobes." } },
+        { "type": "h", "text": { "es": "Alberca y terraza", "en": "Pool and terrace" } },
+        { "type": "p",
+          "text": { "es": "Alberca infinita tipo plunge pool, amplia terraza con vista a las montañas y los viñedos, sala hundida con fogata, camastros, comedor exterior y asador. Los niños deben estar siempre supervisados en la alberca.",
+                    "en": "Infinity plunge pool, a large terrace with mountain and vineyard views, sunken lounge with fire pit, sun loungers, outdoor dining and a BBQ. Children must always be supervised at the pool." } },
+        { "type": "list", "items": [], "_missing": "Pool: heated or not, depth, hours; how to light the fire pits and the ethanol fireplace" },
+        { "type": "h", "text": { "es": "Amenidades", "en": "Amenities" } },
+        { "type": "list", "items": [
+          { "es": "Cocina totalmente equipada: lavavajillas, horno, estufa, microondas, licuadora, tostador y hervidor.", "en": "Fully equipped kitchen: dishwasher, oven, stove, microwave, blender, toaster and kettle." },
+          { "es": "Dos salas con TV y sonido Sonos.", "en": "Two living rooms with TV and Sonos sound." },
+          { "es": "Calefacción y aire acondicionado en toda la villa.", "en": "Heating and air conditioning throughout." },
+          { "es": "Chimenea de etanol.", "en": "Ethanol fireplace." },
+          { "es": "Internet de alta velocidad Starlink.", "en": "Starlink high-speed internet." },
+          { "es": "Lavadora, secadora y plancha.", "en": "Washer, dryer and iron." },
+          { "es": "Cortinas blackout y juegos de mesa.", "en": "Blackout shades and board games." },
+          { "es": "Estacionamiento privado.", "en": "Private parking." }
+        ] },
+        { "type": "h", "text": { "es": "Reglas de la casa", "en": "House rules" } },
+        { "type": "list", "items": [
+          { "es": "Ocupación máxima de 12 huéspedes, incluyendo niños.", "en": "Maximum occupancy of 12 guests, children included." },
+          { "es": "Los niños son bienvenidos y deben estar siempre bajo la supervisión de un adulto.", "en": "Children are welcome and must be supervised by an adult at all times." },
+          { "es": "Visitas solo con autorización previa: regístralas con anticipación con tu concierge. Tienen un cargo adicional.", "en": "Visitors only with prior authorization: register them in advance with your concierge. An additional fee applies." },
+          { "es": "No se permiten proveedores externos sin autorización previa.", "en": "Outside vendors are not allowed without prior authorization." },
+          { "es": "Respeta el carácter tranquilo de Kasa Kava y la privacidad de las residencias vecinas.", "en": "Please respect the peaceful character of Kasa Kava and the privacy of neighbouring residences." },
+          { "es": "Depósito de garantía reembolsable.", "en": "Refundable security deposit." }
+        ] },
+        { "type": "list", "items": [], "_missing": "Smoking policy, quiet hours, music, parking rules, A/C and heating use" },
+        { "type": "h", "text": { "es": "Mascotas", "en": "Pets" } },
+        { "type": "p",
+          "text": { "es": "Solo un perro por reservación, con aprobación previa: máximo 15 kg (33 lb) y mínimo 1 año de edad. Kasa Kefi tiene platos de comida y agua y una cama para perro.",
+                    "en": "One dog per reservation, with prior approval only: maximum 15 kg (33 lb) and at least 1 year old. Kasa Kefi provides food and water bowls and a dog bed." } },
+        { "type": "list", "items": [
+          { "es": "Ten a mano su cartilla de vacunación antirrábica vigente.", "en": "Keep an up-to-date rabies vaccination record at hand." },
+          { "es": "No se permite en la alberca, en los muebles ni en las camas.", "en": "Not allowed in the pool, on furniture or on beds." },
+          { "es": "Fuera de la villa, siempre con correa, también dentro de Kasa Kava.", "en": "Outside the villa, always on a leash, including throughout Kasa Kava." },
+          { "es": "No lo dejes solo en ninguna parte de la propiedad.", "en": "Never leave your dog unattended anywhere on the property." },
+          { "es": "En Kasa Kava puede haber perros residentes, otros animales y fauna silvestre: supervísalo en todo momento.", "en": "Resident dogs, other animals and wildlife may be present in Kasa Kava: supervise your dog at all times." },
+          { "es": "Recoge siempre sus desechos, dentro y fuera de la casa.", "en": "Always clean up after your dog, indoors and outdoors." }
+        ] },
+        { "type": "p",
+          "text": { "es": "Pide las reglas completas por WhatsApp.",
+                    "en": "Ask for the full rules on WhatsApp." } }
+      ]
+    },
+
+    {
+      "id": "included",
+      "short": { "es": "Incluido", "en": "Included" },
+      "image": "/assets/img/services/housekeeping-800w.webp",
+      "title": { "es": "Servicios incluidos", "en": "Included services" },
+      "blocks": [
+        { "type": "list", "items": [
+          { "es": "Concierge dedicado a la villa y soporte durante toda tu estancia.", "en": "A dedicated villa concierge and support throughout your stay." },
+          { "es": "Housekeeping.", "en": "Housekeeping." },
+          { "es": "Asistencia previa a la llegada y planeación personalizada.", "en": "Pre-arrival assistance and personalized planning." },
+          { "es": "Ayuda con reservaciones de bodegas y restaurantes.", "en": "Help with winery and restaurant reservations." },
+          { "es": "Recomendaciones de las mejores experiencias del Valle.", "en": "Recommendations for the best experiences in the Valle." }
+        ] },
+        { "type": "list", "items": [], "_missing": "Housekeeping days and hours; concierge hours and visits" }
+      ]
+    },
+
+    {
+      "id": "extras",
+      "image": "/assets/img/services/spa-massage-800w.webp",
+      "title": { "es": "Extras y servicios", "en": "Extras and services" },
+      "blocks": [
+        { "type": "p",
+          "text": { "es": "Servicios con costo adicional. Pídelos por WhatsApp: te confirmamos disponibilidad y precio.",
+                    "en": "Services at an extra cost. Ask on WhatsApp and we'll confirm availability and price." } },
+        { "type": "services", "items": [
+          { "title": { "es": "Desayuno en la villa", "en": "Breakfast at the villa" },
+            "text": { "es": "Nuestro personal puede preparar y servir el desayuno en la villa.", "en": "Our staff can prepare and serve breakfast at the villa." },
+            "topic": { "es": "el desayuno en la villa", "en": "breakfast at the villa" } },
+          { "title": { "es": "Chef privado", "en": "Private chef" },
+            "text": { "es": "Cenas especiales y experiencias culinarias personalizadas, con la vista del Valle.", "en": "Special dinners and customized culinary experiences, with views of the Valle." },
+            "topic": { "es": "un chef privado", "en": "a private chef" } },
+          { "title": { "es": "Catas y tours de bodegas", "en": "Wine tastings and winery tours" },
+            "text": { "es": "Experiencias privadas de cata y visitas a bodegas del Valle.", "en": "Private tastings and visits to Valle wineries." },
+            "topic": { "es": "catas y tours de bodegas", "en": "wine tastings and winery tours" } },
+          { "title": { "es": "Spa, masajes y yoga", "en": "Spa, massages and yoga" },
+            "text": { "es": "Masajes, faciales y clases de yoga en la villa, entre viñedos y montañas.", "en": "Massages, facials and yoga sessions at the villa, among vineyards and mountains." },
+            "topic": { "es": "spa, masajes o yoga", "en": "spa, massages or yoga" } },
+          { "title": { "es": "Compras y despensa", "en": "Groceries" },
+            "text": { "es": "Mándanos tu lista y tendremos refri, bar y alacena listos a tu llegada.", "en": "Send us your list and the fridge, bar and pantry will be stocked when you arrive." },
+            "topic": { "es": "compras y despensa", "en": "groceries" } },
+          { "title": { "es": "Transporte y chofer", "en": "Transportation and driver" },
+            "text": { "es": "Traslados desde San Diego o Tijuana y chofer dedicado durante tu estancia.", "en": "Transfers from San Diego or Tijuana and a dedicated driver for your stay." },
+            "topic": { "es": "transporte o chofer", "en": "transportation or a driver" } },
+          { "title": { "es": "Experiencias en el Valle", "en": "Valle experiences" },
+            "text": { "es": "Cabalgatas, caminatas, globo aerostático, aceite de oliva y productos artesanales.", "en": "Horseback riding, hikes, hot-air balloon rides, olive oil and artisanal food experiences." },
+            "topic": { "es": "experiencias en el Valle", "en": "Valle experiences" } },
+          { "title": { "es": "Celebraciones", "en": "Celebrations" },
+            "text": { "es": "Celebraciones privadas y eventos pequeños con aprobación previa.", "en": "Private celebrations and small events with prior approval." },
+            "topic": { "es": "una celebración", "en": "a celebration" } }
+        ] }
+      ]
+    },
+
+    {
+      "id": "menus",
+      "image": "/assets/img/villas/kasa-kefi-kitchen-01-800w.webp",
+      "title": { "es": "Menús y PDF", "en": "Menus and PDFs" },
+      "blocks": [
+        { "type": "menus" }
+      ]
+    },
+
+    {
+      "id": "around",
+      "image": "/assets/img/services/wine-tasting-valle-800w.webp",
+      "title": { "es": "Alrededores", "en": "Around Kasa Kefi" },
+      "blocks": [
+        { "type": "p",
+          "text": { "es": "El Valle de Guadalupe mezcla vino, gastronomía, naturaleza y bienestar: tu concierge te recomienda y reserva experiencias a la medida de tu grupo.",
+                    "en": "Valle de Guadalupe blends wine, gastronomy, nature and wellness: your concierge can recommend and book experiences tailored to your group." } },
+        { "type": "list", "items": [
+          { "es": "<b>Vino:</b> catas privadas y visitas a bodegas.", "en": "<b>Wine:</b> private tastings and winery visits." },
+          { "es": "<b>Comida:</b> restaurantes, incluidos establecimientos de la Guía MICHELIN, y cocina de granja a mesa.", "en": "<b>Food:</b> restaurants, including MICHELIN Guide establishments, and farm-to-table dining." },
+          { "es": "<b>Naturaleza:</b> cabalgatas, caminatas y paseos en globo aerostático.", "en": "<b>Nature:</b> horseback riding, scenic hikes and hot-air balloon rides." },
+          { "es": "<b>Productos locales:</b> aceite de oliva y productos artesanales.", "en": "<b>Local products:</b> olive oil and artisanal food." }
+        ] },
+        { "type": "wa", "topic": { "es": "bodegas y restaurantes", "en": "wineries and restaurants" }, "label": { "es": "Pedir recomendaciones", "en": "Ask for recommendations" } },
+        { "type": "h", "text": { "es": "Bodegas recomendadas", "en": "Recommended wineries" }, "_missing": "Winery list" },
+        { "type": "list", "items": [], "_missing": "Recommended wineries with name and map link" },
+        { "type": "h", "text": { "es": "Restaurantes recomendados", "en": "Recommended restaurants" }, "_missing": "Restaurant list" },
+        { "type": "list", "items": [], "_missing": "Recommended restaurants with name, type and map link" },
+        { "type": "h", "text": { "es": "Servicios cercanos", "en": "Nearby essentials" }, "_missing": "Nearby essentials" },
+        { "type": "list", "items": [], "_missing": "Nearest store, pharmacy, gas station, hospital" }
+      ]
+    },
+
+    {
+      "id": "day-by-day",
+      "image": "/assets/img/services/itinerary-valle-800w.webp",
+      "title": { "es": "Tu estancia día a día", "en": "Your stay, day by day" },
+      "blocks": [
+        { "type": "timeline", "rows": [
+          { "when": { "es": "Antes de llegar", "en": "Before you arrive" },
+            "text": { "es": "Cuéntanos tus planes y te ayudamos a reservar bodegas, restaurantes, transporte y experiencias.", "en": "Tell us your plans and we'll help you book wineries, restaurants, transportation and experiences." } },
+          { "when": { "es": "Llegada", "en": "Arrival" },
+            "text": { "es": "Check-in desde las 3:00 PM.", "en": "Check-in from 3:00 PM." } },
+          { "when": { "es": "Cada día", "en": "Every day" },
+            "text": { "es": "Concierge por WhatsApp para bodegas, restaurantes, spa, chef y transporte.", "en": "Concierge on WhatsApp for wineries, restaurants, spa, chef and transportation." } },
+          { "when": { "es": "Un día antes de irte", "en": "The day before you leave" },
+            "text": { "es": "Pide por WhatsApp el late check-out (según calendario) o tu transporte de salida.", "en": "Ask on WhatsApp for a late check-out (subject to the schedule) or your departure transportation." } },
+          { "when": { "es": "Salida", "en": "Departure" },
+            "text": { "es": "Check-out a las 11:00 AM.", "en": "Check-out at 11:00 AM." } }
+        ] }
+      ]
+    },
+
+    {
+      "id": "departure",
+      "image": "/assets/img/villas/kasa-kefi-outdoor-04-800w.webp",
+      "title": { "es": "Salida", "en": "Departure" },
+      "blocks": [
+        { "type": "p",
+          "text": { "es": "Check-out a las 11:00 AM. Según el calendario puede haber late check-out sin costo hasta la 1:00 PM, y a veces uno más tarde con costo adicional. Pídelo por WhatsApp: lo confirma nuestro equipo.",
+                    "en": "Check-out at 11:00 AM. Depending on the schedule, a complimentary late check-out until 1:00 PM may be available, and sometimes a later one for an additional fee. Ask on WhatsApp: our team confirms it." } },
+        { "type": "p", "_missing": "Deposit release time",
+          "text": { "es": "", "en": "" } },
+        { "type": "wa", "topic": { "es": "el late check-out o mi transporte de salida", "en": "a late check-out or my departure transportation" }, "label": { "es": "Pedir late check-out o transporte", "en": "Ask for late check-out or transportation" } },
+        { "type": "h", "text": { "es": "Antes de salir", "en": "Before you go" }, "_missing": "Departure instructions" },
+        { "type": "list", "items": [], "_missing": "Departure instructions: keys, what to leave, who to tell" }
+      ]
+    },
+
+    {
+      "id": "contact",
+      "image": "/assets/img/services/concierge-bell.webp",
+      "title": { "es": "Contacto", "en": "Contact" },
+      "open": true,
+      "blocks": [
+        { "type": "p",
+          "text": { "es": "Tu concierge está disponible por teléfono y WhatsApp.", "en": "Your concierge is available by phone and WhatsApp." } },
+        { "type": "facts", "rows": [
+          { "label": { "es": "WhatsApp", "en": "WhatsApp" }, "value": { "es": "+52 984 807 9475", "en": "+52 984 807 9475" }, "url": "https://wa.me/529848079475" },
+          { "label": { "es": "Web", "en": "Website" }, "value": { "es": "www.mexicoluxestays.com", "en": "www.mexicoluxestays.com" }, "url": "https://www.mexicoluxestays.com" }
+        ] },
+        { "type": "wa", "general": true, "label": { "es": "Escribir por WhatsApp", "en": "Message us on WhatsApp" } },
+        { "type": "h", "text": { "es": "Emergencias", "en": "Emergencies" }, "_missing": "Emergency contact" },
+        { "type": "list", "items": [], "_missing": "Emergency contact, nearest hospital, on-site contact if the owner wants it shown" }
+      ]
+    }
+  ]
+}

@@ -348,7 +348,7 @@
       const li = el("li");
       const a = el("a", "g2-tile");
       a.href = `#${s.id}`;
-      a.append(icon(s.id), el("span", "g2-tile-title", t(SHORT[s.id]) || title));
+      a.append(icon(s.id), el("span", "g2-tile-title", t(s.short) || t(SHORT[s.id]) || title));
       li.append(a);
       grid.append(li);
     });
@@ -513,7 +513,7 @@
       body: "",
     }];
     visibleSections().forEach(({ s }) => {
-      const names = `${both(s.title)} ${both(SHORT[s.id])}`;
+      const names = `${both(s.title)} ${both(s.short || SHORT[s.id])}`;
       const groups = [{ h: null, i: -1, blocks: [] }];
       let i = -1;
       (s.blocks || []).forEach((b) => {

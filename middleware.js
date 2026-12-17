@@ -1,5 +1,6 @@
 import aquaSampleMenu from "./guestbook/villa-aqua-sample-menu.json" with { type: "json" };
 import aquaGuestbook from "./guestbook/villa-aqua.json" with { type: "json" };
+import kefiGuestbook from "./guestbook/kasa-kefi.json" with { type: "json" };
 
 /* Villa domains (casacorazonpdc.com, kasakefi.mx, villaaqua.com) are the home
    of their villa page:
@@ -37,7 +38,7 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    the variable unset, or set to something short or with odd characters, the
    page doesn't exist (404). Its files live in /guestbook/ and that folder
    always gives 404 when asked for directly:
-     /<slug>            → the Villa Aqua Guest Book
+     /<slug>            → the matching villa Guest Book
      /<slug>/data.json  → bilingual content with optional Vercel configuration
    Keep it unlinked and out of robots.txt and sitemap.xml. */
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
@@ -49,10 +50,15 @@ const GUESTBOOK_HEADERS = {
 };
 
 function guestbookRoute(path) {
-  const slug = process.env.GUESTBOOK_AQUA_SLUG || "";
-  if (!SLUG_FORMAT.test(slug)) return null;
-  if (path === `/${slug}` || path === `/${slug}/`) return "page";
-  if (path === `/${slug}/data.json`) return "data";
+  const guestbooks = [
+    { slug: process.env.GUESTBOOK_AQUA_SLUG, page: "villa-aqua-v2", loadData: aquaGuestbookData },
+    { slug: process.env.GUESTBOOK_KEFI_SLUG, page: "kasa-kefi-v2", loadData: kefiGuestbookData },
+  ];
+  for (const book of guestbooks) {
+    if (!SLUG_FORMAT.test(book.slug || "")) continue;
+    if (path === `/${book.slug}` || path === `/${book.slug}/`) return { book, kind: "page" };
+    if (path === `/${book.slug}/data.json`) return { book, kind: "data" };
+  }
   return null;
 }
 
@@ -74,10 +80,9 @@ function externalPdfUrl(value) {
   }
 }
 
-function guestbookData() {
-  const staff = readGuestbookConfig(process.env.GUESTBOOK_AQUA_STAFF_CONTACTS);
-  const pdfs = readGuestbookConfig(process.env.GUESTBOOK_AQUA_PDF_URLS);
-  const menus = aquaGuestbook.menus.map((menu) => {
+function guestbookMenus(menus, config) {
+  const pdfs = readGuestbookConfig(config);
+  return menus.map((menu) => {
     if (menu.section) return menu;
     const url = pdfs[menu.id] ?? menu.url;
     return {
@@ -88,7 +93,18 @@ function guestbookData() {
       },
     };
   });
+}
 
+function kefiGuestbookData() {
+  return {
+    ...kefiGuestbook,
+    menus: guestbookMenus(kefiGuestbook.menus, process.env.GUESTBOOK_KEFI_PDF_URLS),
+  };
+}
+
+function aquaGuestbookData() {
+  const staff = readGuestbookConfig(process.env.GUESTBOOK_AQUA_STAFF_CONTACTS);
+  const menus = guestbookMenus(aquaGuestbook.menus, process.env.GUESTBOOK_AQUA_PDF_URLS);
   const sections = aquaGuestbook.sections.map((section) => {
     if (section.id !== "contact") return section;
 
@@ -138,10 +154,10 @@ export default function middleware(request) {
     if (VILLAS.some((v) => v.match.test(url.hostname))) {
       return new Response(null, { status: 307, headers: { Location: `https://${MAIN_HOST}${path}${url.search}`, ...GUESTBOOK_HEADERS } });
     }
-    if (gb === "data") {
-      return Response.json(guestbookData(), { headers: GUESTBOOK_HEADERS });
+    if (gb.kind === "data") {
+      return Response.json(gb.book.loadData(), { headers: GUESTBOOK_HEADERS });
     }
-    url.pathname = "/guestbook/villa-aqua-v2.html";
+    url.pathname = `/guestbook/${gb.book.page}.html`;
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
   }
 
