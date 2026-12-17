@@ -10,6 +10,7 @@
 
   const LANGS = ["es", "en"];
   let data = null;
+  let menuCategory = -1;
   let lang = pickLang();
 
   function pickLang() {
@@ -33,6 +34,8 @@
     topics: { es: "¿Qué necesitas?", en: "What do you need?" },
     back: { es: "Volver al inicio", en: "Back to start" },
     backToMenus: { es: "Volver a menús", en: "Back to menus" },
+    menuFilter: { es: "Filtrar por categoría", en: "Filter by category" },
+    fullMenu: { es: "Todo el menú", en: "Full menu" },
     call: { es: "Llamar", en: "Call" },
     help: { es: "¿Dudas? Llámanos o escríbenos, a cualquier hora.", en: "Questions? Call or message us, any time." },
     search: { es: "Buscar", en: "Search" },
@@ -208,10 +211,8 @@
         return ul;
       }
       case "menu": {
-        const details = el("details", "g2-menu-group");
-        const summary = el("summary", "g2-menu-summary");
-        summary.append(el("h2", "", t(b.title)), icon("arrow", "g2-menu-arrow"));
-        details.append(summary);
+        const category = el("section", "g2-menu-group");
+        category.append(el("h2", "g2-menu-category", t(b.title)));
         const body = el("div", "g2-menu-dishes");
         if (b.text) body.append(el("p", "g2-menu-intro", t(b.text)));
         for (const group of b.groups) {
@@ -231,8 +232,8 @@
           }
           body.append(list);
         }
-        details.append(body);
-        return details;
+        category.append(body);
+        return category;
       }
       default: return null;
     }
@@ -359,6 +360,26 @@
     return frag;
   }
 
+  function menuFilters(categories) {
+    const filter = el("label", "g2-menu-filter");
+    const select = el("select");
+    const labels = [t(UI.fullMenu), ...categories.map((category) => category.querySelector("h2").textContent)];
+    select.append(...labels.map((label) => el("option", "", label)));
+    select.selectedIndex = menuCategory + 1;
+
+    function applyFilter() {
+      menuCategory = select.selectedIndex - 1;
+      categories.forEach((category, index) => {
+        category.hidden = menuCategory !== -1 && index !== menuCategory;
+      });
+    }
+
+    select.addEventListener("change", applyFilter);
+    applyFilter();
+    filter.append(el("span", "", t(UI.menuFilter)), select);
+    return filter;
+  }
+
   function sectionView(entry) {
     const { s, title, body } = entry;
     const frag = document.createDocumentFragment();
@@ -387,6 +408,12 @@
     wrap.append(head);
 
     const content = el("div", "g2-body");
+    const categories = body.filter((block) => block.classList.contains("g2-menu-group"));
+    if (categories.length) {
+      wrap.classList.add("g2-menu-page");
+      content.classList.add("g2-menu-document");
+      content.append(menuFilters(categories));
+    }
     content.append(...body);
     wrap.append(content);
 
@@ -422,6 +449,7 @@
     const main = document.querySelector("[data-g2-main]");
     const [id, sub] = decodeURIComponent(location.hash.slice(1)).split("~");
     const entry = id && visibleSections().find((x) => x.s.id === id);
+    if (id !== "sample-menu") menuCategory = -1;
     main.textContent = "";
     main.append(entry ? sectionView(entry) : homeView());
     document.body.classList.toggle("is-page", !!entry);
