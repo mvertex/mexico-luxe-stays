@@ -40,9 +40,11 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    always gives 404 when asked for directly:
      /<slug>            → the matching villa Guest Book
      /<slug>/data.json  → bilingual content with optional Vercel configuration
+     /<slug>/pdf/<name>.pdf → guestbook/<file>-pdf/<name>.pdf
    Keep it unlinked and out of robots.txt and sitemap.xml. */
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
 const SLUG_FORMAT = /^[A-Za-z0-9_-]{32,128}$/;
+const LOCAL_PDF = /^[a-z0-9-]{1,64}\.pdf$/;
 const GUESTBOOK_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
   "Referrer-Policy": "no-referrer",
@@ -51,13 +53,15 @@ const GUESTBOOK_HEADERS = {
 
 function guestbookRoute(path) {
   const guestbooks = [
-    { slug: process.env.GUESTBOOK_AQUA_SLUG, page: "villa-aqua-v2", loadData: aquaGuestbookData },
-    { slug: process.env.GUESTBOOK_KEFI_SLUG, page: "kasa-kefi-v2", loadData: kefiGuestbookData },
+    { slug: process.env.GUESTBOOK_AQUA_SLUG, file: "villa-aqua", loadData: aquaGuestbookData },
+    { slug: process.env.GUESTBOOK_KEFI_SLUG, file: "kasa-kefi", loadData: kefiGuestbookData },
   ];
   for (const book of guestbooks) {
     if (!SLUG_FORMAT.test(book.slug || "")) continue;
     if (path === `/${book.slug}` || path === `/${book.slug}/`) return { book, kind: "page" };
     if (path === `/${book.slug}/data.json`) return { book, kind: "data" };
+    const pdf = path.startsWith(`/${book.slug}/pdf/`) && path.slice(`/${book.slug}/pdf/`.length);
+    if (pdf && LOCAL_PDF.test(pdf)) return { book, kind: "pdf", name: pdf };
   }
   return null;
 }
@@ -72,6 +76,7 @@ function readGuestbookConfig(raw) {
 
 function externalPdfUrl(value) {
   if (typeof value !== "string") return "";
+  if (LOCAL_PDF.test(value.trim())) return value.trim(); // kept in guestbook/<villa>-pdf/
   try {
     const url = new URL(value.trim());
     return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
@@ -95,9 +100,16 @@ function guestbookMenus(menus, config) {
   });
 }
 
+/* {"network":"…","password":"…"}; without both, the guide shows no WiFi card. */
+function guestbookWifi(raw) {
+  const { network, password } = readGuestbookConfig(raw);
+  return typeof network === "string" && typeof password === "string" ? { network, password } : {};
+}
+
 function kefiGuestbookData() {
   return {
     ...kefiGuestbook,
+    wifi: guestbookWifi(process.env.GUESTBOOK_KEFI_WIFI),
     menus: guestbookMenus(kefiGuestbook.menus, process.env.GUESTBOOK_KEFI_PDF_URLS),
   };
 }
@@ -118,15 +130,20 @@ function aquaGuestbookData() {
             !/^\d{7,15}$/.test(phone.replace(/\D/g, ""))) return [];
 
         const value = `${name.trim()} · ${phone.trim()}`;
-        return [{ label, value: { es: value, en: value } }];
+        return [{ label, value: { es: value, en: value }, url: `https://wa.me/${phone.replace(/\D/g, "")}` }];
       });
-      return { type: "facts", rows };
+      return { type: "facts", stack: true, rows };
     });
 
     return { ...section, blocks };
   });
 
-  return { ...aquaGuestbook, menus, sections: [...sections, aquaSampleMenu] };
+  // The "Concierge" button at the bottom calls the on-site concierge once configured.
+  const conciergeDigits = String(staff.concierge?.phone || "").replace(/\D/g, "");
+  const contacts = /^\d{7,15}$/.test(conciergeDigits)
+    ? { ...aquaGuestbook.contacts, concierge: `+${conciergeDigits}` } : aquaGuestbook.contacts;
+
+  return { ...aquaGuestbook, wifi: guestbookWifi(process.env.GUESTBOOK_AQUA_WIFI), contacts, menus, sections: [...sections, aquaSampleMenu] };
 }
 
 /* No such page: a path with no file behind it, so the site's own 404 page
@@ -157,7 +174,7 @@ export default function middleware(request) {
     if (gb.kind === "data") {
       return Response.json(gb.book.loadData(), { headers: GUESTBOOK_HEADERS });
     }
-    url.pathname = `/guestbook/${gb.book.page}.html`;
+    url.pathname = gb.kind === "pdf" ? `/guestbook/${gb.book.file}-pdf/${gb.name}` : "/guestbook/guide-v2.html";
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });
   }
 

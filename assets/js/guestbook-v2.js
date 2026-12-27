@@ -1,4 +1,4 @@
-/* Guest Book v2 renderer (MOCKUP) for guestbook/<villa>-v2.html.
+/* Shared Guest Book v2 renderer for guestbook/guide-v2.html.
    Same data as guestbook.js (<page URL>/data.json), different layout:
    - Home: short photo, "Lo esencial" card, big tile per section.
    - Each section opens as its own screen (#<section id>) with a big
@@ -12,6 +12,11 @@
   let data = null;
   let menuCategory = -1;
   let lang = pickLang();
+  let booking = null;
+  let bookingCode = "";
+  let bookingId = "";
+  let bookingStatus = "";
+  let pendingBooking = null;
 
   function pickLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -28,7 +33,6 @@
     guide: { es: "Guía para huéspedes", en: "Guest guide" },
     essentials: { es: "Lo esencial", en: "The essentials" },
     wifi: { es: "WiFi", en: "WiFi" },
-    wifiPending: { es: "Por confirmar", en: "To be confirmed" },
     copy: { es: "Copiar", en: "Copy" },
     copied: { es: "Copiado", en: "Copied" },
     topics: { es: "¿Qué necesitas?", en: "What do you need?" },
@@ -36,13 +40,66 @@
     backToMenus: { es: "Volver a menús", en: "Back to menus" },
     menuFilter: { es: "Filtrar por categoría", en: "Filter by category" },
     fullMenu: { es: "Todo el menú", en: "Full menu" },
-    call: { es: "Llamar", en: "Call" },
+    call: { es: "Concierge", en: "Concierge" },
+    contact: { es: "Contacto", en: "Contact" },
+    emergency: { es: "Emergencias", en: "Emergency" },
+    acceptRules: { es: "He leído y acepto", en: "I have read and accept" },
+    localRules: { es: "Se guarda en este dispositivo.", en: "Saved on this device." },
+    sessionRules: { es: "Se conserva durante esta visita.", en: "Saved for this visit." },
     help: { es: "¿Dudas? Llámanos o escríbenos, a cualquier hora.", en: "Questions? Call or message us, any time." },
     search: { es: "Buscar", en: "Search" },
     searchPlaceholder: { es: "¿Qué buscas?", en: "What are you looking for?" },
     searchHint: { es: "Escribe una palabra, por ejemplo: alberca, chef, salida, toallas.", en: "Type a word, for example: pool, chef, check-out, towels." },
     searchNone: { es: "No encontramos nada con esa palabra. Pregúntanos por WhatsApp:", en: "Nothing found for that word. Ask us on WhatsApp:" },
     close: { es: "Cerrar", en: "Close" },
+    booking: { es: "Tu reserva", en: "Your booking" },
+    bookingCode: { es: "Código de reserva", en: "Booking code" },
+    openBooking: { es: "Ver reserva", en: "View booking" },
+    closeBooking: { es: "Cerrar reserva", en: "Close booking" },
+    invalidBooking: { es: "El código no abre una reserva de esta villa.", en: "This code does not open a booking for this villa." },
+    mainGuest: { es: "Huésped principal", en: "Lead guest" },
+    checkInDate: { es: "Fecha de llegada", en: "Arrival date" },
+    checkOutDate: { es: "Fecha de salida", en: "Departure date" },
+    rooms: { es: "Habitaciones", en: "Rooms" },
+    guestCount: { es: "Total de huéspedes", en: "Total guests" },
+    adults: { es: "Adultos", en: "Adults" },
+    children: { es: "Niños", en: "Children" },
+    allergies: { es: "Alergias", en: "Allergies" },
+    sendWhatsapp: { es: "Enviar por WhatsApp", en: "Send on WhatsApp" },
+    ownVehicle: { es: "Llegada en vehículo propio", en: "Arrival in your own vehicle" },
+    origin: { es: "Procedencia", en: "Coming from" },
+    arrivalTime: { es: "Hora estimada de llegada", en: "Estimated arrival time" },
+    vehicleMake: { es: "Marca", en: "Make" },
+    vehicleColor: { es: "Color", en: "Color" },
+    plate: { es: "Matrícula", en: "License plate" },
+    passengers: { es: "Pasajeros", en: "Passengers" },
+    celebrations: { es: "Celebraciones especiales", en: "Special celebrations" },
+    occasion: { es: "Motivo de la celebración", en: "Occasion" },
+    occasionDate: { es: "Fecha de la celebración", en: "Celebration date" },
+    details: { es: "Detalles o peticiones", en: "Details or requests" },
+    ratesNote: { es: "Las tarifas están sujetas a cambios sin previo aviso y no incluyen el IVA del {vat}.", en: "Rates are subject to change without prior notice and do not include {vat} VAT." },
+    airportArrival: { es: "Datos de tu vuelo", en: "Your flight details" },
+    airline: { es: "Aerolínea", en: "Airline" },
+    flightNumber: { es: "Número de vuelo", en: "Flight number" },
+    flightDate: { es: "Fecha de llegada", en: "Arrival date" },
+    flightTime: { es: "Hora de llegada", en: "Arrival time" },
+    terminal: { es: "Terminal", en: "Terminal" },
+    signName: { es: "Nombre para el letrero del chofer", en: "Name for the driver's sign" },
+    wristbands: { es: "Nombres para los brazaletes", en: "Names for the wristbands" },
+    guestNames: { es: "Nombre completo de cada huésped (uno por línea)", en: "Full name of each guest (one per line)" },
+    vehicleAccess: { es: "Acceso QR para tu vehículo", en: "QR access for your vehicle" },
+    driverName: { es: "Nombre del conductor", en: "Driver's name" },
+    vehicleModel: { es: "Modelo", en: "Model" },
+    vehiclePeople: { es: "Personas que irán en el vehículo", en: "People traveling in the vehicle" },
+    accessFrom: { es: "Acceso desde", en: "Access from" },
+    accessTo: { es: "Acceso hasta", en: "Access until" },
+    preStock: { es: "Pedido de pre-stock", en: "Pre-stocking order" },
+    pantryHelp: { es: "Abre cada categoría y escribe un producto por línea, con cantidad y marca si tienes preferencia.", en: "Open each category and write one item per line, with the quantity and the brand if you have a preference." },
+    lineCount: { es: "Productos pedidos", en: "Items ordered" },
+    guestAllergies: { es: "Alergias por huésped", en: "Allergies by guest" },
+    guestName: { es: "Nombre del huésped", en: "Guest name" },
+    allergyDetails: { es: "Alergias o restricciones alimentarias", en: "Allergies or dietary restrictions" },
+    roomPolicy: { es: "{count} huéspedes por habitación.", en: "{count} guests per room." },
   };
   /* Short names for the tiles; the section screen uses the full title. */
   const SHORT = {
@@ -78,7 +135,7 @@
   const WA_PATH = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/>';
 
   /* ---------- helpers ---------- */
-  const t = (obj) => (obj && typeof obj === "object" ? (obj[lang] || "").trim() : "");
+  const t = (obj) => (obj && typeof obj[lang] === "string" ? obj[lang].trim() : "");
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -104,6 +161,149 @@
   const waHref = (message) => `https://wa.me/${encodeURIComponent(data.whatsapp)}?text=${encodeURIComponent(message)}`;
   const waTopicHref = (topic) => waHref(`${t(data.whatsappGreeting)} ${topic}.`);
 
+  function requestHref(title, lines = []) {
+    const reference = nonempty(booking?.reference);
+    const bookingLine = reference ? `${t(UI.booking)}: ${reference}` : "";
+    return waHref([`${data.villa} · ${title}`, bookingLine, ...lines].filter(Boolean).join("\n"));
+  }
+
+  const FORM_FIELDS = {
+    ownVehicle: [
+      ["origin", "text"], ["arrivalTime", "time"], ["vehicleMake", "text"],
+      ["vehicleColor", "text"], ["plate", "text"], ["passengers", "number"],
+    ],
+    airportArrival: [
+      ["airline", "text"], ["flightNumber", "text"], ["flightDate", "date"], ["flightTime", "time"],
+      ["terminal", "text", false], ["passengers", "number"], ["signName", "text"],
+    ],
+    wristbands: [["guestNames", "textarea"]],
+    vehicleAccess: [
+      ["driverName", "text"], ["vehicleMake", "text"], ["vehicleModel", "text"], ["vehicleColor", "text"],
+      ["plate", "text"], ["vehiclePeople", "number"], ["accessFrom", "date"], ["accessTo", "date"],
+    ],
+    guestAllergies: [["guestName", "text"], ["allergyDetails", "textarea"]],
+    celebrations: [
+      ["occasion", "text"], ["occasionDate", "date"], ["details", "textarea", false],
+    ],
+  };
+
+  function guestField(key, type, required = true) {
+    const label = el("label", "g2-field", t(UI[key]));
+    const input = el(type === "textarea" ? "textarea" : "input");
+    input.name = key;
+    if (type !== "textarea") input.type = type;
+    else input.rows = 3;
+    if (type === "number") { input.min = "1"; input.step = "1"; }
+    input.required = required;
+    input.maxLength = type === "textarea" ? 600 : 120;
+    input.autocomplete = "off";
+    label.append(input);
+    return label;
+  }
+
+  function sendButton() {
+    const button = el("button", "g2-btn g2-btn--wa", t(UI.sendWhatsapp));
+    button.type = "submit";
+    return button;
+  }
+
+  function sendRequest(title, lines) {
+    window.open(requestHref(title, lines), "_blank", "noopener,noreferrer");
+  }
+
+  function guestForm(kind) {
+    const fields = FORM_FIELDS[kind];
+    if (!fields || !data.whatsapp) return null;
+    const form = el("form", "g2-form");
+    form.append(...fields.map((field) => guestField(...field)), sendButton());
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const lines = fields.map(([key, type]) => {
+        const value = values.get(key).trim();
+        if (!value) return "";
+        return `${t(UI[key])}: ${type === "date" ? bookingDate(value) : value}`;
+      }).filter(Boolean);
+      sendRequest(t(UI[kind]), lines);
+    });
+    return form;
+  }
+
+  /* Categories of the owner's pre-stock grocery list (PDF). */
+  const PANTRY = [
+    [{ es: "Frutas y verduras", en: "Fruits & vegetables" }, { es: "Manzanas, limones, papaya, lechuga…", en: "Apples, limes, papaya, lettuce…" }],
+    [{ es: "Lácteos y helados", en: "Dairy & ice cream" }, { es: "Leche, queso, mantequilla, yogur…", en: "Milk, cheese, butter, yogurt…" }],
+    [{ es: "Carnes, pescados y mariscos", en: "Meat & seafood" }, { es: "Arrachera, pollo, jamón, camarón…", en: "Arrachera, chicken, ham, shrimp…" }],
+    [{ es: "Bebidas, café y té", en: "Beverages, mixers, coffee & tea" }, { es: "Agua, jugo, refrescos, café…", en: "Water, juice, sodas, coffee…" }],
+    [{ es: "Bebidas alcohólicas", en: "Alcoholic beverages" }, { es: "Cerveza, vino, tequila…", en: "Beer, wine, tequila…" }],
+    [{ es: "Panes y cereales", en: "Breads & cereals" }, { es: "Pan blanco, bagels, cereal…", en: "White bread, bagels, cereal…" }],
+    [{ es: "Pasta y legumbres", en: "Pasta & legumes" }, { es: "Espagueti, arroz, frijoles…", en: "Spaghetti, rice, beans…" }],
+    [{ es: "Condimentos, salsas y mermeladas", en: "Condiments, salsas & jams" }, { es: "Kétchup, mayonesa, salsa verde, miel…", en: "Ketchup, mayonnaise, salsa verde, honey…" }],
+    [{ es: "Snacks", en: "Snacks" }, { es: "Papas, nueces, totopos, galletas…", en: "Chips, nuts, tortilla chips, cookies…" }],
+    [{ es: "Papel y limpieza", en: "Paper goods & cleaning" }, null],
+  ];
+
+  function preStockForm() {
+    if (!data.whatsapp) return null;
+    const form = el("form", "g2-form");
+    form.append(el("p", "g2-p", t(UI.pantryHelp)));
+    const status = el("output", "g2-count");
+    status.setAttribute("aria-live", "polite");
+    const button = sendButton();
+    const groups = PANTRY.map(([title, hint]) => {
+      const box = el("details", "g2-pantry");
+      const summary = el("summary", "", t(title));
+      const badge = el("span", "g2-pantry-count");
+      summary.append(badge);
+      const input = el("textarea");
+      input.rows = 3;
+      input.maxLength = 300;
+      input.autocomplete = "off";
+      input.placeholder = t(hint);
+      input.setAttribute("aria-label", t(title));
+      box.append(summary, input);
+      const lines = () => input.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      return { box, badge, input, title, lines };
+    });
+    function update() {
+      let total = 0;
+      groups.forEach(({ badge, lines }) => {
+        const n = lines().length;
+        badge.textContent = n || "";
+        total += n;
+      });
+      status.textContent = `${t(UI.lineCount)}: ${total}`;
+      button.disabled = !total;
+    }
+    form.addEventListener("input", update);
+    form.append(...groups.map(({ box }) => box), status, button);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const order = groups.flatMap(({ title, lines }) => {
+        const items = lines();
+        return items.length ? ["", `*${t(title)}*`, ...items.map((item) => `• ${item}`)] : [];
+      });
+      if (order.length) sendRequest(t(UI.preStock), [status.textContent, order.slice(1).join("\n")]);
+    });
+    update();
+    return form;
+  }
+
+  const percent = (rate) => new Intl.NumberFormat(lang === "es" ? "es-MX" : "en-US", { style: "percent" }).format(rate);
+  function servicePrice(price) {
+    if (!price) return "";
+    const qualifier = t(price.qualifier);
+    let value = "";
+    if (Number.isFinite(price.rate) && price.rate >= 0) value = percent(price.rate);
+    if (Number.isFinite(price.amount) && price.amount >= 0 && /^[A-Z]{3}$/.test(price.currency || "")) {
+      value = new Intl.NumberFormat(lang === "es" ? "es-MX" : "en-US", {
+        style: "currency", currency: price.currency, currencyDisplay: "code",
+        minimumFractionDigits: Number.isInteger(price.amount) ? 0 : 2,
+      }).format(price.amount);
+    }
+    return value ? [qualifier, value].filter(Boolean).join(" · ") : "";
+  }
+
   function waButton(label, href, small) {
     const a = el("a", small ? "g2-btn g2-btn--wa g2-btn--small" : "g2-btn g2-btn--wa");
     a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -112,11 +312,210 @@
     return a;
   }
 
+  /* The fragment keeps the guest's key out of HTTP requests. Each route
+     carries it so language switching, refresh and browser history still work. */
+  function routeHash(section = "", code = bookingCode) {
+    return `#${section}${code ? `?${new URLSearchParams({ res: code })}` : ""}`;
+  }
+
+  function readRoute() {
+    const [section, query] = location.hash.slice(1).split("?", 2);
+    return { section, code: new URLSearchParams(query).get("res") || "" };
+  }
+
+  const bytes = (value) => Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  const encoded = (value) => btoa(String.fromCharCode(...new Uint8Array(value)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+  async function readBooking(code) {
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) return null;
+    const raw = bytes(code);
+    if (encoded(raw) !== code) return null;
+    const id = encoded(await crypto.subtle.digest("SHA-256", raw));
+    const record = data.bookings?.[id];
+    if (!record) return null;
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const plaintext = await crypto.subtle.decrypt({
+      name: "AES-GCM",
+      iv: bytes(record.iv),
+      additionalData: new TextEncoder().encode(data.villaId),
+    }, key, bytes(record.ciphertext));
+    const result = JSON.parse(new TextDecoder().decode(plaintext));
+    return result && typeof result === "object" && !Array.isArray(result) ? { details: result, id } : null;
+  }
+
+  function openBooking(code) {
+    const { section } = readRoute();
+    const hash = routeHash(section, code);
+    history.replaceState(null, "", hash === "#" ? location.pathname + location.search : hash);
+    onRoute(true);
+  }
+
+  const nonempty = (value) => typeof value === "string" ? value.trim() : "";
+  const count = (value) => Number.isSafeInteger(value) && value >= 0 ? value : null;
+
+  function bookingDate(value, dateStyle = "long") {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return "";
+    const date = new Date(`${value}T00:00:00Z`);
+    if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value) return "";
+    return new Intl.DateTimeFormat(lang, { dateStyle, timeZone: "UTC" }).format(date);
+  }
+
+  function bookingView() {
+    if (!data.reservation) return null;
+    const card = el("section", "g2-essentials g2-booking");
+    const heading = el("h2", "g2-section-label", t(UI.booking));
+    heading.id = "g2-booking-title";
+    card.setAttribute("aria-labelledby", heading.id);
+    card.append(heading);
+    if (booking) {
+      const groups = [
+        ["guest", [["mainGuest", nonempty(booking.mainGuest)]]],
+        ["dates", [
+          ["checkInDate", bookingDate(booking.checkIn, "medium")],
+          ["checkOutDate", bookingDate(booking.checkOut, "medium")],
+        ]],
+        ["counts", [
+          ["rooms", count(booking.rooms)],
+          ["guestCount", count(booking.guestCount)],
+          ["adults", count(booking.adults)],
+          ["children", count(booking.children)],
+        ]],
+        ["allergies", [["allergies", nonempty(booking.allergies) || t(booking.allergies)]]],
+      ];
+      groups.forEach(([group, fields]) => {
+        const rows = fields.filter(([, value]) => value !== "" && value !== null);
+        if (!rows.length) return;
+        const dl = el("dl", `g2-booking-group g2-booking-group--${group}`);
+        rows.forEach(([label, value]) => {
+          const row = el("div", "g2-fact");
+          row.append(el("dt", "", t(UI[label])), el("dd", "", value));
+          dl.append(row);
+        });
+        card.append(dl);
+      });
+    }
+    const perRoom = count(data.reservation.guestsPerRoom);
+    const policy = t(data.reservation.roomPolicy) || (perRoom ? t(UI.roomPolicy).replace("{count}", perRoom) : "");
+    if (policy) card.append(el("p", "g2-booking-policy", policy));
+    if (booking) {
+      const button = el("button", "g2-btn g2-btn--ghost", t(UI.closeBooking));
+      button.type = "button";
+      button.addEventListener("click", () => openBooking(""));
+      card.append(button);
+    } else {
+      const form = el("form", "g2-form");
+      const label = el("label", "g2-field", t(UI.bookingCode));
+      const input = el("input");
+      input.type = "password";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.required = true;
+      input.maxLength = 100;
+      label.append(input);
+      const button = el("button", "g2-btn g2-btn--ghost", t(UI.openBooking));
+      button.type = "submit";
+      form.append(label, button);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        openBooking(input.value.trim());
+      });
+      if (bookingStatus) {
+        const status = el("p", "g2-p", t(UI.invalidBooking));
+        status.setAttribute("role", "alert");
+        form.append(status);
+      }
+      card.append(form);
+    }
+    return card;
+  }
+
+  const phone = (value) => typeof value === "string" && /^\+?\d{3,15}$/.test(value) ? value : "";
+
+  function renderContacts() {
+    const dock = document.querySelector(".g2-dock");
+    dock.setAttribute("aria-label", t(UI.contact));
+    const whatsapp = dock.querySelector("[data-g2-wa]");
+    whatsapp.hidden = !data.whatsapp;
+    if (data.whatsapp) whatsapp.href = waHref(t(data.whatsappGeneral));
+    const concierge = dock.querySelector("[data-g2-call]");
+    const conciergePhone = phone(data.contacts?.concierge) || phone(data.whatsapp ? `+${data.whatsapp}` : "");
+    concierge.hidden = !conciergePhone;
+    if (conciergePhone) concierge.href = `tel:${conciergePhone}`;
+
+    const number = phone(data.contacts?.emergency);
+    let emergency = dock.querySelector("[data-g2-emergency]");
+    if (number && !emergency) {
+      emergency = el("a", "g2-dock-btn g2-dock-btn--emergency");
+      emergency.setAttribute("data-g2-emergency", "");
+      dock.append(emergency);
+    }
+    if (emergency) {
+      emergency.hidden = !number;
+      emergency.href = `tel:${number}`;
+      emergency.replaceChildren(el("span", "", t(UI.emergency)), el("strong", "", number));
+    }
+  }
+
+  const rulesState = new Map();
+  function rulesAcceptance() {
+    if (!data.rulesVersion) return null;
+    const key = `mlsRules:${data.villaId}:${data.rulesVersion}:${bookingId || "guide"}`;
+    const wrap = el("div", "g2-rules");
+    const label = el("label", "g2-rules-choice");
+    const input = el("input");
+    input.type = "checkbox";
+    const hint = el("p", "g2-p", t(UI.localRules));
+    hint.id = "g2-rules-storage";
+    input.setAttribute("aria-describedby", hint.id);
+    input.checked = rulesState.get(key) || false;
+    try { input.checked = localStorage.getItem(key) === "1"; }
+    catch { hint.textContent = t(UI.sessionRules); }
+    input.addEventListener("change", () => {
+      rulesState.set(key, input.checked);
+      try {
+        if (input.checked) localStorage.setItem(key, "1");
+        else localStorage.removeItem(key);
+      } catch {
+        hint.textContent = t(UI.sessionRules);
+      }
+    });
+    label.append(input, el("span", "", t(UI.acceptRules)));
+    wrap.append(label, hint);
+    return wrap;
+  }
+
+  function bookingTimeline() {
+    if (!Array.isArray(booking?.events)) return null;
+    const rows = booking.events.flatMap((event) => {
+      const day = bookingDate(event?.date);
+      const time = typeof event?.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(event.time) ? event.time : "";
+      const title = nonempty(event?.title) || t(event?.title);
+      if (!day || !title) return [];
+      const dateTime = time ? `${event.date}T${time}` : event.date;
+      return [{ dateTime, when: [day, time].filter(Boolean).join(" · "), title, detail: nonempty(event.detail) || t(event.detail) }];
+    }).sort((a, b) => a.dateTime.localeCompare(b.dateTime));
+    if (!rows.length) return null;
+    const list = el("ol", "g2-timeline");
+    rows.forEach((row) => {
+      const item = el("li", "g2-step");
+      const time = el("time", "g2-step-when", row.when);
+      time.dateTime = row.dateTime;
+      item.append(time, el("p", "g2-step-text", row.title));
+      if (row.detail) item.append(el("p", "g2-p", row.detail));
+      list.append(item);
+    });
+    return list;
+  }
+
   /* ---------- blocks (same types as v1) ---------- */
   function renderBlock(b) {
     switch (b.type) {
       case "p": { const s = t(b.text); return s ? rich("p", "g2-p", s) : null; }
-      case "h": { const s = t(b.text); return s ? el("h2", "g2-h", s) : null; }
+      case "note": { const s = t(b.text); return s ? rich("p", "g2-note", s) : null; }
+      case "h": { const s = t(b.text || UI[b.label]); return s ? el("h2", "g2-h", s) : null; }
+      case "guest-form": return b.form === "preStock" ? preStockForm() : guestForm(b.form);
+      case "rules-acceptance": return rulesAcceptance();
       case "list": {
         const items = (b.items || []).map(t).filter(Boolean);
         if (!items.length) return null;
@@ -129,7 +528,7 @@
         if (!rows.length) return null;
         // A long unbroken value (a web address, an email) would break mid-word in a half-row box:
         // then every box of the group takes the whole row, one under the other.
-        const wide = rows.some((r) => /\S{17,}/.test(t(r.value)));
+        const wide = b.stack || rows.some((r) => /\S{17,}/.test(t(r.value)));
         const dl = el("dl", wide ? "g2-facts g2-facts--stack" : "g2-facts");
         rows.forEach((r) => {
           const row = el("div", "g2-fact");
@@ -147,6 +546,8 @@
         return dl;
       }
       case "timeline": {
+        const events = b.source === "booking" ? bookingTimeline() : null;
+        if (events) return events;
         const rows = (b.rows || []).filter((r) => t(r.when) && t(r.text));
         if (!rows.length) return null;
         const ol = el("ol", "g2-timeline");
@@ -165,10 +566,16 @@
           const li = el("li", "g2-service");
           li.append(el("h3", "g2-service-title", t(s.title)));
           if (t(s.text)) li.append(rich("p", "g2-service-text", t(s.text)));
-          li.append(waButton(t(data.ui.askWhatsapp), waTopicHref(t(s.topic) || t(s.title).toLowerCase()), true));
+          const price = servicePrice(s.price);
+          if (price) li.append(el("p", "g2-service-price", price));
+          if (data.whatsapp) li.append(waButton(t(data.ui.askWhatsapp), requestHref(t(s.title)), true));
           ul.append(li);
         });
-        return ul;
+        const vatRate = data.extras?.vatRate;
+        if (!Number.isFinite(vatRate)) return ul;
+        const wrap = el("div", "g2-catalog");
+        wrap.append(ul, el("p", "g2-tax", t(UI.ratesNote).replace("{vat}", percent(vatRate))));
+        return wrap;
       }
       case "wa": {
         const label = t(b.label);
@@ -190,7 +597,7 @@
       }
       case "menus": {
         const links = (data.menus || []).map((m) => {
-          const href = m.section ? `#${m.section}` : menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
+          const href = m.section ? routeHash(m.section) : menuUrl(typeof m.url === "string" ? m.url : m.url && m.url[lang]);
           return href && t(m.title) ? { title: t(m.title), href, internal: !!m.section } : null;
         }).filter(Boolean);
         if (!links.length) return null;
@@ -331,13 +738,11 @@
         });
       });
       wifi.append(btn);
-    } else {
-      wtext.append(el("span", "g2-wifi-pending", t(UI.wifiPending)));
-      wifi.append(wtext);
-      wifi.classList.add("is-pending");
+      ess.append(wifi);
     }
-    ess.append(wifi);
     wrap.append(ess);
+    const reservationCard = bookingView();
+    if (reservationCard) wrap.append(reservationCard);
 
     /* Tiles */
     const nav = el("nav", "g2-topics");
@@ -347,7 +752,7 @@
     visibleSections().filter(({ s }) => !s.parent).forEach(({ s, title }) => {
       const li = el("li");
       const a = el("a", "g2-tile");
-      a.href = `#${s.id}`;
+      a.href = routeHash(s.id);
       a.append(icon(s.id), el("span", "g2-tile-title", t(s.short) || t(SHORT[s.id]) || title));
       li.append(a);
       grid.append(li);
@@ -386,7 +791,7 @@
     const wrap = el("article", "g2-wrap g2-page");
 
     const back = el("a", "g2-back");
-    back.href = s.parent ? `#${s.parent}` : "#";
+    back.href = routeHash(s.parent || "");
     back.append(icon("back", "g2-back-icon"), el("span", "", t(s.parent === "menus" ? UI.backToMenus : UI.back)));
     wrap.append(back);
 
@@ -441,13 +846,13 @@
       document.querySelector(".g2-bar").insertBefore(barSearch, document.querySelector(".g2-lang"));
     }
     barSearch.setAttribute("aria-label", t(UI.search));
-    const wa = document.querySelector("[data-g2-wa]");
-    if (wa) wa.href = waHref(t(data.whatsappGeneral));
-    const call = document.querySelector("[data-g2-call]");
-    if (call) call.href = `tel:+${data.whatsapp}`;
+    renderContacts();
 
     const main = document.querySelector("[data-g2-main]");
-    const [id, sub] = decodeURIComponent(location.hash.slice(1)).split("~");
+    const [id, sub] = readRoute().section.split("~");
+    const home = document.querySelector("[data-g2-home]");
+    home.setAttribute("href", routeHash());
+    home.setAttribute("aria-label", data.villa);
     const entry = id && visibleSections().find((x) => x.s.id === id);
     if (id !== "sample-menu") menuCategory = -1;
     main.textContent = "";
@@ -483,10 +888,11 @@
 
   function blockText(b) {
     switch (b.type) {
-      case "p": case "h": return both(b.text);
+      case "note":
+      case "p": case "h": return both(b.text || UI[b.label]);
       case "list": return (b.items || []).map(both).join(" ");
       case "facts": return (b.rows || []).map((r) => `${both(r.label)} ${both(r.value)}`).join(" ");
-      case "timeline": return (b.rows || []).map((r) => `${both(r.when)} ${both(r.text)}`).join(" ");
+      case "timeline": return b.source === "booking" ? "" : (b.rows || []).map((r) => `${both(r.when)} ${both(r.text)}`).join(" ");
       case "services": return (b.items || []).map((x) => `${both(x.title)} ${both(x.text)}`).join(" ");
       case "menus": return (data.menus || []).map((m) => both(m.title)).join(" ");
       case "menu": return menuText(b, both);
@@ -495,10 +901,11 @@
   }
   function blockLocalText(b) {
     switch (b.type) {
+      case "note":
       case "p": return t(b.text);
       case "list": return (b.items || []).map(t).filter(Boolean).join(" · ");
       case "facts": return (b.rows || []).map((r) => `${t(r.label)}: ${t(r.value)}`).join(" · ");
-      case "timeline": return (b.rows || []).map((r) => `${t(r.when)}: ${t(r.text)}`).join(" · ");
+      case "timeline": return b.source === "booking" && booking?.events?.length ? "" : (b.rows || []).map((r) => `${t(r.when)}: ${t(r.text)}`).join(" · ");
       case "services": return (b.items || []).map((x) => `${t(x.title)}: ${t(x.text)}`).join(" · ");
       case "menus": return (data.menus || []).map((m) => t(m.title)).filter(Boolean).join(" · ");
       case "menu": return menuText(b, t);
@@ -524,7 +931,7 @@
         if (g.h && !g.blocks.some((b) => renderBlock(b))) return; // hidden heading
         out.push({
           section: s, sub: g.h ? g.i : null, heading: g.h,
-          names: norm(names + " " + (g.h ? both(g.h.text) : "")),
+          names: norm(names + " " + (g.h ? both(g.h.text || UI[g.h.label]) : "")),
           body: norm(g.blocks.map(blockText).join(" ")),
           blocks: g.blocks,
         });
@@ -694,16 +1101,16 @@
     res.forEach(({ e, words }) => {
       const li = el("li");
       const a = el("a", "g2-result");
-      a.href = e.essentials ? "#essentials" : `#${e.section.id}${e.sub !== null ? "~" + e.sub : ""}`;
+      a.href = routeHash(e.essentials ? "essentials" : `${e.section.id}${e.sub !== null ? "~" + e.sub : ""}`);
       a.append(icon(e.section.id));
       const txt = el("span", "g2-result-text");
       const where = el("span", "g2-result-title");
-      highlight(where, e.heading ? `${t(e.section.title)} › ${t(e.heading.text)}` : t(e.section.title), words);
+      highlight(where, e.heading ? `${t(e.section.title)} › ${t(e.heading.text || UI[e.heading.label])}` : t(e.section.title), words);
       txt.append(where);
       const local = e.blocks.map(blockLocalText).filter(Boolean).join(" · ");
       if (e.essentials) {
         const w = data.wifi || {};
-        const parts = [`Check-in ${factValue("welcome", "Check-in")}`, `Check-out ${factValue("welcome", "Check-out")}`, `WiFi: ${w.network && w.password ? w.network : t(UI.wifiPending)}`];
+        const parts = [`Check-in ${factValue("welcome", "Check-in")}`, `Check-out ${factValue("welcome", "Check-out")}`, ...(w.network && w.password ? [`WiFi: ${w.network}`] : [])];
         txt.append(highlight(el("span", "g2-result-snippet"), parts.join(" · "), words));
       }
       if (local) txt.append(highlight(el("span", "g2-result-snippet"), snippet(local, words), words));
@@ -733,10 +1140,12 @@
       b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
     });
     document.addEventListener("click", (e) => {
-      const a = e.target.closest('a[href="#"]');
+      const a = e.target.closest('a[data-g2-home], a.g2-back');
       if (!a) return;
       e.preventDefault();
-      if (location.hash) history.pushState(null, "", location.pathname + location.search);
+      const hash = a.matches(".g2-back") ? a.hash || "#" : routeHash("", readRoute().code);
+      const target = hash === "#" ? location.pathname + location.search : hash;
+      if (location.hash !== (hash === "#" ? "" : hash)) history.pushState(null, "", target);
       onRoute();
     });
     window.addEventListener("hashchange", onRoute);
@@ -753,18 +1162,40 @@
       .catch(() => {
         const main = document.querySelector("[data-g2-main]");
         const p = el("p", "g2-p g2-error");
-        p.innerHTML = 'Esta guía no se pudo cargar / This guide could not be loaded. WhatsApp: <a href="https://wa.me/529848079475" rel="noopener noreferrer">+52 984 807 9475</a>';
+        p.textContent = "Esta guía no se pudo cargar / This guide could not be loaded.";
         main.append(p);
       });
   }
 
   /* popstate and hashchange can both fire for one move: render once. */
   let lastRoute = null;
-  function onRoute(force) {
+  async function onRoute(force) {
     if (!data) return;
     const route = location.hash;
     if (route === lastRoute && force !== true) return;
     lastRoute = route;
+    const { code } = readRoute();
+    if (code !== bookingCode) {
+      booking = null;
+      bookingId = "";
+      searchIndex = null;
+      if (dialog?.open) showResults("");
+      bookingCode = code;
+      bookingStatus = "";
+      pendingBooking = code ? readBooking(code).catch(() => null) : null;
+      if (pendingBooking) render();
+    }
+    const pending = pendingBooking;
+    if (pending) {
+      const result = await pending;
+      if (location.hash !== route || pendingBooking !== pending) return;
+      pendingBooking = null;
+      booking = result?.details || null;
+      bookingId = result?.id || "";
+      searchIndex = null;
+      bookingStatus = result ? "" : "invalid";
+    }
+    if (location.hash !== route) return;
     const target = render();
     // "instant": styles.css sets smooth scrolling site-wide.
     if (target) {

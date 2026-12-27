@@ -1,6 +1,12 @@
 {
-  "_readme": "Guest Book content for Villa Aqua (ES/EN). Rendered by assets/js/guestbook-v2.js. Any block, item or section with no text is hidden, so a missing fact never shows. No prices, Wi-Fi, access codes, contacts other than the public WhatsApp, or guest/booking data here: this repo is public. Items with \"_review\" are interface copy or lines to confirm with Barbara before guests see them.",
+  "_readme": "Guest Book content for Villa Aqua (ES/EN). Rendered by the shared assets/js/guestbook-v2.js. Any block, item or section with no text is hidden, so a missing fact never shows. Use only approved service prices and public contacts. Booking records must be encrypted. Keep private contacts, Wi-Fi credentials, access codes and cleartext reservation details outside this repo. Items with \"_review\" are interface copy or lines to confirm with Barbara before guests see them.",
 
+  "villaId": "villa-aqua",
+  "bookings": {},
+  "reservation": {},
+  "extras": { "vatRate": 0.16 },
+  "contacts": { "emergency": "911" },
+  "rulesVersion": 1,
   "villa": "Villa Aqua",
   "whatsapp": "529848079475",
   "whatsappLabel": "+52 984 807 9475",
@@ -87,22 +93,25 @@
           "text": { "es": "Tu concierge te recibe en la villa, te muestra la casa, te explica las reglas y te ayuda a instalarte. Te espera un snack de bienvenida y bebidas refrescantes.",
                     "en": "Your concierge meets you at the villa, shows you around, explains the house guidelines and helps you settle in, with a welcome snack and refreshing drinks waiting for you." } },
         { "type": "h", "text": { "es": "Traslado de aeropuerto", "en": "Airport transfer" } },
-        { "type": "p",
-          "text": { "es": "Incluido en estancias de 4 noches o más, para el número de huéspedes confirmado, si todos viajan juntos en el mismo vehículo y llegan o salen a la misma hora. Puedes elegir un traslado redondo desde y hacia Cancún (CUN) o un traslado sencillo desde o hacia Tulum (TQO). Si el grupo llega por terminales distintas o necesita hacer paradas, puede haber un cargo adicional.",
-                    "en": "Included for stays of 4 nights or more, for the confirmed number of guests, provided everyone travels together in the same vehicle and arrives/departs at the same time. Choose one round-trip transfer to/from Cancun (CUN) or one one-way transfer to/from Tulum (TQO). Pick-ups at different terminals or extra stops may carry an additional charge.", "_review": "Transfer minimum: Hostaway intro has no minimum, web FAQ says 4 nights; using 4 until Barbara confirms" } },
+        {"type": "p", "text": {"es": "Incluido en estancias de 4 noches o más, para el número de huéspedes confirmado, si todos viajan juntos en el mismo vehículo y llegan o salen a la misma hora. Puedes elegir un traslado redondo desde y hacia Cancún (CUN) o un traslado sencillo desde o hacia Tulum (TQO). Recoger al grupo en terminales distintas cuesta 45 USD. Las paradas adicionales pueden tener un cargo extra. Las propinas para el chofer no están incluidas.", "en": "Included for stays of 4 nights or more, for the confirmed number of guests, provided everyone travels together in the same vehicle and arrives/departs at the same time. Choose one round-trip transfer to/from Cancun (CUN) or one one-way transfer to/from Tulum (TQO). Picking up the group at different terminals costs USD 45. Extra stops may carry an additional charge. Gratuities for the driver are not included."}, "_source": "Barbara, Dec 2026"},
         { "type": "p",
           "text": { "es": "Traslados adicionales, horarios distintos o huéspedes que viajan por separado se coordinan por WhatsApp, con costo extra.",
                     "en": "Additional transfers, different times or guests traveling separately can be arranged on WhatsApp, at an extra cost." } },
         { "type": "wa", "topic": { "es": "un traslado", "en": "a transfer" }, "label": { "es": "Coordinar traslado", "en": "Arrange a transfer" } },
-        { "type": "h", "text": { "es": "Cómo encontrar a tu chofer", "en": "How to meet your driver" }, "_missing": "Driver meeting point: pending decision (see report)" },
-        { "type": "list", "items": [], "_missing": "Driver meeting point and how to recognise the driver" },
-        { "type": "h", "text": { "es": "Entrada a Playacar", "en": "Entering Playacar" } },
-        { "type": "p",
-          "text": { "es": "Para gestionar los brazaletes de Playacar necesitamos los nombres completos de todos los huéspedes. Con ellos podrán entrar libremente al residencial a pie o en taxi. Si llegan en un vehículo rentado o propio, necesitamos todos los datos del vehículo para generar un Acceso QR.",
-                    "en": "To arrange the Playacar wristbands we need the full names of all guests. With them you can enter the residential area freely on foot or by taxi. If you arrive in a rental or private vehicle, we need all the vehicle details to generate a QR access pass." } },
-        { "type": "wa", "label": { "es": "Enviar datos por WhatsApp", "en": "Send details on WhatsApp" },
-          "message": { "es": "Hola, les envío los datos para el acceso a Playacar.\nNombres completos de todos los huéspedes: \nDatos del vehículo (si aplica): ",
-                       "en": "Hi, here are our details for access to Playacar.\nFull names of all guests: \nVehicle details (if applicable): " } }
+        {"type": "h", "text": {"es": "Cómo encontrar a tu chofer", "en": "How to meet your driver"}},
+        {"type": "p", "text": {"es": "Tu chofer te espera en el área de transporte privado y taxis, <b>no en el área de familiares</b>, con un letrero con el nombre que nos indiques.", "en": "Your driver will be waiting in the private transportation and taxi area, <b>not in the family waiting area</b>, holding a sign with the name you give us."}, "_source": "Barbara, Dec 2026"},
+        {"type": "list", "items": [{"es": "<b>Terminales 2 y 4:</b> junto al Welcome Bar, justo afuera.", "en": "<b>Terminals 2 and 4:</b> by the Welcome Bar, just outside."}, {"es": "<b>Terminal 3:</b> junto al bar Margarita Ville, justo afuera.", "en": "<b>Terminal 3:</b> by the Margarita Ville Bar, just outside."}, {"es": "El chofer llega al aeropuerto unos 45 minutos después de que aterriza tu vuelo.", "en": "The driver arrives at the airport about 45 minutes after your flight lands."}, {"es": "Si llegan en varios vuelos, el chofer pasa primero por la terminal del último vuelo y después por las demás.", "en": "If you arrive on several flights, the driver goes first to the terminal of the last flight and then to the others."}, {"es": "No cambies de terminal: no tendrías acceso al punto de encuentro.", "en": "Please don't move between terminals: you would not have access to the meeting point."}]},
+        {"type": "h", "label": "airportArrival"},
+        {"type": "guest-form", "form": "airportArrival"},
+        {"type": "h", "text": {"es": "Entrada a Playacar", "en": "Entering Playacar"}},
+        {"type": "p", "text": {"es": "Para gestionar los brazaletes de Playacar necesitamos los nombres completos de todos los huéspedes. Con ellos podrán entrar libremente al residencial a pie o en taxi.", "en": "To arrange the Playacar wristbands we need the full names of all guests. With them you can enter the residential area freely on foot or by taxi."}},
+        {"type": "h", "label": "wristbands"},
+        {"type": "guest-form", "form": "wristbands"},
+        {"type": "h", "label": "vehicleAccess"},
+        {"type": "p", "text": {"es": "Si llegan en vehículo propio o rentado, envíanos estos datos para tramitar el QR con el que podrán entrar y salir de Playacar. Las fechas de acceso deben estar dentro de las de tu reserva. Si devuelven el vehículo antes, avísanos.", "en": "If you arrive in your own or a rental vehicle, send us these details so we can arrange the QR code to enter and leave Playacar. Access dates must fall within your reservation dates. If you return the vehicle earlier, please let us know."}, "_source": "Barbara, Dec 2026"},
+        {"type": "guest-form", "form": "vehicleAccess"},
+        {"type": "h", "label": "celebrations"},
+        {"type": "guest-form", "form": "celebrations"}
       ]
     },
 
@@ -118,7 +127,8 @@
           { "label": { "es": "Baños", "en": "Bathrooms" }, "value": { "es": "6", "en": "6" } },
           { "label": { "es": "Superficie", "en": "Size" }, "value": { "es": "1,200 m²", "en": "1,200 m²" } }
         ] },
-        { "type": "h", "text": { "es": "Recámaras", "en": "Bedrooms" } },
+        {"type": "note", "text": {"es": "<b>Si son más personas que las de tu reserva, incluidos los menores, avísanos antes de llegar para actualizarla.</b> Se aplica un cargo extra por noche de <b>100 USD por adulto</b> y <b>50 USD por menor de 12 años</b>.", "en": "<b>If your group, including children, is larger than the number of guests on your reservation, let us know before you arrive so we can update it.</b> Extra charges apply per night: <b>USD 100 per adult</b> and <b>USD 50 per child under 12</b>."}, "_source": "Barbara, Dec 2026"},
+        {"type": "h", "text": {"es": "Recámaras", "en": "Bedrooms"}},
         { "type": "list", "items": [
           { "es": "Principal: 1 cama king.", "en": "Master: 1 king bed." },
           { "es": "Recámara 2: 2 camas matrimoniales.", "en": "Bedroom 2: 2 double beds." },
@@ -128,7 +138,9 @@
           { "es": "Recámara 6: 1 cama king.", "en": "Bedroom 6: 1 king bed." },
           { "es": "Dos cunas disponibles bajo solicitud.", "en": "Two baby cribs available on request." }
         ] },
-        { "type": "h", "text": { "es": "Alberca y jacuzzi", "en": "Pool and jacuzzi" } },
+        {"type": "p", "text": {"es": "Pueden acomodarse como prefieran. Si quieren asignar las habitaciones antes de llegar, envíennos la distribución.", "en": "You can arrange yourselves however you like. If you want to assign the bedrooms before you arrive, send us your arrangement."}, "_source": "Barbara, Dec 2026"},
+        {"type": "wa", "label": {"es": "Asignar habitaciones", "en": "Assign bedrooms"}, "message": {"es": "Hola, queremos asignar las habitaciones de Villa Aqua.\nPrincipal: \nRecámara 2: \nRecámara 3: \nRecámara 4: \nRecámara 5: \nRecámara 6: ", "en": "Hi, we would like to assign the bedrooms at Villa Aqua.\nMaster: \nBedroom 2: \nBedroom 3: \nBedroom 4: \nBedroom 5: \nBedroom 6: "}},
+        {"type": "h", "text": {"es": "Alberca y jacuzzi", "en": "Pool and jacuzzi"}},
         { "type": "p",
           "text": { "es": "Alberca privada de unos 1.10 m de profundidad, no climatizada (su temperatura suele ser agradable todo el año). Jacuzzi climatizado con capacidad para hasta 10 personas. Los niños pequeños deben estar siempre supervisados por las escaleras y las zonas de agua.",
                     "en": "Large private pool about 1.10 m (3.6 ft) deep, not heated (temperature is generally pleasant year-round). Heated jacuzzi for up to 10 guests. Young children must always be supervised because of the stairs and water features." } },
@@ -156,7 +168,7 @@
           { "es": "Solo los huéspedes registrados pueden pernoctar. Las visitas requieren aprobación previa: pídelas con anticipación a tu concierge.", "en": "Only registered guests may stay overnight. Visitors need prior approval: ask your concierge in advance." },
           { "es": "Horario de silencio desde las 11:00 PM. No se permite música a volumen alto.", "en": "Quiet hours begin at 11:00 PM. No loud music." },
           { "es": "Los niños son bienvenidos y deben estar siempre bajo la supervisión de un adulto.", "en": "Children are welcome and must be supervised by an adult at all times." },
-          { "es": "Alberca y jacuzzi: sin vasos de vidrio ni comida dentro del agua.", "en": "Pool and jacuzzi: no glassware or food in the water." },
+          {"es": "Alberca y jacuzzi: dúchate antes de entrar. No se permiten vidrio ni cristal, comida, jabón, objetos extraños ni juegos rudos.", "en": "Pool and jacuzzi: shower before getting in. No glass, food, soap, foreign objects or rough play."},
           { "es": "Aire acondicionado: apágalo al salir de la habitación, mantén puertas y ventanas cerradas mientras está encendido y no bajes la temperatura por debajo del límite de la villa.", "en": "Air conditioning: turn it off when you leave the room, keep doors and windows closed while it is on, and don't set it below the villa's preset limit." },
           { "es": "Estaciona solo en las áreas designadas; no bloquees la calle, las casas vecinas ni el jardín.", "en": "Park only in the designated areas; don't block the street, neighbouring properties or the lawn." },
           { "es": "Mantén las puertas cerradas con llave y guarda los objetos de valor en la caja fuerte; no los dejes en los vehículos.", "en": "Keep doors locked and store valuables in the safe; don't leave them in vehicles." },
@@ -166,7 +178,8 @@
         { "type": "p",
           "text": { "es": "Solo con aprobación previa. 1 a 2 perros según el tamaño, mínimo 1 año, máximo 15 kg (33 lb) cada uno. Aplica un cargo por mascota: te lo confirmamos por WhatsApp.",
                     "en": "Only with prior approval. 1 to 2 dogs depending on size, at least 1 year old, maximum 15 kg (33 lb) each. A pet fee applies: we'll confirm it on WhatsApp." } },
-        { "type": "list", "items": [], "_missing": "Full Villa Aqua house rules and full pet rules (PET_RULES, 19 Nov)" }
+        { "type": "list", "items": [], "_missing": "Full Villa Aqua house rules and full pet rules (PET_RULES, 19 Nov)" },
+        { "type": "rules-acceptance" }
       ]
     },
 
@@ -178,7 +191,8 @@
         { "type": "list", "items": [
           { "es": "Villa Host dedicado: visitas diarias y atención por teléfono y WhatsApp 24/7.", "en": "A dedicated Villa Host: daily visits and assistance by phone and WhatsApp 24/7." },
           { "es": "Housekeeping diario, de 9:00 AM a 4:00 PM.", "en": "Daily housekeeping, 9:00 AM to 4:00 PM." },
-          { "es": "El chef y el bartender/mesero están incluidos de 8:00 a 16:00. Solo se cobra el servicio de cena.", "en": "The chef and bartender/server are included from 8:00 AM to 4:00 PM. Only dinner service costs extra." },
+          {"es": "Chef privado de 8:00 AM a 4:00 PM (desayuno y comida). El servicio de cena tiene costo extra.", "en": "Private chef from 8:00 AM to 4:00 PM (breakfast and lunch). Dinner service is at an extra cost.", "_source": "Barbara, Dec 2026"},
+          {"es": "Mayordomo de 9:00 AM a 4:00 PM.", "en": "Butler from 9:00 AM to 4:00 PM.", "_source": "Barbara, Dec 2026"},
           { "es": "Mantenimiento de lunes a sábado, de 9:00 AM a 3:00 PM.", "en": "Maintenance Monday to Saturday, 9:00 AM to 3:00 PM." },
           { "es": "Artículos de baño y secadora de cabello en cada baño.", "en": "Toiletries and a hair dryer in every bathroom." },
           { "es": "Amenidades y snack de bienvenida.", "en": "Welcome amenities and snack." }
@@ -193,7 +207,7 @@
           { "es": "Avisa de alergias o restricciones alimenticias con al menos 48 horas de anticipación.", "en": "Let us know about allergies or dietary restrictions at least 48 hours in advance." },
           { "es": "Te recomendamos elegir los platillos de los primeros 2 días; el resto lo puedes planear con el chef ya en la villa.", "en": "We recommend choosing the dishes for the first 2 days; you can plan the rest with the chef once you're at the villa." },
           { "es": "Si prefieres ingredientes orgánicos o locales, avísanos con anticipación; la disponibilidad puede variar.", "en": "If you prefer organic or local ingredients, let us know in advance; availability may vary." },
-          { "es": "El servicio de chef y bartender/mesero no incluye la comida, las bebidas, el cargo del 20 % por entrega de la despensa ni las propinas.", "en": "Chef and bartender/server service does not include food, drinks, the 20% grocery delivery fee or gratuities." }
+          { "es": "El servicio de chef y mayordomo no incluye la comida, las bebidas, el cargo del 20 % por entrega de la despensa ni las propinas.", "en": "Chef and butler service does not include food, drinks, the 20% grocery delivery fee or gratuities." }
         ] }
       ]
     },
@@ -208,17 +222,20 @@
                     "en": "Services at an extra cost. Ask on WhatsApp and we'll confirm availability and price." } },
         { "type": "services", "items": [
           { "title": { "es": "Servicio de cena", "en": "Dinner service" },
-            "text": { "es": "Cena preparada por el chef en la villa.", "en": "Dinner prepared by the chef at the villa." },
-            "topic": { "es": "el servicio de cena", "en": "dinner service" } },
+            "text": {"es": "Cena preparada por el chef en la villa, de 6:00 a 9:00 PM. Si son más de 10, se suman 20 USD por cada persona adicional. No incluye los alimentos.", "en": "Dinner prepared by the chef at the villa, from 6:00 to 9:00 PM. For more than 10 people, add USD 20 for each additional person. Food is not included."},
+            "topic": { "es": "el servicio de cena", "en": "dinner service" },
+            "price": {"amount": 250, "currency": "USD", "qualifier": {"es": "Hasta 10 personas", "en": "Up to 10 people"}, "_source": "Barbara, Dec 2026"} },
           { "title": { "es": "Compras y despensa", "en": "Groceries" },
-            "text": { "es": "Compra y entrega de despensa coordinadas por el equipo. Para tenerla lista a tu llegada, envía tu lista con al menos 7 días de anticipación.", "en": "Grocery shopping and delivery coordinated by our team. To have it ready when you arrive, send your list at least 7 days before arrival." },
-            "topic": { "es": "compras y despensa", "en": "groceries" } },
+            "text": { "es": "Compra y entrega de despensa coordinadas por el equipo. Para tenerla lista a tu llegada, envía tu lista con al menos 3 días de anticipación.", "en": "Grocery shopping and delivery coordinated by our team. To have it ready when you arrive, send your list at least 3 days before arrival." },
+            "topic": { "es": "compras y despensa", "en": "groceries" },
+            "price": { "rate": 0.2, "qualifier": { "es": "Cargo de entrega", "en": "Delivery fee" }, "_source": "Travefy itinerary template, pre-stocking" } },
           { "title": { "es": "SPA y masajes", "en": "Spa and massages" },
             "text": { "es": "Tratamientos de spa y masajes en la villa. Pídelos con tiempo para garantizar disponibilidad.", "en": "Spa treatments and massages at the villa. Book ahead to make sure there's availability." },
             "topic": { "es": "SPA y masajes", "en": "spa and massages" } },
           { "title": { "es": "Traslados adicionales", "en": "Additional transfers" },
             "text": { "es": "Traslados extra y para huéspedes que viajan por separado.", "en": "Extra transfers and transport for guests traveling separately." },
-            "topic": { "es": "traslados adicionales", "en": "additional transfers" } },
+            "topic": { "es": "traslados adicionales", "en": "additional transfers" },
+            "price": { "amount": 45, "currency": "USD", "qualifier": { "es": "Recogida en varias terminales", "en": "Multiple-terminal pickup" }, "_source": "VA ITINERARY TEMPLATE, airport transportation" } },
           { "title": { "es": "Restaurantes y excursiones", "en": "Restaurants and excursions" },
             "text": { "es": "Reservaciones de restaurantes, tours, yate, pesca, snorkel y buceo.", "en": "Restaurant reservations, tours, yacht, fishing, snorkeling and diving." },
             "topic": { "es": "restaurantes y excursiones", "en": "restaurants and excursions" } },
@@ -231,7 +248,11 @@
           { "title": { "es": "Dietas especiales", "en": "Special diets" },
             "text": { "es": "Vegetariano, vegano y sin gluten con aviso previo. Kosher: no es una villa kosher; se pueden coordinar arreglos especiales con costo adicional.", "en": "Vegetarian, vegan and gluten-free with advance notice. Kosher: not a kosher villa; special arrangements can be coordinated at extra cost." },
             "topic": { "es": "dietas especiales", "en": "special diets" } }
-        ] }
+        ] },
+        { "type": "h", "label": "preStock" },
+        { "type": "guest-form", "form": "preStock" },
+        { "type": "h", "label": "guestAllergies" },
+        { "type": "guest-form", "form": "guestAllergies" }
       ]
     },
 
@@ -263,15 +284,15 @@
       "title": { "es": "Tu estancia día a día", "en": "Your stay, day by day" },
       "_review": "Wording of the row titles",
       "blocks": [
-        { "type": "timeline", "rows": [
+        { "type": "timeline", "source": "booking", "rows": [
           { "when": { "es": "Llegada", "en": "Arrival" },
             "text": { "es": "Check-in desde las 3:00 PM. Tu concierge te recibe, te muestra la villa y te explica las reglas. Snack y bebidas de bienvenida.", "en": "Check-in from 3:00 PM. Your concierge welcomes you, shows you the villa and explains the house guidelines. Welcome snack and drinks." } },
           { "when": { "es": "Cada día", "en": "Every day" },
-            "text": { "es": "Housekeeping diario. Chef y bartender/mesero incluidos de 8:00 a 16:00. Concierge por WhatsApp para restaurantes, excursiones, spa y traslados.", "en": "Daily housekeeping. Chef and bartender/server included from 8:00 AM to 4:00 PM. Concierge on WhatsApp for restaurants, excursions, spa and transfers." } },
+            "text": { "es": "Housekeeping diario. Chef de 8:00 AM a 4:00 PM y mayordomo de 9:00 AM a 4:00 PM. Concierge por WhatsApp para restaurantes, excursiones, spa y traslados.", "en": "Daily housekeeping. Chef from 8:00 AM to 4:00 PM and butler from 9:00 AM to 4:00 PM. Concierge on WhatsApp for restaurants, excursions, spa and transfers." } },
           { "when": { "es": "Noche", "en": "Evening" },
             "text": { "es": "Horario de silencio desde las 11:00 PM.", "en": "Quiet hours from 11:00 PM." } },
           { "when": { "es": "Un día antes de irte", "en": "The day before you leave" },
-            "text": { "es": "Pide por WhatsApp los últimos servicios, el traslado de salida o un late check-out (según disponibilidad).", "en": "Ask on WhatsApp for any last services, your departure transfer or a late check-out (subject to availability)." } },
+            "text": {"es": "Salda cualquier cuenta pendiente y repórtanos cualquier daño para poder revisar tu depósito de garantía. Confirma también tu traslado de salida o tu late check-out.", "en": "Settle any outstanding charges and report any damage so we can review your security deposit. Please also confirm your departure transfer or late check-out."} },
           { "when": { "es": "Salida", "en": "Departure" },
             "text": { "es": "Check-out a las 11:00 AM. La retención del depósito se libera en unos 15 días si no hay daños.", "en": "Check-out at 11:00 AM. The deposit hold is released in about 15 days if there are no damages." } }
         ] }
@@ -283,17 +304,21 @@
       "image": "/assets/img/villas/villa-aqua-4-800w.webp",
       "title": { "es": "Salida", "en": "Departure" },
       "blocks": [
-        { "type": "p",
-          "text": { "es": "Check-out a las 11:00 AM. Puede haber check-out tardío según ocupación y disponibilidad: pídelo por WhatsApp.",
-                    "en": "Check-out at 11:00 AM. A late check-out may be available depending on occupancy and availability: ask on WhatsApp." } },
+        {"type": "p", "text": {"es": "El check-out es a las 11:00 AM. Tu concierge estará presente para despedirlos.", "en": "Check-out is at 11:00 AM. Your concierge will be there to see you off."}, "_source": "Barbara, Dec 2026"},
+        {"type": "h", "text": {"es": "Un día antes de tu salida", "en": "The day before you leave"}},
+        {"type": "list", "items": [{"es": "Salda cualquier cuenta pendiente.", "en": "Settle any outstanding charges."}, {"es": "Repórtanos cualquier daño, si lo hubiera, para poder revisar tu depósito de garantía.", "en": "Report any damage, if there is any, so we can review your security deposit."}], "_source": "Barbara, Dec 2026"},
+        {"type": "h", "text": {"es": "Late check-out", "en": "Late check-out"}},
+        {"type": "list", "items": [{"es": "<b>Hasta la 1:00 PM:</b> sin costo. Las habitaciones se desocupan a las 12:00 PM y las áreas comunes se pueden usar hasta la 1:00 PM.", "en": "<b>Until 1:00 PM:</b> complimentary. Bedrooms must be vacated by 12:00 PM and common areas may be used until 1:00 PM."}, {"es": "<b>Hasta las 5:00 PM:</b> con costo extra. Te confirmamos el precio por WhatsApp.", "en": "<b>Until 5:00 PM:</b> at an extra cost. We'll confirm the price on WhatsApp."}, {"es": "<b>Después de las 5:00 PM:</b> se cobra una noche adicional.", "en": "<b>After 5:00 PM:</b> an additional night is charged."}], "_source": "Travefy Villa Aqua 2026; 5 PM fee differs between itineraries (500/600 USD), to confirm"},
+        {"type": "p", "text": {"es": "Todas las opciones están sujetas a disponibilidad y deben pedirse y confirmarse con anticipación.", "en": "All options are subject to availability and must be requested and confirmed in advance."}},
+        {"type": "h", "text": {"es": "Depósito de garantía", "en": "Security deposit"}},
         { "type": "p",
           "text": { "es": "El depósito de garantía es una retención en tarjeta y se libera en unos 15 días si no hay daños; según tu banco puede tardar un poco más.",
                     "en": "The security deposit is a hold on your card and is released in about 15 days if there are no damages; depending on your bank it may take a little longer." } },
         { "type": "wa", "topic": { "es": "el check-out tardío o mi traslado de salida", "en": "a late check-out or my departure transfer" }, "label": { "es": "Pedir late check-out o traslado", "en": "Ask for late check-out or transfer" } },
         { "type": "h", "text": { "es": "Antes de salir", "en": "Before you go" } },
         { "type": "p",
-          "text": { "es": "La puerta principal tiene cerradura electrónica, por lo que ya no se entregan llaves de ella. Solo hay llaves de las habitaciones y del bar; por favor, no se las lleven. El check-out es presencial: nuestro equipo de concierge los despedirá.",
-                    "en": "The main door has an electronic lock, so no keys are handed out for it. There are only keys for the bedrooms and the bar; please do not take them with you. Check-out is in person: our concierge team will see you off." } }
+          "text": { "es": "La puerta principal tiene cerradura electrónica, por lo que ya no se entregan llaves de ella. Solo hay llaves de las habitaciones y del bar; por favor, no se las lleven.",
+                    "en": "The main door has an electronic lock, so no keys are handed out for it. There are only keys for the bedrooms and the bar; please do not take them with you." } }
       ]
     },
 
@@ -311,9 +336,12 @@
         ] },
         { "type": "wa", "general": true, "label": { "es": "Escribir por WhatsApp", "en": "Message us on WhatsApp" } },
         { "type": "facts", "source": "staffContacts", "rows": [
-          { "contact": "concierge", "label": { "es": "Concierge en sitio", "en": "On-site concierge" } },
-          { "contact": "emergency", "label": { "es": "Contacto de emergencia", "en": "Emergency contact" } }
-        ] }
+          { "contact": "concierge", "label": { "es": "Host / concierge en sitio", "en": "On-site host / concierge" } },
+          { "contact": "emergency", "label": { "es": "Manager", "en": "Manager" } }
+        ] },
+        {"type": "h", "text": {"es": "Hospitales cerca de Playacar", "en": "Hospitals near Playacar"}},
+        {"type": "list", "items": [{"es": "Hospiten", "en": "Hospiten"}, {"es": "Costamed", "en": "Costamed"}, {"es": "La Joya", "en": "La Joya"}], "_source": "Barbara, Dec 2026"},
+        {"type": "p", "text": {"es": "En una emergencia, llama al 911.", "en": "In an emergency, call 911."}}
       ]
     }
   ]

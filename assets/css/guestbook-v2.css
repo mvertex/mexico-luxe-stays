@@ -63,8 +63,6 @@
 .g2-wifi-label { font-size: .95rem; font-weight: 500; color: var(--stone-text); }
 .g2-wifi-net { font-weight: 600; }
 .g2-wifi-pass { font-size: 1.3rem; font-weight: 700; color: var(--green); overflow-wrap: anywhere; }
-.g2-wifi-pending { font-size: 1.1rem; font-weight: 600; color: var(--stone-text); font-style: italic; }
-.g2-wifi.is-pending { border: 2px dashed rgba(78, 93, 75, .35); background: transparent; }
 .g2-copy { min-height: 48px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: 600 1rem/1 var(--font-sans); cursor: pointer; }
 
 /* ---------- Tiles ---------- */
@@ -240,6 +238,55 @@ html.g2-lock, html.g2-lock body { overflow: hidden; }
 .g2-essentials { transition: box-shadow .6s; }
 .g2-essentials.is-target { box-shadow: 0 0 0 4px rgba(194, 168, 120, .7), var(--shadow-card); }
 .g2-search-field input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+/* Reservation and guest forms */
+.g2-booking { margin-top: 1rem; }
+.g2-booking-group { display: grid; gap: .45rem; margin: .55rem 0 0; }
+.g2-booking-group--dates, .g2-booking-group--counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g2-booking-group > :only-child { grid-column: 1 / -1; }
+.g2-booking-group .g2-fact { min-width: 0; padding: .6rem .75rem; }
+.g2-booking-group dt { font-size: .85rem; line-height: 1.25; }
+.g2-booking-group dd { font-size: 1.05rem; line-height: 1.35; overflow-wrap: break-word; }
+.g2-booking-group--guest { margin-top: .75rem; }
+.g2-booking-group--guest .g2-fact { background: transparent; padding: .1rem 0 .25rem; }
+.g2-booking-group--guest dd { font-size: 1.2rem; }
+.g2-booking-group--allergies dd { font-weight: 600; }
+.g2-booking-policy { margin: .9rem 0 .75rem; font-size: .875rem; line-height: 1.4; color: var(--stone-text); }
+@media (min-width: 580px) {
+  .g2-booking-group--counts { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }
+}
+.g2-form { display: grid; gap: .75rem; }
+.g2-field { display: grid; gap: .3rem; min-width: 0; font-weight: 600; }
+.g2-field input, .g2-field textarea {
+  width: 100%; min-width: 0; min-height: 44px; padding: .6rem .75rem;
+  border: 1px solid var(--sage); border-radius: 10px;
+  background: #fff; color: var(--green); font: inherit; font-size: 1rem;
+}
+.g2-field textarea { resize: vertical; }
+.g2-pantry { border: 1px solid var(--sage); border-radius: 10px; background: #fff; }
+.g2-pantry summary { min-height: 48px; padding: .75rem; font-weight: 600; cursor: pointer; }
+.g2-pantry-count:not(:empty) { float: right; min-width: 1.6rem; padding: 0 .4rem; border-radius: 999px; background: var(--green); color: #fff; text-align: center; }
+.g2-pantry textarea { display: block; width: calc(100% - 1.5rem); margin: 0 .75rem .75rem; padding: .6rem .75rem; border: 1px solid var(--sage); border-radius: 10px; background: #fff; color: var(--green); font: inherit; font-size: 1rem; resize: vertical; }
+.g2-form .g2-btn, .g2-booking > .g2-btn { min-height: 44px; }
+.g2-form .g2-btn:disabled { opacity: .55; cursor: default; }
+.g2-body > .g2-form {
+  margin: .65rem 0 1.25rem; padding: 1rem;
+  background: var(--cream); border-radius: 12px;
+}
+.g2-service-price { margin: .55rem 0 0; font-weight: 700; color: var(--green); }
+.g2-note { margin: 1rem 0; padding: .9rem 1rem; border-left: 4px solid var(--green); border-radius: 8px; background: var(--cream); color: var(--green); line-height: 1.5; }
+.g2-catalog .g2-tax { margin-top: 1rem; }
+.g2-tax, .g2-count { margin: 0; font-size: .95rem; font-weight: 600; color: var(--green); }
+.g2-rules { margin-top: 1rem; padding: 1rem; background: var(--cream); border-radius: 12px; }
+.g2-rules-choice { display: flex; align-items: center; gap: .65rem; min-height: 44px; font-weight: 700; }
+.g2-rules-choice input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--green); }
+.g2-dock .g2-dock-btn[hidden] { display: none; }
+.g2-dock:has(.g2-dock-btn--emergency:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g2-dock .g2-dock-btn { min-width: 0; gap: .25rem; padding-inline: .25rem; font-size: clamp(.72rem, 3vw, 1rem); }
+.g2-dock-btn--emergency { flex-direction: column; line-height: 1.05; color: var(--green); background: #fff; border: 2px solid var(--green); }
+@media (max-width: 420px) {
+  .g2-dock .g2-dock-btn svg { width: 18px; height: 18px; }
+}
 
 /* Villa Aqua sample menu */
 @font-face {
