@@ -1,0 +1,135 @@
+{
+  "id": "spa-menu",
+  "parent": "menus",
+  "title": { "es": "Menú de SPA", "en": "Spa menu" },
+  "pdfName": "Villa-Aqua-Spa-Menu.pdf",
+  "blocks": [
+    {
+      "type": "spa",
+      "title": "SPA MENU",
+      "tagline": "Lay back, relax & enjoy",
+      "sections": [
+        {
+          "id": "massage",
+          "title": "MASSAGE",
+          "items": [
+            {
+              "name": "BACK, NECK & SHOULDER MASSAGE",
+              "description": "Helps to peel away stress and focus on the places that need the most alleviation!",
+              "rates": [["$ 130 usd", "50 minutes"], ["$ 170 usd", "80 minutes"]]
+            },
+            {
+              "name": "FULL BODY RELAXATION MASSAGE",
+              "description": "Involves soft music, soft lighting and aromatherapy oils. You will have a long, luxurious massage which will use all kinds of techniques including long strokes, gentle kneading and rolling of skin and muscle, and perhaps some rhythmic rocking from side to side.",
+              "rates": [["$ 125 usd", "50 minutes"], ["$ 160 usd", "80 minutes"]]
+            },
+            {
+              "name": "SPORTS MASSAGE",
+              "description": "Improves muscle flexibility and blood circulation, to help reduce swellings and repair damage once an injury has been sustained as well as help prevent mishaps from occurring in the first place. This massage is geared toward athletes of every calibre, or those who enjoy a deeper type of massage.",
+              "rates": [["$ 140 usd", "50 minutes"], ["$ 170 usd", "80 minutes"]]
+            },
+            {
+              "name": "LYMPHATIC MASSAGE",
+              "description": "Is a gentle, relaxing form of massage that helps the body’s lymphatic system get moving again while reinforcing immune function.",
+              "rates": [["$ 140 usd", "50 minutes"], ["$ 190 usd", "80 minutes"]]
+            },
+            {
+              "name": "AROMA REFLEXOLOGY",
+              "description": "Begins by gently massaging the feet with a footscrub and wrapping them in warm towels to exfoliate and smooth tired feet. Using aromatherapy and essential oils, your neck and shoulders are massaged. Afterwards, we unwrap your relaxed feet and perform the ancient art of stimulating the nerve endings in the feet that relate to specific organs in the body.",
+              "rates": [["$ 130 usd", "50 minutes"], ["$ 180 usd", "80 minutes"]]
+            },
+            {
+              "name": "THE MAYAN HOLISTIC MASSAGE",
+              "description": "Is an ancient method of healing that clears the lymphatic drainage system and releases toxins from the body. By recognizing that illness and stress affects not only our physical but also our emotional, spiritual and mental well-being, holistic massage allows the body’s natural healing abilities to come forth and balance the entire body as a whole",
+              "rates": [["$ 190 usd", "50 minutes"], ["$ 230 usd", "80 minutes"]]
+            },
+            {
+              "name": "SHIATSU",
+              "description": "Is based on the principles of oriental medicine, your therapist uses thumbs, fingers and palms to gently balance and restore your Chi.",
+              "rates": [["$ 170 usd", "50 minutes"], ["$ 220 usd", "80 minutes"]]
+            },
+            {
+              "name": "PRENATAL MASSAGE",
+              "description": "Is specifically designed for pregnant women to help relieve common pregnancy discomforts and promote mother and baby’s well-being. Pregnancy massage is very gentle and effective and has many benefits for the mother, such as increasing energy, easing aches and pains, slowing the process of varicose veins, reducing fluid retention and releasing stress.",
+              "rates": [["$ 130 usd", "50 minutes"], ["$ 180 usd", "80 minutes"]]
+            },
+            {
+              "name": "DEEP TISSUE",
+              "description": "Is a more aggressive massage to manipulate and assist in the release of tension in the tissues.",
+              "rates": [["$ 140 usd", "50 minutes"], ["$ 170 usd", "80 minutes"]]
+            },
+            {
+              "name": "SWEDISH MASSAGE",
+              "description": "Uses relaxing patterns to manipulate the soft tissue, increase circulation and metabolism and release tension.",
+              "rates": [["$ 125 usd", "50 minutes"], ["$ 160 usd", "80 minutes"]]
+            }
+          ],
+          "notes": ["For reservations & more info please contact your Concierge."]
+        },
+        {
+          "id": "facial-care",
+          "title": "FACIAL CARE",
+          "items": [
+            {
+              "name": "DEEP CLEANSING FACIAL",
+              "description": "This deep pore cleansing treatment rids the skin of surface impurities, improves the level of hydration and restores balance.",
+              "rates": [["$ 130 usd", "50 minutes"]]
+            },
+            {
+              "name": "HYDRATING FACIAL",
+              "description": "Super hydrating, treatment designed to plump the skin’s moisture barrier. This facial is unsurpassed for its moisturizing and nourishment of dry, dehydrated, tired skin.",
+              "rates": [["$ 145 usd", "50 minutes"]]
+            },
+            {
+              "name": "VITAMIN C FACIAL",
+              "description": "This effective procedure, ideal for mature skin, tightens the skin, replenishes hydration, minimizes redness, and promotes cell renewal.",
+              "rates": [["$ 150 usd", "50 minutes"]]
+            },
+            {
+              "name": "COLLAGEN MASK",
+              "description": "Diminishes wrinkles, plumps skin, smooths texture, reduces discoloration, heals acne. Highly soluble and negatively ionized to enhance delivery into aged skin. Non-invasive face lift without the cost or risk of cosmetic surgery, injections or fillers.",
+              "rates": [["$ 170 usd", "50 minutes"]]
+            },
+            {
+              "name": "OXYGEN “JALEA REAL” FACIAL",
+              "description": "Is a treatment based on the engergy of the “Jalea Real”. It is for people who have symptoms of tired skin caused by stress, under eye bags, pale skin tone, premature wrinkles, side effects from smoking and excessive alcohol use and dry, dehidrated or pigmented skin. This treatments will eliminate the sings of fatigue, nurture, firm and oxygenize your skin leaving it radiant and fresh.",
+              "rates": [["$ 170 usd", "50 minutes"]]
+            },
+            {
+              "name": "DELUXE CACAO FACIAL",
+              "description": "Is for dry and dull skin, mistreated by the wind and sun. This chocolate facial is aimed to replenish the life back into your skin as well as tone and nurture it.",
+              "rates": [["$ 180 usd", "50 minutes"]]
+            }
+          ]
+        },
+        {
+          "id": "nail-care",
+          "title": "NAIL CARE",
+          "items": [
+            { "name": "SPA MANICURE", "rates": [["$ 60 usd"]] },
+            { "name": "SPA PEDICURE", "rates": [["$ 70 usd"]] },
+            { "name": "SPA MANICURE & PEDICURE", "rates": [["$ 110 usd"]] }
+          ]
+        },
+        {
+          "id": "reservations",
+          "title": "RESERVATIONS",
+          "notes": [
+            "Enjoy all of our fabulous services from the comfort of your villa!",
+            "For spa reservations please contact your personal concierge with at least 24 hours notice.",
+            "All prices are subjet to change without prior notice until the service is confirmed."
+          ]
+        },
+        {
+          "id": "cancelation-policy",
+          "title": "CANCELATION POLICY",
+          "notes": [
+            "Services cancelled within 48 hours of prior notice will not be charged.",
+            "Services cancelled with at least 24 hours notice will incur a charge of 50% of the total price.",
+            "Services cancelled on the same day or without notice will be charged 100% of the total price."
+          ]
+        }
+      ]
+    }
+  ]
+}

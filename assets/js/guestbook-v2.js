@@ -585,6 +585,13 @@
         wrap.append(waButton(label, message || b.general ? waHref(message || t(data.whatsappGeneral)) : waTopicHref(t(b.topic))));
         return wrap;
       }
+      case "link": {
+        const p = el("p", "g2-cta");
+        const a = el("a", "g2-btn g2-btn--ghost", t(b.label));
+        a.href = routeHash(b.section);
+        p.append(a);
+        return p;
+      }
       case "map": {
         const url = safeUrl(b.url);
         if (!url) return null;
@@ -617,6 +624,10 @@
         });
         return ul;
       }
+      case "shopping": return el("div", "g2-shopping");
+      case "spa":
+      case "food-beverage":
+      case "epic-experiences": return el("div");
       case "menu": {
         const category = el("section", "g2-menu-group");
         category.append(el("h2", "g2-menu-category", t(b.title)));
@@ -785,6 +796,283 @@
     return filter;
   }
 
+  function menuSheetActions({ id, pdfName: filename }) {
+    const actions = el("div", "g2-menu-sheet-actions");
+    const download = el("a", "g2-menu-sheet-download", lang === "es" ? "Descargar PDF" : "Download PDF");
+    download.href = location.pathname.replace(/\/+$/, "") + `/${id}.pdf`;
+    download.download = filename;
+    actions.append(download);
+
+    if (typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+      fetch(download.href, { credentials: "same-origin" })
+        .then((response) => {
+          if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) return null;
+          return response.blob();
+        })
+        .then((blob) => {
+          if (!blob || !actions.isConnected) return;
+          const files = [new File([blob], filename, { type: "application/pdf" })];
+          if (!navigator.canShare({ files })) return;
+          const share = el("button", "g2-menu-sheet-share", lang === "es" ? "Compartir PDF" : "Share PDF");
+          share.type = "button";
+          share.addEventListener("click", async () => {
+            try {
+              await navigator.share({ files });
+            } catch (error) {
+              if (error.name !== "AbortError") download.click();
+            }
+          });
+          actions.append(share);
+        })
+        .catch(() => { /* Keep the direct download available. */ });
+    }
+
+    return actions;
+  }
+
+  function menuSheetCover(title) {
+    const cover = el("header", "g2-menu-sheet-cover");
+    const brand = el("div", "g2-menu-sheet-brand");
+    const logo = el("img");
+    logo.src = "/assets/img/brand/villa-aqua-icon.png";
+    logo.alt = "";
+    logo.width = 118;
+    logo.height = 70;
+    brand.append(logo, el("span", "", "Villa Aqua"), el("small", "", "riviera maya méxico"));
+    cover.append(brand, el("h1", "g2-menu-sheet-title", title));
+    return cover;
+  }
+
+  function spaDocument(menu) {
+    const article = el("article", "g2-menu-sheet-document");
+    article.lang = "en";
+    const cover = menuSheetCover(menu.title);
+    cover.append(el("p", "g2-spa-tagline", menu.tagline));
+
+    const photo = el("img", "g2-spa-photo");
+    photo.src = "/assets/img/services/villa-aqua-spa-menu.jpg";
+    photo.width = 1800;
+    photo.height = 600;
+    photo.alt = "";
+
+    const contents = el("nav", "g2-spa-contents");
+    contents.setAttribute("aria-label", "Spa menu sections");
+    const body = el("div", "g2-menu-sheet-body");
+    for (const section of menu.sections) {
+      const chapter = el("section", "g2-spa-section");
+      const heading = el("h2", "", section.title);
+      heading.id = `spa-menu~${section.id}`;
+      chapter.setAttribute("aria-labelledby", heading.id);
+      chapter.append(heading);
+
+      const jump = el("a", "", section.title);
+      jump.href = routeHash(heading.id);
+      contents.append(jump);
+
+      if (section.items) {
+        const list = el("ul", "g2-spa-list");
+        for (const item of section.items) {
+          const row = el("li", "g2-spa-row");
+          const detail = el("div", "g2-spa-detail");
+          detail.append(el("h3", "", item.name));
+          if (item.description) detail.append(el("p", "", item.description));
+          const rates = el("ul", "g2-spa-rates");
+          for (const [price, duration] of item.rates) {
+            const rate = el("li");
+            rate.append(el("span", "g2-spa-price", price));
+            if (duration) rate.append(el("span", "g2-spa-duration", duration));
+            rates.append(rate);
+          }
+          row.append(detail, rates);
+          list.append(row);
+        }
+        chapter.append(list);
+      }
+
+      for (const note of section.notes || []) chapter.append(el("p", "g2-spa-note", note));
+      body.append(chapter);
+    }
+    article.append(cover, photo, contents, body);
+    return article;
+  }
+
+  function foodBeverageDocument(menu) {
+    const article = el("article", "g2-menu-sheet-document g2-food-beverage");
+    article.lang = "en";
+    const cover = menuSheetCover(menu.title);
+    const title = cover.querySelector("h1");
+    title.append(" ", el("span", "g2-food-season", menu.season));
+
+    const table = el("table", "g2-food-table");
+    table.setAttribute("role", "table");
+    table.setAttribute("aria-label", menu.title);
+    const header = table.createTHead();
+    header.setAttribute("role", "rowgroup");
+    const headings = header.insertRow();
+    headings.setAttribute("role", "row");
+    for (const column of menu.columns) {
+      const cell = el("th", "", column.label);
+      cell.scope = "col";
+      cell.setAttribute("role", "columnheader");
+      if (column.note) cell.append(" ", el("span", "g2-food-column-note", column.note));
+      headings.append(cell);
+    }
+    const rows = table.createTBody();
+    rows.setAttribute("role", "rowgroup");
+    for (const [service, ...values] of menu.services) {
+      const row = rows.insertRow();
+      row.setAttribute("role", "row");
+      const name = el("th", "", service);
+      name.scope = "row";
+      name.setAttribute("role", "rowheader");
+      row.append(name);
+      values.forEach((value, index) => {
+        const { label, note } = menu.columns[index + 1];
+        const cell = row.insertCell();
+        cell.setAttribute("role", "cell");
+        const mobileLabel = el("span", "g2-food-mobile-label", label);
+        mobileLabel.setAttribute("aria-hidden", "true");
+        if (note) mobileLabel.append(" ", el("span", "g2-food-column-note", note));
+        cell.append(mobileLabel, el("span", "g2-food-value", value));
+      });
+    }
+    const [groceryName, groceryFee] = menu.grocery;
+    const grocery = rows.insertRow();
+    grocery.setAttribute("role", "row");
+    const groceryHeading = el("th", "", groceryName);
+    groceryHeading.scope = "row";
+    groceryHeading.setAttribute("role", "rowheader");
+    grocery.append(groceryHeading);
+    const fee = grocery.insertCell();
+    fee.colSpan = menu.columns.length - 1;
+    fee.setAttribute("role", "cell");
+    fee.className = "g2-food-fee";
+    fee.textContent = groceryFee;
+
+    const serviceDescription = el("section", "g2-food-description g2-spa-section");
+    const heading = el("h2", "", menu.descriptionTitle);
+    serviceDescription.append(heading, el("p", "g2-spa-note", menu.introduction));
+    const prices = el("div", "g2-food-price-notes");
+    menu.priceNotes.forEach((note) => prices.append(el("p", "g2-spa-note", note)));
+    serviceDescription.append(prices);
+
+    const responsibilities = el("dl", "g2-food-roles");
+    for (const [name, ...description] of menu.descriptions) {
+      const role = el("div");
+      const details = el("dd");
+      description.forEach((line) => details.append(el("p", "g2-spa-note", line)));
+      role.append(el("dt", "", name), details);
+      responsibilities.append(role);
+    }
+    serviceDescription.append(responsibilities);
+    const schedule = el("div", "g2-food-schedule");
+    menu.scheduleNotes.forEach((note) => schedule.append(el("p", "g2-spa-note", note)));
+    serviceDescription.append(schedule);
+
+    const body = el("div", "g2-menu-sheet-body");
+    body.append(table, serviceDescription);
+    article.append(cover, body);
+    return article;
+  }
+
+  function epicPhoto(file, alt = "") {
+    const photo = el("img");
+    photo.src = `/assets/img/services/epic-experiences/${file}`;
+    photo.alt = alt;
+    return photo;
+  }
+
+  function epicIncludes(title, items) {
+    const block = el("div", "g2-epic-includes");
+    const list = el("ul");
+    items.forEach((item) => list.append(el("li", "", item)));
+    block.append(el("p", "g2-epic-label", title), list);
+    return block;
+  }
+
+  function epicPrice([title, ...details]) {
+    const block = el("div", "g2-epic-price");
+    block.append(el("p", "g2-epic-price-title", title));
+    details.forEach((detail) => block.append(el("p", "", detail)));
+    return block;
+  }
+
+  function epicTastingOptions(section) {
+    const options = el("div", "g2-epic-options");
+    const bottles = el("div", "g2-epic-bottles");
+    bottles.setAttribute("role", "img");
+    bottles.setAttribute("aria-label", "Herradura Silver, Reposado, Añejo and Selección Suprema Extra Añejo bottles");
+    section.bottles.forEach((file) => bottles.append(epicPhoto(file)));
+    const cards = el("div", "g2-epic-option-grid");
+    for (const option of section.options) {
+      const card = el("div", "g2-epic-option");
+      card.append(
+        el("h4", "", option.title),
+        el("p", "g2-epic-text", option.description),
+        epicIncludes(option.includesTitle, option.includes),
+        epicPrice(option.price),
+      );
+      cards.append(card);
+    }
+    options.append(bottles, el("h3", "", section.optionsTitle), cards);
+    return options;
+  }
+
+  function epicDocument(menu) {
+    const article = el("article", "g2-menu-sheet-document g2-epic");
+    article.lang = "en";
+    const hero = el("div", "g2-epic-hero");
+    hero.append(epicPhoto("cover.jpg", "A plated dinner with wine and tequila"));
+    const contents = el("nav", "g2-spa-contents");
+    contents.setAttribute("aria-label", menu.title);
+    const body = el("div", "g2-menu-sheet-body");
+
+    for (const section of menu.sections) {
+      const entry = el("section", "g2-epic-experience");
+      const heading = el("h2", "", section.title);
+      heading.id = `epic-experiences~${section.id}`;
+      entry.setAttribute("aria-labelledby", heading.id);
+      const jump = el("a", "", section.title);
+      jump.href = routeHash(heading.id);
+      contents.append(jump);
+
+      const photos = el("div", "g2-epic-photos");
+      section.photos.forEach(([file, alt]) => photos.append(epicPhoto(file, alt)));
+      entry.append(heading, photos);
+      if (section.subtitle) entry.append(el("h3", "", section.subtitle));
+      section.intro.forEach((line) => entry.append(el("p", "g2-epic-text", line)));
+
+      if (section.senses) {
+        const senses = el("dl", "g2-epic-senses");
+        for (const [sense, description] of section.senses) {
+          const pair = el("div");
+          pair.append(el("dt", "", sense), el("dd", "", description));
+          senses.append(pair);
+        }
+        entry.append(senses);
+        section.afterSenses.forEach((line) => entry.append(el("p", "g2-epic-text", line)));
+        entry.append(epicTastingOptions(section));
+      } else {
+        const terms = el("div", "g2-epic-terms");
+        const prices = el("div", "g2-epic-price-grid");
+        section.prices.forEach((price) => prices.append(epicPrice(price)));
+        terms.append(epicIncludes(section.includesTitle, section.includes), prices);
+        entry.append(terms);
+      }
+      if (section.note) entry.append(el("p", "g2-epic-note", section.note));
+      body.append(entry);
+    }
+
+    article.append(menuSheetCover(menu.title), hero, contents, body);
+    return article;
+  }
+
+  const menuSheetRenderers = {
+    spa: spaDocument,
+    "food-beverage": foodBeverageDocument,
+    "epic-experiences": epicDocument,
+  };
+
   function sectionView(entry) {
     const { s, title, body } = entry;
     const frag = document.createDocumentFragment();
@@ -793,6 +1081,14 @@
     const back = el("a", "g2-back");
     back.href = routeHash(s.parent || "");
     back.append(icon("back", "g2-back-icon"), el("span", "", t(s.parent === "menus" ? UI.backToMenus : UI.back)));
+    if (s.pdfName) {
+      wrap.classList.add("g2-menu-sheet-page");
+      const toolbar = el("div", "g2-menu-sheet-toolbar");
+      toolbar.append(back, menuSheetActions(s));
+      const [menu] = s.blocks;
+      wrap.append(toolbar, menuSheetRenderers[menu.type](menu));
+      return wrap;
+    }
     wrap.append(back);
 
     const head = el("header", "g2-page-head");
@@ -820,6 +1116,8 @@
       content.append(menuFilters(categories));
     }
     content.append(...body);
+    const shopping = content.querySelector(".g2-shopping");
+    if (shopping) window.guestbookShopping.mount(shopping, lang, data.shopping, sendRequest);
     wrap.append(content);
 
     const back2 = back.cloneNode(true);
@@ -858,6 +1156,8 @@
     main.textContent = "";
     main.append(entry ? sectionView(entry) : homeView());
     document.body.classList.toggle("is-page", !!entry);
+    document.body.classList.toggle("is-menu-sheet", Boolean(entry?.s?.pdfName));
+    if (entry?.s?.pdfName) document.title = `${entry.title} · ${data.villa}`;
     if (id === "essentials") return document.getElementById("essentials");
     return entry && sub != null ? document.getElementById(`${id}~${sub}`) : null;
   }
@@ -886,6 +1186,26 @@
     ]),
   ].filter(Boolean).join(" · ");
 
+  const spaText = (b) => b.sections.flatMap((section) => [
+    section.title,
+    ...(section.items || []).flatMap((item) => [item.name, item.description]),
+    ...(section.notes || []),
+  ]).filter(Boolean).join(" · ");
+
+  const foodBeverageText = (b) => [
+    b.title, b.season, ...b.services.flat(), ...b.grocery, b.introduction,
+    ...b.priceNotes, ...b.descriptions.flat(), ...b.scheduleNotes,
+  ].join(" · ");
+
+  const epicText = (b) => b.sections.flatMap((section) => [
+    section.title, section.subtitle, ...section.intro, ...(section.senses || []).flat(),
+    ...(section.afterSenses || []), section.optionsTitle,
+    ...(section.options || []).flatMap((option) => [
+      option.title, option.description, option.includesTitle, ...option.includes, ...option.price,
+    ]),
+    section.includesTitle, ...(section.includes || []), ...(section.prices || []).flat(), section.note,
+  ]).filter(Boolean).join(" · ");
+
   function blockText(b) {
     switch (b.type) {
       case "note":
@@ -896,6 +1216,9 @@
       case "services": return (b.items || []).map((x) => `${both(x.title)} ${both(x.text)}`).join(" ");
       case "menus": return (data.menus || []).map((m) => both(m.title)).join(" ");
       case "menu": return menuText(b, both);
+      case "spa": return spaText(b);
+      case "food-beverage": return foodBeverageText(b);
+      case "epic-experiences": return epicText(b);
       default: return "";
     }
   }
@@ -909,6 +1232,9 @@
       case "services": return (b.items || []).map((x) => `${t(x.title)}: ${t(x.text)}`).join(" · ");
       case "menus": return (data.menus || []).map((m) => t(m.title)).filter(Boolean).join(" · ");
       case "menu": return menuText(b, t);
+      case "spa": return spaText(b);
+      case "food-beverage": return foodBeverageText(b);
+      case "epic-experiences": return epicText(b);
       default: return "";
     }
   }
@@ -1199,6 +1525,10 @@
     const target = render();
     // "instant": styles.css sets smooth scrolling site-wide.
     if (target) {
+      if (document.body.classList.contains("is-menu-sheet")) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
       const y = target.getBoundingClientRect().top + window.scrollY - document.querySelector(".g2-bar").offsetHeight - 16;
       window.scrollTo({ top: y, behavior: "instant" });
       target.classList.add("is-target");

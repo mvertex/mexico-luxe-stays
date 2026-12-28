@@ -1,0 +1,45 @@
+{
+  "id": "food-beverage",
+  "parent": "menus",
+  "title": { "es": "Comida y bebida", "en": "Food & beverage services" },
+  "pdfName": "Villa-Aqua-Food-and-Beverage.pdf",
+  "blocks": [
+    {
+      "type": "food-beverage",
+      "title": "FOOD & BEVERAGE SERVICES",
+      "season": "- REGULAR SEASON",
+      "columns": [
+        { "label": "SERVICE" },
+        { "label": "SCHEDULE" },
+        { "label": "COST" },
+        { "label": "DINNER SERVICE BETWEEN 6PM - 9PM", "note": "UP TO 10 PAX" },
+        { "label": "EXTRA PERSON" },
+        { "label": "EXTRA HOUR" },
+        { "label": "SUGGESTED GRATUITY" }
+      ],
+      "services": [
+        ["CHEF & KITCHEN ASSISTANT", "8 am to 4 pm", "Included", "$250", "$20", "$50", "15-18%"],
+        ["BUTLER / BARTENDER", "9 am to 4 pm", "Included", "$80", "N/A", "$25", "15%"],
+        ["WAITER", "8 HR SHIFT", "$110", "$80", "N/A", "$25", "15%"]
+      ],
+      "grocery": ["GROCERY SHOPPING", "20% Delivery Fee*"],
+      "descriptionTitle": "SERVICE DESCRIPTION",
+      "introduction": "Our professional Chef can prepare a wide variety of meals and can accommodate special requests with prior notice. Meals are prepared family-buffet style where everyone eats from the same menu (special adjustments can be done for kids, people with allergies or dietary restrictions). Villa Aqua offers a Menu to give some ideas but you can ask for any special dish and your Villa Host can confirm with the chef in advance.",
+      "priceNotes": [
+        "Please take in mind that prices above do not include food, beverage, delivery fees or tipping.",
+        "All prices are subjet to change without prior notice until the service is confirmed. All prices are subjet to 16% VAT Tax."
+      ],
+      "descriptions": [
+        ["CHEF:", "The chef is in charge of grocery shopping (if required), planning menus and the preparation of meals."],
+        ["KITCHEN ASSISTANT:", "Helps chef in preparation of meals, serving and clean up. (considered informal service)"],
+        ["WAITER:", "Assists in cooking, serving, and clean-up. Considered Formal service.", "Recommended 1 server for a maximum of 10 guests."],
+        ["BUTLER / BARTENDER", "Prepares beverages, cocktails and assists in serving. Recommended 1 server for a maximum of 10 guests."],
+        ["GROCERY SHOPPING:", "Full service - grocery purchase, delivery and stocking. A Valued Time Saver!"]
+      ],
+      "scheduleNotes": [
+        "Please take in mind that service shifts include time for shopping, food preparation, serving and clean up. In case that guest do not show up at the scheduled time for a meal, the chef will wait 45 minutes to serve but after that window of tolerance, we will proceed with clean up and store the food prepared in order to start preparing the next requested menu or leave. If you require breakfast to be served earlier than 8am, please take in mind that the schedule will be adjusted depending on serving time.",
+        "Dinners served later than 9pm will be charged 30% extra. No dinner is served after 10:30pm. Thanks for your understanding!"
+      ]
+    }
+  ]
+}

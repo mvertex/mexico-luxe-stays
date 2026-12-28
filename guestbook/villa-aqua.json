@@ -6,7 +6,7 @@
   "reservation": {},
   "extras": { "vatRate": 0.16 },
   "contacts": { "emergency": "911" },
-  "rulesVersion": 1,
+  "rulesVersion": 2,
   "villa": "Villa Aqua",
   "whatsapp": "529848079475",
   "whatsappLabel": "+52 984 807 9475",
@@ -47,11 +47,11 @@
   },
 
   "menus": [
-    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "url": "" },
+    { "id": "shopping-list", "title": { "es": "Lista de compras (pre-stock)", "en": "Grocery pre-stocking list" }, "section": "shopping-list" },
     { "id": "sample-menu", "title": { "es": "Menú de muestra", "en": "Sample menu" }, "section": "sample-menu" },
-    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "url": "" },
-    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "url": "" },
-    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "url": "" }
+    { "id": "spa-menu", "title": { "es": "Menú de SPA", "en": "Spa menu" }, "section": "spa-menu" },
+    { "id": "food-beverage", "title": { "es": "Comida y bebida", "en": "Food & beverage services" }, "section": "food-beverage" },
+    { "id": "epic-experiences", "title": { "es": "Epic Experiences", "en": "Epic Experiences" }, "section": "epic-experiences" }
   ],
   "_menus_help": "Set GUESTBOOK_AQUA_PDF_URLS to a JSON object keyed by menu ID, with external HTTPS URLs. Use an object with es and/or en for language-specific URLs. Empty links are hidden.",
 
@@ -175,10 +175,20 @@
           { "es": "Depósito de garantía reembolsable (retención en tarjeta; si no hay daños se libera en unos 15 días, según el banco puede tardar un poco más).", "en": "Refundable security deposit (a hold on your card; if there are no damages it is released in about 15 days, and depending on your bank it may take a little longer)." }
         ] },
         { "type": "h", "text": { "es": "Mascotas", "en": "Pets" } },
-        { "type": "p",
-          "text": { "es": "Solo con aprobación previa. 1 a 2 perros según el tamaño, mínimo 1 año, máximo 15 kg (33 lb) cada uno. Aplica un cargo por mascota: te lo confirmamos por WhatsApp.",
-                    "en": "Only with prior approval. 1 to 2 dogs depending on size, at least 1 year old, maximum 15 kg (33 lb) each. A pet fee applies: we'll confirm it on WhatsApp." } },
-        { "type": "list", "items": [], "_missing": "Full Villa Aqua house rules and full pet rules (PET_RULES, 19 Nov)" },
+        { "type": "note", "text": { "es": "Cargo por mascota: <b>50 USD por noche, por cada una</b>.", "en": "Pet fee: <b>USD 50 per night, per pet</b>." }, "_source": "Villa Aqua Dog-Friendly Rules, Dec 2026" },
+        { "type": "list", "items": [
+          { "es": "Solo se admiten perros aprobados previamente: uno o dos según el tamaño, de hasta 15 kg (33 lb) cada uno y de al menos 1 año.", "en": "Only approved dogs are allowed, with prior approval: one or two depending on size, up to 15 kg (33 lb) each and at least 1 year old." },
+          { "es": "Debes presentar el comprobante de vacunación contra la rabia si te lo pedimos.", "en": "A rabies vaccination record must be provided on request." },
+          { "es": "No pueden entrar a la alberca, el jacuzzi ni otras zonas de agua, ni a las áreas comunes de Playacar donde no se permiten mascotas.", "en": "Dogs are not allowed in the pool, jacuzzi or other water areas, or in Playacar common areas where pets are not permitted." },
+          { "es": "Dentro de Playacar deben ir con correa.", "en": "Dogs must be leashed within Playacar." },
+          { "es": "No pueden quedarse solos en la villa, salvo dentro de una jaula transportadora que debe traer el huésped.", "en": "Dogs may not be left alone in the villa unless they are in a crate, which the guest must bring." },
+          { "es": "Si ladran de forma persistente, es posible que deban alojarse fuera de la propiedad, con cargo al huésped.", "en": "Persistent barking may require the dog to be boarded off-property at the guest's expense." },
+          { "es": "Deben estar entrenados para hacer sus necesidades afuera. El huésped debe recoger todos los desechos; de lo contrario, perderá la parte reembolsable del depósito de garantía.", "en": "Dogs must be house-trained. Guests must pick up all waste; otherwise the refundable portion of the security deposit will be forfeited." },
+          { "es": "Los daños y la limpieza adicional que cause el perro se descuentan del depósito de garantía, y cualquier excedente se cobra a tu tarjeta. La protección contra daños no cubre los causados por mascotas.", "en": "Damage and extra cleaning caused by the dog will be deducted from the security deposit, and any excess charged to your card. Damage protection does not cover pet-related damage." },
+          { "es": "Mexico Luxe Stays puede hacerte preguntas sobre tu perro e inspeccionar la villa durante la estancia.", "en": "Mexico Luxe Stays may ask questions about your dog and inspect the villa mid-stay." },
+          { "es": "Incumplir estas reglas puede causar el desalojo sin reembolso.", "en": "Breaking these rules may result in eviction without a refund." },
+          { "es": "<b>Una mascota no autorizada implica una multa de 1,000 USD y el desalojo.</b>", "en": "<b>An unauthorized pet will result in a USD 1,000 fine and eviction.</b>" }
+        ] },
         { "type": "rules-acceptance" }
       ]
     },
@@ -190,7 +200,7 @@
       "blocks": [
         { "type": "list", "items": [
           { "es": "Villa Host dedicado: visitas diarias y atención por teléfono y WhatsApp 24/7.", "en": "A dedicated Villa Host: daily visits and assistance by phone and WhatsApp 24/7." },
-          { "es": "Housekeeping diario, de 9:00 AM a 4:00 PM.", "en": "Daily housekeeping, 9:00 AM to 4:00 PM." },
+          { "es": "Housekeeping diario, de 9:00 AM a 3:00 PM.", "en": "Daily housekeeping, 9:00 AM to 3:00 PM." },
           {"es": "Chef privado de 8:00 AM a 4:00 PM (desayuno y comida). El servicio de cena tiene costo extra.", "en": "Private chef from 8:00 AM to 4:00 PM (breakfast and lunch). Dinner service is at an extra cost.", "_source": "Barbara, Dec 2026"},
           {"es": "Mayordomo de 9:00 AM a 4:00 PM.", "en": "Butler from 9:00 AM to 4:00 PM.", "_source": "Barbara, Dec 2026"},
           { "es": "Mantenimiento de lunes a sábado, de 9:00 AM a 3:00 PM.", "en": "Maintenance Monday to Saturday, 9:00 AM to 3:00 PM." },
@@ -250,7 +260,7 @@
             "topic": { "es": "dietas especiales", "en": "special diets" } }
         ] },
         { "type": "h", "label": "preStock" },
-        { "type": "guest-form", "form": "preStock" },
+        { "type": "link", "section": "shopping-list", "label": { "es": "Abrir lista de compras", "en": "Open the grocery list" } },
         { "type": "h", "label": "guestAllergies" },
         { "type": "guest-form", "form": "guestAllergies" }
       ]
@@ -273,6 +283,14 @@
         { "type": "p",
           "text": { "es": "En la zona puedes disfrutar de la playa, visitar sitios arqueológicos y cenotes, recorrer parques o hacer actividades en el mar. Pide recomendaciones y detalles por WhatsApp.",
                     "en": "In the area you can enjoy the beach, visit archaeological sites and cenotes, explore parks or try activities on the water. Ask for recommendations and details on WhatsApp." } },
+        { "type": "list", "items": [
+          { "es": "<b>Beach club:</b> The Reef Beach Club, dentro de Playacar Fase II, ofrece pases de día. Tu concierge también puede coordinar visitas a otros.", "en": "<b>Beach club:</b> The Reef Beach Club, within Playacar Phase II, offers day passes. Your concierge can also arrange visits to others." },
+          { "es": "<b>Sitios arqueológicos:</b> Tulum, Cobá y Chichén Itzá.", "en": "<b>Archaeological sites:</b> Tulum, Cobá and Chichén Itzá." },
+          { "es": "<b>Parques:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há y Xoximilco, entre otros.", "en": "<b>Parks:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há and Xoximilco, among others." },
+          { "es": "<b>Agua:</b> cenotes, ríos subterráneos, snorkel, buceo, paseos en yate y pesca.", "en": "<b>On the water:</b> cenotes, underground rivers, snorkeling, diving, yacht excursions and fishing." },
+          { "es": "<b>Golf:</b> la villa tiene vista a un green del campo Hard Rock Playacar, y hay más campos cerca.", "en": "<b>Golf:</b> the villa overlooks a green of the Hard Rock Playacar course, with more courses nearby." },
+          { "es": "<b>Compras y restaurantes:</b> Quinta Avenida, Paseo del Carmen y Quinta Alegría en Playa del Carmen; Premium Outlets y Luxury Avenue en Cancún.", "en": "<b>Shopping and dining:</b> Quinta Avenida, Paseo del Carmen and Quinta Alegría in Playa del Carmen; Premium Outlets and Luxury Avenue in Cancun." }
+        ], "_source": "villaaqua.com FAQ" },
         { "type": "wa", "label": { "es": "Quiero más información…", "en": "I’d like more information…" },
           "message": { "es": "Hola, quisiera más información sobre…", "en": "Hi, I’d like more information about…" } }
       ]
@@ -308,7 +326,7 @@
         {"type": "h", "text": {"es": "Un día antes de tu salida", "en": "The day before you leave"}},
         {"type": "list", "items": [{"es": "Salda cualquier cuenta pendiente.", "en": "Settle any outstanding charges."}, {"es": "Repórtanos cualquier daño, si lo hubiera, para poder revisar tu depósito de garantía.", "en": "Report any damage, if there is any, so we can review your security deposit."}], "_source": "Barbara, Dec 2026"},
         {"type": "h", "text": {"es": "Late check-out", "en": "Late check-out"}},
-        {"type": "list", "items": [{"es": "<b>Hasta la 1:00 PM:</b> sin costo. Las habitaciones se desocupan a las 12:00 PM y las áreas comunes se pueden usar hasta la 1:00 PM.", "en": "<b>Until 1:00 PM:</b> complimentary. Bedrooms must be vacated by 12:00 PM and common areas may be used until 1:00 PM."}, {"es": "<b>Hasta las 5:00 PM:</b> con costo extra. Te confirmamos el precio por WhatsApp.", "en": "<b>Until 5:00 PM:</b> at an extra cost. We'll confirm the price on WhatsApp."}, {"es": "<b>Después de las 5:00 PM:</b> se cobra una noche adicional.", "en": "<b>After 5:00 PM:</b> an additional night is charged."}], "_source": "Travefy Villa Aqua 2026; 5 PM fee differs between itineraries (500/600 USD), to confirm"},
+        {"type": "list", "items": [{"es": "<b>Hasta la 1:00 PM:</b> sin costo. Las habitaciones se desocupan a las 12:00 PM y las áreas comunes se pueden usar hasta la 1:00 PM.", "en": "<b>Until 1:00 PM:</b> complimentary. Bedrooms must be vacated by 12:00 PM and common areas may be used until 1:00 PM."}, {"es": "<b>Hasta las 5:00 PM:</b> 500 USD.", "en": "<b>Until 5:00 PM:</b> USD 500."}, {"es": "<b>Después de las 5:00 PM:</b> se cobra una noche adicional.", "en": "<b>After 5:00 PM:</b> an additional night is charged."}], "_source": "Travefy Villa Aqua 2026; 5 PM fee differs between itineraries (500/600 USD), to confirm"},
         {"type": "p", "text": {"es": "Todas las opciones están sujetas a disponibilidad y deben pedirse y confirmarse con anticipación.", "en": "All options are subject to availability and must be requested and confirmed in advance."}},
         {"type": "h", "text": {"es": "Depósito de garantía", "en": "Security deposit"}},
         { "type": "p",

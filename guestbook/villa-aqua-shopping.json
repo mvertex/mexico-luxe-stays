@@ -1,0 +1,205 @@
+[
+  {
+    "id": "produce",
+    "title": {"es": "Frutas y verduras", "en": "Fruits & vegetables"},
+    "items": [
+      {"es": "Manzanas", "en": "Apples"},
+      {"es": "Naranjas", "en": "Oranges"},
+      {"es": "Plátanos", "en": "Bananas"},
+      {"es": "Mangos (de temporada)", "en": "Mangoes (seasonal)"},
+      {"es": "Papaya", "en": "Papaya"},
+      {"es": "Peras (de temporada)", "en": "Pears (seasonal)"},
+      {"es": "Duraznos (de temporada)", "en": "Peaches (seasonal)"},
+      {"es": "Kiwi (de temporada)", "en": "Kiwi (seasonal)"},
+      {"es": "Toronja", "en": "Grapefruit"},
+      {"es": "Limones", "en": "Limes"},
+      {"es": "Piña", "en": "Pineapple"},
+      {"es": "Sandía", "en": "Watermelon"},
+      {"es": "Lechuga", "en": "Lettuce"},
+      {"es": "Espinaca", "en": "Spinach"},
+      {"es": "Cebollas", "en": "Onions"},
+      {"es": "Champiñones", "en": "Mushrooms"},
+      {"es": "Papas", "en": "Potatoes"},
+      {"es": "Apio", "en": "Celery"},
+      {"es": "Pepino", "en": "Cucumber"},
+      {"es": "Chile jalapeño", "en": "Jalapeño"},
+      {"es": "Chile habanero", "en": "Habanero pepper"},
+      {"es": "Hierbas frescas (albahaca, cilantro, perejil…)", "en": "Fresh herbs (basil, cilantro, parsley…)"}
+    ]
+  },
+  {
+    "id": "dairy",
+    "title": {"es": "Lácteos", "en": "Dairy products"},
+    "items": [
+      {"es": "Leche", "en": "Milk"},
+      {"es": "Leche orgánica", "en": "Organic milk"},
+      {"es": "Leche de soya o almendra", "en": "Soy or almond milk"},
+      {"es": "Queso en rebanadas", "en": "Sliced cheese"},
+      {"es": "Queso a granel", "en": "Bulk cheese"},
+      {"es": "Queso especial", "en": "Specialty cheese"},
+      {"es": "Queso cottage", "en": "Cottage cheese"},
+      {"es": "Crema agria", "en": "Sour cream"},
+      {"es": "Mantequilla", "en": "Butter"},
+      {"es": "Margarina", "en": "Margarine"},
+      {"es": "Yogur bajo en grasa", "en": "Low-fat yogurt"},
+      {"es": "Yogur natural sin azúcar", "en": "Plain sugar-free yogurt"},
+      {"es": "Otro lácteo", "en": "Other dairy"},
+      {"es": "Helado", "en": "Ice cream"},
+      {"es": "Paletas de fruta", "en": "Fruit popsicles"},
+      {"es": "Barras de helado", "en": "Ice cream bars"},
+      {"es": "Sorbete", "en": "Sherbet"}
+    ]
+  },
+  {
+    "id": "meat-seafood",
+    "title": {"es": "Carnes y mariscos", "en": "Meat & seafood"},
+    "items": [
+      {"es": "Tocino", "en": "Bacon"},
+      {"es": "Carne molida de res", "en": "Ground beef"},
+      {"es": "Cortes de carne", "en": "Meat cuts"},
+      {"es": "Arrachera", "en": "Arrachera"},
+      {"es": "Hamburguesas", "en": "Hamburgers"},
+      {"es": "Salchichas para hot dogs", "en": "Hot dog sausages"},
+      {"es": "Pollo rostizado", "en": "Rotisserie chicken"},
+      {"es": "Pollo", "en": "Chicken"},
+      {"es": "Cerdo", "en": "Pork"},
+      {"es": "Pavo (entero, piernas, pechuga…)", "en": "Turkey (whole, legs, breast…)"},
+      {"es": "Jamón (embutido)", "en": "Deli ham"},
+      {"es": "Pavo (embutido)", "en": "Deli turkey"},
+      {"es": "Mortadela", "en": "Mortadella"},
+      {"es": "Embutido tipo bologna", "en": "Bologna"},
+      {"es": "Pepperoni", "en": "Pepperoni"},
+      {"es": "Roast beef", "en": "Roast beef"},
+      {"es": "Chorizo mexicano", "en": "Mexican chorizo"},
+      {"es": "Salami", "en": "Salami"},
+      {"es": "Mariscos", "en": "Seafood"},
+      {"es": "Mero", "en": "Grouper"},
+      {"es": "Huachinango", "en": "Snapper"},
+      {"es": "Tilapia", "en": "Tilapia"},
+      {"es": "Atún", "en": "Tuna"},
+      {"es": "Salmón", "en": "Salmon"},
+      {"es": "Camarones", "en": "Shrimp"},
+      {"es": "Calamar", "en": "Squid"},
+      {"es": "Langosta", "en": "Lobster"},
+      {"es": "Pulpo", "en": "Octopus"}
+    ]
+  },
+  {
+    "id": "beverages",
+    "title": {"es": "Bebidas, mezcladores, café y té", "en": "Beverages, mixers, coffee & tea"},
+    "items": [
+      {"es": "Jugo de naranja", "en": "Orange juice"},
+      {"es": "Jugo de arándano", "en": "Cranberry juice"},
+      {"es": "Jugo de manzana", "en": "Apple juice"},
+      {"es": "Jugo de uva", "en": "Grape juice"},
+      {"es": "Jugo de tomate", "en": "Tomato juice"},
+      {"es": "Jugos surtidos en cajita", "en": "Assorted juice boxes"},
+      {"es": "Agua embotellada", "en": "Bottled water"},
+      {"es": "Agua mineral", "en": "Mineral water"},
+      {"es": "Coca-Cola Light", "en": "Diet Coke"},
+      {"es": "Coca-Cola", "en": "Coke"},
+      {"es": "Pepsi", "en": "Pepsi"},
+      {"es": "Refrescos de sabores", "en": "Flavored sodas"},
+      {"es": "Granadina", "en": "Grenadine"},
+      {"es": "Jarabe simple", "en": "Simple syrup"},
+      {"es": "Mezcla para margarita", "en": "Margarita mix"},
+      {"es": "Café", "en": "Coffee"},
+      {"es": "Café descafeinado", "en": "Decaf coffee"},
+      {"es": "Té", "en": "Tea"},
+      {"es": "Cápsulas Nespresso", "en": "Nespresso capsules"},
+      {"es": "Cacao", "en": "Cocoa"},
+      {"es": "Azúcar", "en": "Sugar"},
+      {"es": "Splenda o estevia", "en": "Splenda or stevia"}
+    ]
+  },
+  {
+    "id": "alcohol",
+    "title": {"es": "Bebidas alcohólicas", "en": "Alcoholic beverages"},
+    "items": [
+      {"es": "Cerveza mexicana (XX, XX Ámbar, Corona, Sol, Bohemia, Tecate, Modelo, Modelo Light, Negra Modelo, Indio, Montejo, Pacífico…)", "en": "Mexican beer (XX, XX Ambar, Corona, Sol, Bohemia, Tecate, Modelo, Modelo Light, Negra Modelo, Indio, Montejo, Pacifico…)"},
+      {"es": "Cerveza (Heineken, Budweiser, Bud Light, Miller…)", "en": "Beer (Heineken, Budweiser, Bud Light, Miller…)"},
+      {"es": "Vino tinto", "en": "Red wine"},
+      {"es": "Vino rosado", "en": "Rosé wine"},
+      {"es": "Vino blanco", "en": "White wine"},
+      {"es": "Vodka", "en": "Vodka"},
+      {"es": "Ginebra", "en": "Gin"},
+      {"es": "Whisky escocés", "en": "Scotch"},
+      {"es": "Ron", "en": "Rum"},
+      {"es": "Whisky", "en": "Whiskey"},
+      {"es": "Licores", "en": "Liquors"},
+      {"es": "Tequila (blanco, reposado, añejo)", "en": "Tequila (blanco, reposado, añejo)"}
+    ]
+  },
+  {
+    "id": "bread-cereal",
+    "title": {"es": "Panes y cereales", "en": "Breads & cereals"},
+    "items": [
+      {"es": "Pan blanco", "en": "White bread"},
+      {"es": "Pan multigrano", "en": "Multigrain bread"},
+      {"es": "Pan de trigo", "en": "Wheat bread"},
+      {"es": "Bagels", "en": "Bagels"},
+      {"es": "Pan rústico", "en": "Rustic loaf"},
+      {"es": "Baguette", "en": "Baguette"},
+      {"es": "Pan dulce surtido", "en": "Assorted sweet breads"},
+      {"es": "Muffins", "en": "Muffins"},
+      {"es": "Panecillos", "en": "Rolls"},
+      {"es": "Cheerios", "en": "Cheerios"},
+      {"es": "Corn Flakes", "en": "Corn Flakes"},
+      {"es": "Special K", "en": "Special K"},
+      {"es": "Otro pan o cereal", "en": "Other bread or cereal"},
+      {"es": "Cereales infantiles en cajas surtidas", "en": "Assorted kids’ cereal boxes"}
+    ]
+  },
+  {
+    "id": "pasta-legumes",
+    "title": {"es": "Pastas y legumbres", "en": "Pasta & legumes"},
+    "items": [
+      {"es": "Espagueti, penne o linguini", "en": "Spaghetti, penne or linguine"},
+      {"es": "Arroz blanco, salvaje o integral", "en": "White, wild or brown rice"},
+      {"es": "Frijoles negros, pintos o blancos", "en": "Black, pinto or white beans"},
+      {"es": "Fideos", "en": "Noodles"},
+      {"es": "Sopas", "en": "Soups"},
+      {"es": "Enlatados", "en": "Canned"},
+      {"es": "Mezcla seca", "en": "Dry mix"}
+    ]
+  },
+  {
+    "id": "condiments",
+    "title": {"es": "Condimentos, salsas y mermeladas", "en": "Condiments, salsa, jams & jellies"},
+    "items": [
+      {"es": "Catsup", "en": "Ketchup"},
+      {"es": "Mostaza", "en": "Mustard"},
+      {"es": "Mostaza picante", "en": "Spicy mustard"},
+      {"es": "Mayonesa", "en": "Mayonnaise"},
+      {"es": "Mayonesa ligera", "en": "Light mayonnaise"},
+      {"es": "Salsa de chipotle", "en": "Chipotle salsa"},
+      {"es": "Salsa de habanero", "en": "Habanero salsa"},
+      {"es": "Salsa verde", "en": "Salsa verde"},
+      {"es": "Mermelada o jalea (uva, fresa, durazno…)", "en": "Jam or jelly (grape, strawberry, peach…)"},
+      {"es": "Nutella, crema de cacahuate…", "en": "Nutella, peanut butter…"},
+      {"es": "Miel", "en": "Honey"},
+      {"es": "Jarabe de maple", "en": "Maple syrup"}
+    ]
+  },
+  {
+    "id": "snacks",
+    "title": {"es": "Botanas", "en": "Snacks"},
+    "items": [
+      {"es": "Papas fritas de bolsa", "en": "Potato chips"},
+      {"es": "Pringles", "en": "Pringles"},
+      {"es": "Pretzels", "en": "Pretzels"},
+      {"es": "Doritos o Fritos", "en": "Doritos or Fritos"},
+      {"es": "Frutos secos", "en": "Nuts"},
+      {"es": "Palomitas de microondas (naturales, mantequilla o caramelo)", "en": "Microwave popcorn (plain, butter or caramel)"},
+      {"es": "Totopos", "en": "Tortilla chips"},
+      {"es": "Chicle", "en": "Gum"},
+      {"es": "Dulces", "en": "Candy"},
+      {"es": "Galletas", "en": "Cookies"}
+    ]
+  },
+  {
+    "id": "paper-cleaning",
+    "title": {"es": "Artículos de papel y limpieza", "en": "Paper goods & cleaning agents"},
+    "items": []
+  }
+]

@@ -1,4 +1,8 @@
 import aquaSampleMenu from "./guestbook/villa-aqua-sample-menu.json" with { type: "json" };
+import aquaShopping from "./guestbook/villa-aqua-shopping.json" with { type: "json" };
+import aquaSpaMenu from "./guestbook/villa-aqua-spa-menu.json" with { type: "json" };
+import aquaFoodBeverage from "./guestbook/villa-aqua-food-beverage.json" with { type: "json" };
+import aquaEpicExperiences from "./guestbook/villa-aqua-epic-experiences.json" with { type: "json" };
 import aquaGuestbook from "./guestbook/villa-aqua.json" with { type: "json" };
 import kefiGuestbook from "./guestbook/kasa-kefi.json" with { type: "json" };
 
@@ -40,6 +44,7 @@ export const config = { matcher: ["/((?!api/|assets/|es/assets/).*)"] };
    always gives 404 when asked for directly:
      /<slug>            → the matching villa Guest Book
      /<slug>/data.json  → bilingual content with optional Vercel configuration
+     /<slug>/<menu>.pdf → guestbook/<file>-<menu>.pdf, a copy of a menu page
      /<slug>/pdf/<name>.pdf → guestbook/<file>-pdf/<name>.pdf
    Keep it unlinked and out of robots.txt and sitemap.xml. */
 const GUESTBOOK_DIR = /^\/guestbook(\/|$)/i;
@@ -51,15 +56,20 @@ const GUESTBOOK_HEADERS = {
   "Cache-Control": "private, no-store",
 };
 
+/* Menus rebuilt as pages, each with a PDF copy to download or share. */
+const AQUA_DOCUMENTS = [aquaSpaMenu, aquaFoodBeverage, aquaEpicExperiences];
+
 function guestbookRoute(path) {
   const guestbooks = [
-    { slug: process.env.GUESTBOOK_AQUA_SLUG, file: "villa-aqua", loadData: aquaGuestbookData },
+    { slug: process.env.GUESTBOOK_AQUA_SLUG, file: "villa-aqua", loadData: aquaGuestbookData, documents: AQUA_DOCUMENTS },
     { slug: process.env.GUESTBOOK_KEFI_SLUG, file: "kasa-kefi", loadData: kefiGuestbookData },
   ];
   for (const book of guestbooks) {
     if (!SLUG_FORMAT.test(book.slug || "")) continue;
     if (path === `/${book.slug}` || path === `/${book.slug}/`) return { book, kind: "page" };
     if (path === `/${book.slug}/data.json`) return { book, kind: "data" };
+    const document = book.documents?.find(({ id }) => path === `/${book.slug}/${id}.pdf`);
+    if (document) return { book, kind: "document", document };
     const pdf = path.startsWith(`/${book.slug}/pdf/`) && path.slice(`/${book.slug}/pdf/`.length);
     if (pdf && LOCAL_PDF.test(pdf)) return { book, kind: "pdf", name: pdf };
   }
@@ -143,7 +153,11 @@ function aquaGuestbookData() {
   const contacts = /^\d{7,15}$/.test(conciergeDigits)
     ? { ...aquaGuestbook.contacts, concierge: `+${conciergeDigits}` } : aquaGuestbook.contacts;
 
-  return { ...aquaGuestbook, wifi: guestbookWifi(process.env.GUESTBOOK_AQUA_WIFI), contacts, menus, sections: [...sections, aquaSampleMenu] };
+  const { section: id, title } = menus.find((menu) => menu.id === "shopping-list");
+  const shoppingSection = { id, title, parent: "menus", blocks: [{ type: "shopping" }] };
+
+  return { ...aquaGuestbook, wifi: guestbookWifi(process.env.GUESTBOOK_AQUA_WIFI), contacts, menus,
+    shopping: aquaShopping, sections: [...sections, aquaSampleMenu, shoppingSection, ...AQUA_DOCUMENTS] };
 }
 
 /* No such page: a path with no file behind it, so the site's own 404 page
@@ -173,6 +187,11 @@ export default function middleware(request) {
     }
     if (gb.kind === "data") {
       return Response.json(gb.book.loadData(), { headers: GUESTBOOK_HEADERS });
+    }
+    if (gb.kind === "document") {
+      url.pathname = `/guestbook/${gb.book.file}-${gb.document.id}.pdf`;
+      return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS,
+        "Content-Disposition": `attachment; filename="${gb.document.pdfName}"` } });
     }
     url.pathname = gb.kind === "pdf" ? `/guestbook/${gb.book.file}-pdf/${gb.name}` : "/guestbook/guide-v2.html";
     return new Response(null, { headers: { "x-middleware-rewrite": url.toString(), ...GUESTBOOK_HEADERS } });

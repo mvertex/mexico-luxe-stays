@@ -69,7 +69,3 @@ Referencias de Hostaway para los [avisos de reserva](https://api.hostaway.com/do
 ## Pendiente de confirmar · Villa Aqua
 
 - Tarifas de horas extra de chef y mayordomo.
-- Precio del late check-out hasta las 5:00 PM: Travefy indica 500 USD en unos itinerarios y 600 USD en otro.
-- Horario de housekeeping: la guía dice de 9:00 AM a 4:00 PM y Travefy, de 9:00 AM a 3:00 PM.
-- Inicio del horario de silencio: la guía y el machote en español dicen 11:00 PM; el machote en inglés, 10:00 PM.
-- Planos de la villa para la asignación de habitaciones.
