@@ -283,14 +283,6 @@
         { "type": "p",
           "text": { "es": "En la zona puedes disfrutar de la playa, visitar sitios arqueológicos y cenotes, recorrer parques o hacer actividades en el mar. Pide recomendaciones y detalles por WhatsApp.",
                     "en": "In the area you can enjoy the beach, visit archaeological sites and cenotes, explore parks or try activities on the water. Ask for recommendations and details on WhatsApp." } },
-        { "type": "list", "items": [
-          { "es": "<b>Beach club:</b> The Reef Beach Club, dentro de Playacar Fase II, ofrece pases de día. Tu concierge también puede coordinar visitas a otros.", "en": "<b>Beach club:</b> The Reef Beach Club, within Playacar Phase II, offers day passes. Your concierge can also arrange visits to others." },
-          { "es": "<b>Sitios arqueológicos:</b> Tulum, Cobá y Chichén Itzá.", "en": "<b>Archaeological sites:</b> Tulum, Cobá and Chichén Itzá." },
-          { "es": "<b>Parques:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há y Xoximilco, entre otros.", "en": "<b>Parks:</b> Xcaret, Xplor, Xenses, Río Secreto, Nickelodeon, Xel-Há and Xoximilco, among others." },
-          { "es": "<b>Agua:</b> cenotes, ríos subterráneos, snorkel, buceo, paseos en yate y pesca.", "en": "<b>On the water:</b> cenotes, underground rivers, snorkeling, diving, yacht excursions and fishing." },
-          { "es": "<b>Golf:</b> la villa tiene vista a un green del campo Hard Rock Playacar, y hay más campos cerca.", "en": "<b>Golf:</b> the villa overlooks a green of the Hard Rock Playacar course, with more courses nearby." },
-          { "es": "<b>Compras y restaurantes:</b> Quinta Avenida, Paseo del Carmen y Quinta Alegría en Playa del Carmen; Premium Outlets y Luxury Avenue en Cancún.", "en": "<b>Shopping and dining:</b> Quinta Avenida, Paseo del Carmen and Quinta Alegría in Playa del Carmen; Premium Outlets and Luxury Avenue in Cancun." }
-        ], "_source": "villaaqua.com FAQ" },
         { "type": "wa", "label": { "es": "Quiero más información…", "en": "I’d like more information…" },
           "message": { "es": "Hola, quisiera más información sobre…", "en": "Hi, I’d like more information about…" } }
       ]
