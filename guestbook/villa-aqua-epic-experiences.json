@@ -1,0 +1,123 @@
+{
+  "id": "epic-experiences",
+  "parent": "menus",
+  "title": { "es": "Epic Experiences", "en": "Epic Experiences" },
+  "pdfName": "Villa-Aqua-Epic-Experiences.pdf",
+  "blocks": [
+    {
+      "type": "epic-experiences",
+      "title": "Epic Experiences",
+      "sections": [
+        {
+          "id": "tequila-tasting",
+          "title": "Tequila Tasting Experience!",
+          "photos": [
+            ["tequila.jpg", "A bottle of tequila beside a tasting glass and lime"],
+            ["agave.jpg", "An agave plant"]
+          ],
+          "subtitle": "Have a Shot... of Tequila Knowledge!",
+          "intro": [
+            "Join us unraveling Mexico´s emblematic beverage, let Villa Aqua and our Tequila Expert be your hosts throughout this unique experience that involves Mexican folklore, traditions, flavors and scents in a single glass of our elixir of life.",
+            "The program starts with a brief history of Tequila; you will learn the process of manufacture (from the field to the bottle) and how the beverage gained an appellation of origin. Distinguish the difference between each expression of Tequila, the varieties that exist and the way to identify a good quality spirit (the wisest way to start is to know if what you are buying suits best for your taste).",
+            "The experience continues as we immerse in 3 or 4 labels depending the service you require, and involves using all our senses:"
+          ],
+          "senses": [
+            ["Sight", "The colors and visual aspects each bottle has."],
+            ["Smell", "Not only does the alcohol scent is present, with the use of several ingredients we will help you to discover the complexity each expression of tequila has."],
+            ["Touch", "The consistency of real cooked agave"],
+            ["Taste", "Each step we take in discovering the perfect match to each of the selected brands we’ll try."]
+          ],
+          "afterSenses": [
+            "Discover the traditional way of enjoying Tequila, the how’s and why’s of the Mexican way of tasting and compare it with your new skills… and remember: the best judge is the one who has the knowledge!",
+            "Finally and most important, have fun!",
+            "This service is for you to enjoy and to reappraise this millenary legacy.",
+            ".",
+            "¡Salud! (cheers!)"
+          ],
+          "bottles": ["tequila-1.jpg", "tequila-2.jpg", "tequila-3.jpg", "tequila-4.jpg"],
+          "optionsTitle": "Choose your experience:",
+          "options": [
+            {
+              "title": "1. TEQUILA TASTING",
+              "description": "You will learn to identify the characteristics, qualities and differences between the 3 most popular varieties of tequila: White, Reposado and Añejo.",
+              "includesTitle": "The Tasting Experience includes:",
+              "includes": [
+                "A Certified Tequila Expert.",
+                "Tasting of 3 different Labels.",
+                "Ingredients for the pairing.",
+                "Mexican decoration."
+              ],
+              "price": ["Price $400 usd", "(for up to 5 pax)", "Extra person $75usd", "(Aprox time: 45min)"]
+            },
+            {
+              "title": "2. PREMIUM TEQUILA TASTING",
+              "description": "You will learn to identify the characteristics, qualities and differences between the 3 most popular varieties of tequila: White, Reposado and Añejo.",
+              "includesTitle": "The Tasting Experience includes:",
+              "includes": [
+                "A Certified Tequila Expert",
+                "Tasting of 4 different Labels. (1 Premium).",
+                "Ingredients for the pairing.",
+                "Mexican decoration."
+              ],
+              "price": ["Price $600 usd", "(for up to 5 pax)", "Extra person $115usd", "(Aprox time: 1 hr.)"]
+            }
+          ],
+          "note": "*You can enhance your Mexican Experience with a Mariachi and make it a truly unforgettable night! Ask your Villa Host for more details"
+        },
+        {
+          "id": "molecular-dinner",
+          "title": "Molecular Dinner",
+          "photos": [
+            ["molecular-dessert.jpg", "A molecular gastronomy course presented in a glass spoon"],
+            ["molecular-dish.jpg", "A plated course served in a shell with fresh greens"]
+          ],
+          "intro": [
+            "Molecular Gastronomy has become a new tendence in the past years. At Villa Aqua, we are proud to present this ultimate culinary experience, which very few restaurants in the world and just 2 within the Mayan Riviera can offer.",
+            "The dinner consists on 16 spectacular courses created by our chef Bernardo Bautista, who will break the concept of “traditional cooking” by presenting new and fun techniques, flavours and textures, revolutionizing and exploring with fresh produce, colors, imagination and Science, to bring delight to your palate!",
+            "Don’t miss this unique oportunity to discover superb food in an enchanting night to be cherised!"
+          ],
+          "includesTitle": "Your Molecular experience includes:",
+          "includes": [
+            "16 Course Menu.",
+            "Mexican Wine pairing.",
+            "Special decoration.",
+            "Waiter/bartender service (3 hrs.)"
+          ],
+          "prices": [
+            ["Price $ 980 usd", "For up to 6 pax with wine pairing", "Extra person $ 100 usd"],
+            ["Price $ 660 usd", "For up to 6 pax with out wine pairing", "Extra person $ 85 usd"]
+          ],
+          "note": "This experience lasts approximately 2:30-3 hours, so we recommend it to start at 6:30pm the latest."
+        },
+        {
+          "id": "mexico-lindo-y-querido",
+          "title": "¡Mexico Lindo y Querido!",
+          "photos": [
+            ["mexican-tasting.jpg", "A plated Mexican tasting course with colourful garnishes"],
+            ["mexican-dish.jpg", "A Mexican tasting course served on a green leaf"]
+          ],
+          "subtitle": "A journey of colour and flavour!",
+          "intro": [
+            "Join us on this culinary adventure through one of the most diverse gastronomies in the world, considered World Heritage. You will experience a piece of Mexico in every bite, enjoying some of the most iconic dishes of the Country. Taste the magic of Pre-hispanic flavours as well as Colonial techniques or even popular treats accompanied with beverages from each region and exquisite Mexican wines.",
+            "A beautiful show full with color, amazing food served on your table in a great fiesta with the music of a Mariachi band playing on the background for this special night at the villa.",
+            "If you want to LIVE Mexico, you cannot miss this experience, which you and your loved ones, will never forget!",
+            "Buen Provecho!"
+          ],
+          "includesTitle": "Your Mexican experience includes:",
+          "includes": [
+            "7 Course Menu.",
+            "Mexican Wine & beverage pairing.",
+            "Mexican decoration.",
+            "Waiter/bartender service (3 hrs.)",
+            "Mariachi Band (30 min)"
+          ],
+          "prices": [
+            ["Price $ 830 usd", "For up to 6 pax", "Extra pax $ 65 usd"],
+            ["Without Mariachi $650 usd", "For up to 6 pax", "Extra pax $75 usd"],
+            ["Without Mexican Wine $ 500 usd", "For up to 6 pax", "Extra pax $65 usd"]
+          ]
+        }
+      ]
+    }
+  ]
+}
