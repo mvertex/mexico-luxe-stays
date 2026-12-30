@@ -92,8 +92,8 @@ const MLS_VILLAS = [
     // the site never shows a made-up price or booking.
     priceFromPerNight: null,
     availability: { minStay: null, minStayRanges: [], blockedRanges: [] },
-    beds: 11,
-    baths: 6,
+    beds: 10,
+    baths: 6.5,
     area: 1200,
     featured: true,
     short: "Arrive and never lift a finger again. Chef, butler and concierge handle everything inside this private resort in Playacar, with pool, jacuzzi, gym and even a private squash court.",

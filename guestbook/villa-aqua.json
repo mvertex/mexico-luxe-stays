@@ -128,8 +128,8 @@
         { "type": "facts", "rows": [
           { "label": { "es": "Huéspedes", "en": "Guests" }, "value": { "es": "Hasta 18", "en": "Up to 18" } },
           { "label": { "es": "Recámaras", "en": "Bedrooms" }, "value": { "es": "6", "en": "6" } },
-          { "label": { "es": "Camas", "en": "Beds" }, "value": { "es": "11", "en": "11" } },
-          { "label": { "es": "Baños", "en": "Bathrooms" }, "value": { "es": "6", "en": "6" } },
+          { "label": { "es": "Camas", "en": "Beds" }, "value": { "es": "10", "en": "10" } },
+          { "label": { "es": "Baños", "en": "Bathrooms" }, "value": { "es": "6.5", "en": "6.5" } },
           { "label": { "es": "Superficie", "en": "Size" }, "value": { "es": "1,200 m²", "en": "1,200 m²" } }
         ] },
         {"type": "note", "text": {"es": "<b>Si son más personas que las de tu reserva, incluidos los menores, avísanos antes de llegar para actualizarla.</b> Se aplica un cargo extra por noche de <b>100 USD por adulto</b> y <b>50 USD por menor de 12 años</b>.", "en": "<b>If your group, including children, is larger than the number of guests on your reservation, let us know before you arrive so we can update it.</b> Extra charges apply per night: <b>USD 100 per adult</b> and <b>USD 50 per child under 12</b>."}, "_source": "Barbara, Dec 2026"},
